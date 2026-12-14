@@ -1,4 +1,4 @@
-> This paper was generated with heavy usage of Astra 6.3 and we communicate it here for transparancy. Our goal is to digest and make this paper human-readable, with a LEAN formalization.
+> **AI disclosure.** We made extensive use of Astra 6.3 to generate this draft. We are sharing it for transparency and independent review. Our goal is to understand each step, present the proofs clearly and formalize them in Lean.
 
 # The singular set of an area minimizing hypersurface in nine dimensions
 
@@ -125,7 +125,7 @@ python3 -B checks/singular-rays/verify_finiteness.py
 
 These checks cover finite inequalities, parameter covers and algebraic identities. The analytical and geometric arguments are in the manuscript. Lean formalization is a project goal.
 
-The bundle receipt timestamps the manifest above. To inspect it, run `ots info SHA256SUMS.ots` with the OpenTimestamps client installed. The [PDF receipt](singular-set-R9.pdf.ots) and [LaTeX receipt](singular-set-R9.tex.ots) correspond to this revision. The [preceding release](https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/10806121b82fcd8f11c73f3875892da612db733e) retains its own receipts.
+The bundle receipt timestamps the manifest above. To inspect it, run `ots info SHA256SUMS.ots` with the OpenTimestamps client installed. The [PDF receipt](singular-set-R9.pdf.ots) and [LaTeX receipt](singular-set-R9.tex.ots) correspond to this revision. The [preceding release](https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/2ecf7603a387514de1f3d27f6a70af061951e7db) retains its own receipts.
 
 To rebuild the paper locally, use a TeX installation with `latexmk` and pdfLaTeX.
 
@@ -138,3 +138,11 @@ latexmk -pdf -halt-on-error -outdir=build singular-set-R9.tex
 - Aria Halavati
 - Zachary Lihn
 - Luca Spolaor
+
+## Acknowledgments
+
+Aria Halavati was supported by the European Union through the European Research Council (ERC) Starting Grant ANGEVA (Grant Agreement No. 101076411). Luca Spolaor acknowledges support from the U.S. National Science Foundation through grants DMS-2044954 (CAREER) and DMS-2603324.
+
+Views and opinions expressed are, however, those of the authors only and do not necessarily reflect those of the European Union or the European Research Council. Neither the European Union nor the granting authority can be held responsible for them.
+
+Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the National Science Foundation.
