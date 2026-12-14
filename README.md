@@ -16,7 +16,14 @@ Whether exceptional points can occur and whether their tangent cones are unique 
 
 ## Proof map
 
-Start with [Theorem 1.1 on p. 2](singular-set-R9.pdf#page=2) and the [overview diagram on p. 6](singular-set-R9.pdf#page=6).
+[![Proof of Theorem 1.1. The cylindrical dichotomy, the classification of transverse cones and decay at infinity lead to bounds on the exceptional set and on the number and length of analytic curves.](proof-map.svg)](proof-map.svg)
+
+Each arrow in [Figure 1.5.1 (p. 6)](singular-set-R9.pdf#page=6) points from a result to a step that uses it. The left column gives the local alternative between an isolated point and an analytic arc. The middle column identifies the tangent cylinder along a singular ray. The right column controls the first departure from a cylinder at a marked singular point.
+
+[Theorem 33.1 (p. 152)](singular-set-R9.pdf#page=152) bounds the number of points in $\mathcal B$ in a ball. These are the singular points where no tangent is a rotation of one of the four models $\mathcal C_{3,3}$, $\mathcal C_{2,4}$, $C_{3,4}$ and $C_{2,5}$, with $\mathcal C_{p,q}=C_{p,q}\times\mathbb R$. The exceptional set $E$ consists of the points of $\mathcal B$ at which other singular points accumulate.
+
+<details>
+<summary>Follow the proof through Parts I–IV, with links to the paper</summary>
 
 | Part | What it proves and how it is used | Where to start |
 | --- | --- | --- |
@@ -25,12 +32,15 @@ Start with [Theorem 1.1 on p. 2](singular-set-R9.pdf#page=2) and the [overview d
 | III. Singular directions and density | Apply Parts I and II at a singular ray of a tangent cone to identify its transverse cylinder. Separation of rays and a density drop control how the singular strata can meet. Tube and curvature limits recover the lengths of the two kinds of analytic arcs. | [Section 12 (p. 48)](singular-set-R9.pdf#page=48), [length formula (p. 51)](singular-set-R9.pdf#page=51) |
 | IV. Cylindrical ends and the number of exceptions | Rescale at the first departure from a cylinder about a marked singularity. For the Simons cylinder, the stationary classification identifies the noncylindrical limit with the Halavati–Spolaor connector. For $C_{2,4}\times\mathbb R$, a separate rigidity argument uses minimization. These limits identify the possible marked tangents and give the counting and length bounds. | [First departure (p. 53)](singular-set-R9.pdf#page=53), [construction of the quadratic family (p. 97)](singular-set-R9.pdf#page=97), [counting theorem (p. 152)](singular-set-R9.pdf#page=152) |
 
+</details>
+
 ## Files
 
 | File or directory | Contents |
 | --- | --- |
 | [singular-set-R9.pdf](singular-set-R9.pdf) | The full paper, including all appendices. The classification archive is also embedded as a PDF attachment. |
 | [singular-set-R9.tex](singular-set-R9.tex) | LaTeX source with the figures and the Section 28 polynomial code. |
+| [proof-map.svg](proof-map.svg) | The flowchart from Figure 1.5.1, rendered from the TikZ source in the paper. |
 | [classification-checks.zip](classification-checks.zip) | The exact archive embedded in the PDF. |
 | [checks/classification/](checks/classification/) | The archive unpacked for inspection. It includes the verifier, rational tables and the integer factors in [rank2.npz](checks/classification/rank2.npz), [rank3.npz](checks/classification/rank3.npz) and [rank4.npz](checks/classification/rank4.npz). The three files correspond to the three sign cases and their 63 parameter cells. |
 | [checks/polynomials.py](checks/polynomials.py) | The ten polynomial sign checks from [Section 28 (p. 111)](singular-set-R9.pdf#page=111), extracted from the source. |
