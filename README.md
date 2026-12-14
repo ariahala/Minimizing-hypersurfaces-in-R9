@@ -23,6 +23,24 @@ Each arrow in [Figure 1.5.1 (p. 6)](singular-set-R9.pdf#page=6) points from a re
 [Theorem 33.1 (p. 152)](singular-set-R9.pdf#page=152) bounds the number of points in $\mathcal B$ in a ball. These are the singular points where no tangent is a rotation of one of the four models $\mathcal C_{3,3}$, $\mathcal C_{2,4}$, $C_{3,4}$ and $C_{2,5}$, with $\mathcal C_{p,q}=C_{p,q}\times\mathbb R$. The exceptional set $E$ consists of the points of $\mathcal B$ at which other singular points accumulate.
 
 <details>
+<summary><strong>The cylindrical dichotomy</strong> · Isolated point or analytic arc · Theorem 1.2</summary>
+
+[![In the nonisolated case, geometry and the strip equations give estimates for the opening. Unique continuation yields a full interval of singular heights and hence an analytic curve.](dichotomy.svg)](dichotomy.svg)
+
+[Figure 1.6.1 (p. 8)](singular-set-R9.pdf#page=8) follows the nonisolated case of [Theorem 1.2 (p. 3)](singular-set-R9.pdf#page=3). Suppose a stationary integral $8$-varifold in $\mathbb R^9$ has a multiplicity-one tangent $\mathcal C_{3,3}$ or $\mathcal C_{2,4}$ at the origin. If singular points accumulate there, unique continuation shows that every nearby height contains a singular point. [Corollary 7.4 (p. 32)](singular-set-R9.pdf#page=32) gives the real-analytic curve and its frame.
+
+</details>
+
+<details>
+<summary><strong>Classification of minimizing boundary cones in ℝ⁸</strong> · Theorem 11.1</summary>
+
+[![Two estimates exclude all positive errors in the linear approximation of the link normal. The link is a Clifford product, and area comparison leaves the two nonflat cones C₂,₄ and C₃,₃.](cone-classification.svg)](cone-classification.svg)
+
+[Figure 1.7.1 (p. 9)](singular-set-R9.pdf#page=9) treats the nonflat case of [Theorem 11.1 (p. 41)](singular-set-R9.pdf#page=41). Here $E$ denotes the average over the link, and $z$ is the mean squared error of the best linear approximation to its unit normal. Rounding excludes small positive errors. Moment tests on [63 parameter cells](singular-set-R9.pdf#page=47) exclude the rest. The link is therefore a Clifford product. A two-plane comparison excludes $C_{1,5}$, leaving $C_{2,4}$ and $C_{3,3}$ up to rotation. The flat case is a hyperplane.
+
+</details>
+
+<details>
 <summary>Follow the proof through Parts I–IV, with links to the paper</summary>
 
 | Part | What it proves and how it is used | Where to start |
@@ -41,6 +59,8 @@ Each arrow in [Figure 1.5.1 (p. 6)](singular-set-R9.pdf#page=6) points from a re
 | [singular-set-R9.pdf](singular-set-R9.pdf) | The full paper, including all appendices. The classification archive is also embedded as a PDF attachment. |
 | [singular-set-R9.tex](singular-set-R9.tex) | LaTeX source with the figures and the Section 28 polynomial code. |
 | [proof-map.svg](proof-map.svg) | The flowchart from Figure 1.5.1, rendered from the TikZ source in the paper. |
+| [dichotomy.svg](dichotomy.svg) | Figure 1.6.1 follows the nonisolated case of the cylindrical dichotomy. |
+| [cone-classification.svg](cone-classification.svg) | Figure 1.7.1 shows the two error ranges in the classification of nonflat minimizing boundary cones. |
 | [classification-checks.zip](classification-checks.zip) | The exact archive embedded in the PDF. |
 | [checks/classification/](checks/classification/) | The archive unpacked for inspection. It includes the verifier, rational tables and the integer factors in [rank2.npz](checks/classification/rank2.npz), [rank3.npz](checks/classification/rank3.npz) and [rank4.npz](checks/classification/rank4.npz). The three files correspond to the three sign cases and their 63 parameter cells. |
 | [checks/polynomials.py](checks/polynomials.py) | The ten polynomial sign checks from [Section 28 (p. 111)](singular-set-R9.pdf#page=111), extracted from the source. |
