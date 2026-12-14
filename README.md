@@ -2,13 +2,17 @@
 
 # The singular set of an area minimizing hypersurface in nine dimensions
 
-**Aria Halavati, Zachary Lihn and Luca Spolaor**
-
 Research draft, 14 December 2026
 
-**[Download the standalone paper (PDF, 250 pages)](singular-set-R9.pdf)** · [Main theorem (p. 2)](singular-set-R9.pdf#page=2) · [Linked contents (p. 14)](singular-set-R9.pdf#page=14)
+**[Download the standalone paper (PDF, 250 pages)](singular-set-R9.pdf)** · [Linked contents (p. 14)](singular-set-R9.pdf#page=14)
 
-For a locally perimeter-minimizing boundary in $\mathbb R^9$, the paper describes the singular set as isolated points, embedded real-analytic curves and a locally finite exceptional set. On an intermediate ball it gives dimensional bounds on the number of curves and exceptional points and a bound proportional to the radius on the total length. Isolated points can accumulate only at exceptional points. Whether the exceptional set is empty and whether tangent cones there are unique are open.
+## Main theorem in brief
+
+> Let $M$ be a perimeter-minimizing boundary in a neighborhood of a closed ball $\overline B_{2R}\subset\mathbb R^9$. For some $R<t<3R/2$, the singular set in $B_t$ consists of isolated points, finitely many real-analytic curves and finitely many exceptional points.
+>
+> There is a dimensional constant $C$ such that the total number of curves and exceptional points is at most $C$, and the singular set has total length at most $CR$ in $B_t$. Isolated singularities can accumulate only at exceptional points. At most $C$ arcs meet at each exceptional point.
+
+Whether exceptional points can occur and whether their tangent cones are unique remain open. [Geometric statement (p. 1)](singular-set-R9.pdf#page=1) · [Full Theorem 1.1 (p. 2)](singular-set-R9.pdf#page=2)
 
 ## Proof map
 
@@ -73,3 +77,9 @@ To rebuild the paper locally, use a TeX installation with `latexmk` and pdfLaTeX
 ```sh
 latexmk -pdf -halt-on-error -outdir=build singular-set-R9.tex
 ```
+
+## Contributors
+
+- Aria Halavati
+- Zachary Lihn
+- Luca Spolaor
