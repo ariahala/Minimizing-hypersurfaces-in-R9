@@ -1,0 +1,16 @@
+# Local builds and verifier caches
+/build/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex*
+*.toc
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# OpenTimestamps keeps a backup when upgrading a proof
+*.ots.bak
