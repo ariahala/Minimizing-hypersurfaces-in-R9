@@ -141,7 +141,7 @@ latexmk -pdf -halt-on-error -outdir=build singular-set-R9.tex
 
 ## Acknowledgments
 
-Aria Halavati was supported by the European Union through the European Research Council (ERC) Starting Grant ANGEVA (Grant Agreement No. 101076411). Luca Spolaor acknowledges support from the U.S. National Science Foundation through grants DMS-2044954 (CAREER) and DMS-2603324.
+Aria Halavati was supported by the European Union through the European Research Council (ERC) Starting Grant ANGEVA (Grant Agreement No. 101076411). Zachary Lihn was supported by the U.S. National Science Foundation Graduate Research Fellowship Program under Grant No. DGE-2444107. Luca Spolaor acknowledges support from NSF grants DMS-2044954 (CAREER) and DMS-2603324.
 
 Views and opinions expressed are, however, those of the authors only and do not necessarily reflect those of the European Union or the European Research Council. Neither the European Union nor the granting authority can be held responsible for them.
 
