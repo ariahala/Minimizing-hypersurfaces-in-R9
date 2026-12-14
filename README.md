@@ -125,7 +125,7 @@ python3 -B checks/singular-rays/verify_finiteness.py
 
 These checks cover finite inequalities, parameter covers and algebraic identities. The analytical and geometric arguments are in the manuscript. Lean formalization is a project goal.
 
-The bundle receipt timestamps the manifest above. To inspect it, run `ots info SHA256SUMS.ots` with the OpenTimestamps client installed. The [PDF receipt](singular-set-R9.pdf.ots) and [LaTeX receipt](singular-set-R9.tex.ots) correspond to this revision. The [preceding release](https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/af03bd999c17062c80e18537c09ffe2bb60f9f1b) retains its own receipts.
+The bundle receipt timestamps the manifest above. To inspect it, run `ots info SHA256SUMS.ots` with the OpenTimestamps client installed. The [PDF receipt](singular-set-R9.pdf.ots) and [LaTeX receipt](singular-set-R9.tex.ots) correspond to this revision. The [preceding release](https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/10806121b82fcd8f11c73f3875892da612db733e) retains its own receipts.
 
 To rebuild the paper locally, use a TeX installation with `latexmk` and pdfLaTeX.
 
