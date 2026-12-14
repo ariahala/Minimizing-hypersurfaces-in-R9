@@ -1,0 +1,75 @@
+> This paper was generated with heavy usage of Astra 6.3 and we communicate it here for transparancy. Our goal is to digest and make this paper human-readable, with a LEAN formalization.
+
+# The singular set of an area minimizing hypersurface in nine dimensions
+
+**Aria Halavati, Zachary Lihn and Luca Spolaor**
+
+Research draft, 14 December 2026
+
+**[Download the standalone paper (PDF, 250 pages)](singular-set-R9.pdf)** · [Main theorem (p. 2)](singular-set-R9.pdf#page=2) · [Linked contents (p. 14)](singular-set-R9.pdf#page=14)
+
+For a locally perimeter-minimizing boundary in $\mathbb R^9$, the paper describes the singular set as isolated points, embedded real-analytic curves and a locally finite exceptional set. On an intermediate ball it gives dimensional bounds on the number of curves and exceptional points and a bound proportional to the radius on the total length. Isolated points can accumulate only at exceptional points. Whether the exceptional set is empty and whether tangent cones there are unique are open.
+
+## Proof map
+
+Start with [Theorem 1.1 on p. 2](singular-set-R9.pdf#page=2) and the [overview diagram on p. 6](singular-set-R9.pdf#page=6).
+
+| Part | What it proves and how it is used | Where to start |
+| --- | --- | --- |
+| I. The two cylindrical tangent cones | At either multiplicity-one cylindrical tangent, a singularity is isolated or lies on an analytic arc. The strip equation and a linear correction control a scalar opening, and unique continuation turns accumulation into a full interval of singular heights. | [Theorem 1.2 (p. 3)](singular-set-R9.pdf#page=3), [proof diagram (p. 8)](singular-set-R9.pdf#page=8) |
+| II. Minimizing cones in eight dimensions | Bound the error in approximating the link normal by a linear map. Rounding excludes small positive errors, and exact moment certificates exclude the rest. A two-plane area comparison rules out $C_{1,5}$, leaving the plane, $C_{2,4}$ and $C_{3,3}$. This identifies the transverse factors used in Part III. | [Classification flowchart (p. 9)](singular-set-R9.pdf#page=9), [Theorem 11.1 (p. 41)](singular-set-R9.pdf#page=41), [certificate guide (p. 47)](singular-set-R9.pdf#page=47) |
+| III. Singular directions and density | Apply Parts I and II at a singular ray of a tangent cone to identify its transverse cylinder. Separation of rays and a density drop control how the singular strata can meet. Tube and curvature limits recover the lengths of the two kinds of analytic arcs. | [Section 12 (p. 48)](singular-set-R9.pdf#page=48), [length formula (p. 51)](singular-set-R9.pdf#page=51) |
+| IV. Cylindrical ends and the number of exceptions | Rescale at the first departure from a cylinder about a marked singularity. For the Simons cylinder, the stationary classification identifies the noncylindrical limit with the Halavati–Spolaor connector. For $C_{2,4}\times\mathbb R$, a separate rigidity argument uses minimization. These limits identify the possible marked tangents and give the counting and length bounds. | [First departure (p. 53)](singular-set-R9.pdf#page=53), [construction of the quadratic family (p. 97)](singular-set-R9.pdf#page=97), [counting theorem (p. 152)](singular-set-R9.pdf#page=152) |
+
+## Files
+
+| File or directory | Contents |
+| --- | --- |
+| [singular-set-R9.pdf](singular-set-R9.pdf) | The full paper, including all appendices. The classification archive is also embedded as a PDF attachment. |
+| [singular-set-R9.tex](singular-set-R9.tex) | LaTeX source with the figures and the Section 28 polynomial code. |
+| [classification-checks.zip](classification-checks.zip) | The exact archive embedded in the PDF. |
+| [checks/classification/](checks/classification/) | The archive unpacked for inspection. It includes the verifier, rational tables and the integer factors in [rank2.npz](checks/classification/rank2.npz), [rank3.npz](checks/classification/rank3.npz) and [rank4.npz](checks/classification/rank4.npz). The three files correspond to the three sign cases and their 63 parameter cells. |
+| [checks/polynomials.py](checks/polynomials.py) | The ten polynomial sign checks from [Section 28 (p. 111)](singular-set-R9.pdf#page=111), extracted from the source. |
+| [checks/singular-rays/](checks/singular-rays/) | Four supporting checks for the two cylinders, including trace estimates, cubic coefficients and density comparisons. |
+| [replay.txt](replay.txt) | An earlier record of the arithmetic checks with representative output. |
+| [SHA256SUMS](SHA256SUMS) | SHA-256 checksums for the repository bundle. [SHA256SUMS.ots](SHA256SUMS.ots) is the OpenTimestamps receipt for this snapshot. |
+
+## Run the checks
+
+Use Python 3.10 or later with NumPy installed, and run Python with assertions enabled. Set up an environment if you need NumPy.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install numpy
+```
+
+From the repository root, verify the files and run the classification suite. It checks 27 calculations, including the certificates and coverage of all 63 cells, and takes several minutes.
+
+```sh
+shasum -a 256 -c SHA256SUMS
+(
+  cd checks/classification
+  shasum -a 256 -c SHA256SUMS && python3 -B verify_all.py
+)
+```
+
+The five additional scripts use only Python’s standard library.
+
+```sh
+python3 -B checks/polynomials.py
+python3 -B checks/singular-rays/check-trace.py
+python3 -B checks/singular-rays/check-coefficients.py
+python3 -B checks/singular-rays/verify_axis.py
+python3 -B checks/singular-rays/verify_finiteness.py
+```
+
+These checks cover finite inequalities, parameter covers and algebraic identities. The analytical and geometric arguments are in the manuscript. Lean formalization is a project goal.
+
+The bundle receipt timestamps the manifest above. To inspect it, run `ots info SHA256SUMS.ots` with the OpenTimestamps client installed. The [PDF receipt](singular-set-R9.pdf.ots) and [LaTeX receipt](singular-set-R9.tex.ots) are the original receipts for those two files.
+
+To rebuild the paper locally, use a TeX installation with `latexmk` and pdfLaTeX.
+
+```sh
+latexmk -pdf -halt-on-error -outdir=build singular-set-R9.tex
+```
