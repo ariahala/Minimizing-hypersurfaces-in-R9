@@ -114,6 +114,8 @@
  pdfauthor={Aria Halavati, Zachary Lihn, and Luca Spolaor},
  pdftitle={The singular set of an area minimizing hypersurface in nine dimensions},bookmarksnumbered=true]{hyperref}
 \newtheorem*{briefthm}{Theorem}
+\newtheorem*{introcones}{Theorem~\ref{coneclassification}}
+\newtheorem*{introends}{Proposition~\ref{cnt:ends}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -214,13 +216,13 @@ Only the exceptional points can be limits of isolated singularities.
 At each of them at most \(C\) arcs meet.
 \end{briefthm}
 
-The choice of \(t\) keeps track of the pieces into which the boundary of
-a ball can cut a curve. One can also
-count the curves in \(B_{3R/2}\) which meet \(B_R\). The isolated points
-are locally finite away from the exceptional set. We have no bound on
-their total number.
+The choice of \(t\) takes account of the pieces into which a sphere
+can cut a curve. We can also count the curves in \(B_{3R/2}\) which
+meet \(B_R\). We have no bound on the number of isolated points.
+In particular, at an exceptional point we have to distinguish the
+arcs which end there from a possible sequence of isolated singularities.
 
-\subsection{The four tangent cones}
+\subsection{Types of singular points}
 Let \(M\) be the support of a locally perimeter-minimizing boundary in an open
 set \(\Omega\subset\R^9\) and let \(S=\operatorname{sing}M\). What does \(S\)
 look like near one of its accumulation points \(x\)? Choosing the distance
@@ -245,8 +247,13 @@ Write \(S'\) for the accumulation points of \(S\) in \(\Omega\) and put
 \[
  I=S\setminus S',\qquad E=S'\cap\mathcal B.
 \]
-Write \(A_{pq}\) for the points of \(S'\) at which some tangent is a rotation
-of \(\mathcal C_{p,q}\). The spine of a cone is its space of translations.
+For \((p,q)=(3,3),(2,4)\), let \(A_{pq}\) consist of the points of \(S'\)
+with a tangent congruent to \(\mathcal C_{p,q}\). The spine of a cone is its space of translations.
+
+We call \(x\in S\) \emph{strongly isolated} if some tangent is smooth away
+from its vertex, and of \emph{cylindrical type} \(pq\) if some tangent
+is congruent to \(\mathcal C_{p,q}\). A cylindrical point can itself
+be isolated in \(S\)~\cite[Theorem~1.1]{Cyl}.
 We use \(\omega_j=|B_1^j|\) and write
 \[
  \Theta(x)=\lim_{s\downarrow0}\frac{\mathcal H^8(M\cap B_s(x))}{\omega_8s^8},
@@ -271,43 +278,55 @@ At most \(C\) connected components of
 \((S'\setminus E)\cap B_{3R/2}(p)\) meet \(B_R(p)\). For some
 \(R<t<3R/2\), the set \((S'\setminus E)\cap B_t(p)\) has at most
 \(C\) connected components in all.
-\item The singular set decomposes as
+\item We have the disjoint decomposition
 \[
  S=I\ \dot\cup\ A_{33}\ \dot\cup\ A_{24}\ \dot\cup\ E .
 \]
-Near each point of \(A_{pq}\), \(S\) is a single embedded real analytic open
-arc of density \(\theta_{pq}\). Along the arc the tangent cylinder varies
-real analytically and its spine is the tangent line to the arc.
+A strongly isolated point belongs to \(I\) and has a unique tangent. The strongly
+isolated points outside \(\mathcal B\) have tangent \(C_{3,4}\) or
+\(C_{2,5}\), up to rotation. All other points of \(I\setminus\mathcal B\)
+are of cylindrical type. The set \(I\) is locally finite in
+\(\Omega\setminus E\).
+
+At a point of cylindrical type \(pq\) the tangent is unique. Either the
+point belongs to \(I\), or it belongs to \(A_{pq}\) and \(S\) is locally
+a single embedded real analytic open arc of density \(\theta_{pq}\).
+Along the arc the tangent cylinder varies real analytically and its
+spine is the tangent line to the arc.
 \item The discontinuity set of \(\Theta|_S\) is precisely \(E\).
-At \(x\in E\) every tangent cone \(K\) has trivial spine and between
+If \(x\in S\) is neither strongly isolated nor of cylindrical type
+(in particular if \(x\in E\)), every tangent \(K\) at \(x\) has trivial
+spine and between
 one and \(N\) singular rays, with uniformly separated directions. At each
 nonzero point \(a\) of such a ray its tangent is a unique cylinder of one of
 the two types with axis \(\R a\), and \(\Theta_K(a)\le\Theta(x)-\delta\).
 \item In a sufficiently small punctured ball about \(x\in E\), the whole
 of \(S'\) consists of \(k\le N\) disjoint analytic arcs, possibly none.
 Each meets every sufficiently small sphere about \(x\) once, transversely.
+The remaining singularities in this punctured ball are isolated.
+Each of them has a unique tangent congruent to one of~\eqref{main:models}.
 Writing \(k_{pq}\) for the number of arcs of type \(pq\), we have
 \begin{equation}\label{main:length}
  \mathcal H^1(A_{pq}\cap B_s(x))=k_{pq}s+o(s),\qquad
  \lim_{s\downarrow0}\frac{\mathcal H^1(S\cap B_s(x))}{2s}=\frac{k}{2}.
 \end{equation}
 \end{enumerate}
-The local conclusions, including local finiteness of \(\mathcal B\), hold for the
-support of an area minimizing integral \(8\)-current away from the support of
-its boundary, after dividing the density by the local multiplicity.
-The uniform bounds in \textup{(i)} and \textup{(ii)} concern a minimizing boundary.
 \end{theorem}
 
-The distinction between \(\mathcal B\) and \(E\) is useful. An isolated
-singularity with a different smooth tangent link would belong to \(\mathcal B\)
-and would have no bearing on the local structure of \(S'\). At a point of
-\(E\) each incident arc determines a distinct singular ray
-along a subsequence of any blow-up sequence. Isolated points might still
-accumulate there. We do not know whether every ray is obtained from an arc,
-whether the tangent at such a point is unique, or indeed whether \(E\)
-can be nonempty.
+For the support of an area minimizing integral \(8\)-current the local
+conclusions, including local finiteness of \(\mathcal B\), hold away from
+the support of the boundary, with density divided by the local multiplicity.
+The uniform bounds in \textup{(i)} and \textup{(ii)} concern a minimizing
+boundary.
 
-\subsection{The cylindrical case}
+Thus \(\mathcal B\) is the set to be counted, whereas \(E\) is the
+set at which we must describe accumulation. For example, an isolated
+point with a smooth tangent link different from the two listed above
+would belong to \(\mathcal B\setminus E\). Nor do we exclude an isolated
+point at which every tangent has singular rays and trivial spine.
+
+\subsection{Analytic arcs, transverse cones and exceptional points}
+\noindent\emph{The analytic alternative.}
 The local assertion about the curves makes sense
 in a larger class. Write \((X,y)\in\R^8\times\R\), \(X=(X_+,X_-)\), and let
 \(\mathcal C\) stand for either cylinder, \(C_\perp\) for its transverse cone
@@ -364,9 +383,59 @@ spine at each point is tangent to the analytic curve.}
 \label{fig:height-dichotomy}
 \end{figure}
 
-Even for minimizers the isolated alternative is needed, as the examples in~\cite[Theorem~1.1]{Cyl} show. For minimizing hypersurfaces the uniqueness theorems of Sz\'ekelyhidi~\cite[Theorem~1.1]{Unique} and Firester, Tsiamis and Wang~\cite[Theorem~1]{FTW} apply to the two respective cylinders, including at isolated points. In Section~\ref{geo} we give a direct argument for stationary integral varifolds when singular points accumulate. It will also give the density separation used below.
+For these two cylinders this proves the alternative proposed by
+Sz\'ekelyhidi in the discussion following Theorem~1.3 of~\cite{Cyl}.
+His examples~\cite[Theorem~1.1]{Cyl} show that even for minimizers the
+isolated alternative is needed. For minimizing hypersurfaces the uniqueness theorems of Sz\'ekelyhidi~\cite[Theorem~1.1]{Unique} and Firester, Tsiamis and Wang~\cite[Theorem~1]{FTW} apply to the two respective cylinders, including at isolated points. In Section~\ref{geo} we give a direct argument for stationary integral varifolds when singular points accumulate. It will also give the density separation used below.
 
 There are two further conclusions. Proposition~\ref{leadingterm} identifies the first possible term in the normal graph along each curve, including the analytic dependence of its coefficient on height. Corollary~\ref{mink} gives exact limits for the volumes of tubes about \(S\) and for the area where the curvature exceeds a large threshold. These limits distinguish the two types of arcs.
+
+
+\medskip\noindent\emph{The transverse classification.}
+Why do these two cylinders suffice? At a nonzero singular point of a
+minimizing cone in \(\R^9\), a further blow-up splits off the radial
+line. Its transverse factor is given by the following result of Part~II.
+
+\Needspace{6\baselineskip}
+\phantomsection\label{intro:classification}
+\begin{introcones}[Minimizing cones in eight dimensions]
+A nonempty seven-dimensional locally perimeter-minimizing boundary
+cone in \(\R^8\) is, up to rotation, a hyperplane, \(C_{3,3}\) or
+\(C_{2,4}\). All three possibilities occur.
+\end{introcones}
+
+The proof is computer-assisted. Section~\ref{classsec} reduces the
+classification of the nonflat links to two ranges of a scalar error.
+The larger range requires exact tests on \(63\) parameter cells.
+The transverse factor at a singular point cannot be flat. Hence
+Theorem~\ref{main} applies there. This argument identifies the tangent
+along the ray. Whether the original cone splits off a line remains open.
+
+\medskip\noindent\emph{Accumulation at an exceptional point.}
+The next statement makes explicit which part of the singular set is
+accounted for by the rays of a tangent cone.
+
+\Needspace{8\baselineskip}
+\phantomsection\label{intro:exceptional}
+\begin{introends}[The arcs at \(x\in E\)]
+Locally at \(x\), the set \(S'\) is bi-Lipschitz equivalent to \(k\)
+intervals joined at an endpoint, with \(k\le N\). For \(k=0\) it
+reduces to \(\{x\}\). Along a subsequence of any blow-up sequence
+at \(x\), the \(k\) arcs select distinct singular rays of the limit,
+of the corresponding cylindrical types. If every tangent has exactly
+\(k\) singular rays, then \(S=S'\) in a neighborhood of \(x\).
+\end{introends}
+
+In particular, if isolated singularities accumulate at \(x\), some
+tangent must have at least \(k+1\) singular rays. To see the extra
+direction, take the distances of the isolated points from \(x\) as
+scales. Each incident arc has a neighborhood of width comparable to
+that scale in which it accounts for the whole singular set
+(Proposition~\ref{cnt:ends}). The limiting direction of the isolated
+points therefore misses all \(k\) directions. If \(k=0\), the definition
+of \(S'\) itself forces isolated points to accumulate at \(x\).
+We do not know whether \(E\) can be nonempty or whether the tangent at
+an exceptional point is unique.
 
 \subsection{The cylinder at infinity}\label{intro:stationary}
 One of the tools in the proof of Theorem~\ref{structure} is a
@@ -398,6 +467,7 @@ defined by
 We also write \(F(x)=F(x,y)\) and \(T_\lambda=H_\lambda\times\R\). Interchanging \(X\) and \(Z\)
 interchanges \(H_+\) and \(H_-\).
 
+\Needspace{13\baselineskip}
 \begin{theorem}[Classification at the Simons cylinder]\label{II:thm:A}
 Let \(V\) be a stationary integral \(8\)-varifold in \(\R^9\).
 Suppose that one blow-down of \(V\) is \(\bC\) with multiplicity one.
@@ -715,7 +785,8 @@ vanishes. Figure~\ref{fig:intro-link-proof} shows how we exclude every
 positive value.
 
 \smallskip\noindent\emph{Bounding the error.}
-Stability and the inequality of Nifa~\cite{Nifa} control the potential
+Stability and the two-sided contact estimate of Lemma~\ref{calc:l1}
+control the potential
 \(|d\nu|^2-6\) with opposite signs. We estimate the density using the
 first cut distances on both sides of the link (Appendix~\ref{density})
 and identify the first eigenspace of the Laplacian with the span of
@@ -744,7 +815,7 @@ fields. Each spectral gap improves the other until we obtain
   {\textit{Cut distances}\\[-1pt]
    Density \(<1.771\)\\Appendix~\ref{density}};
 \node[input] (forms) at (0,0)
-  {\textit{Stability and Nifa's inequality}\\[-1pt]
+  {\textit{Stability and contact estimates}\\[-1pt]
    Form bounds on \(|d\nu|^2-6\)\\\S\ref{class:spectral}};
 \node[input] (spectrum) at (5.35,0)
   {\textit{First eigenspace} \((\lambda_1=6)\)\\[-1pt]
@@ -2197,7 +2268,7 @@ The two-plane comparison excludes \(C_{1,5}\).}
 \end{figure}
 
 \subsection{Spectral control of the error}\label{class:spectral}
-Stability with tests $\phi(r)f(X)$ and the sharp radial Hardy constant $(5/2)^2$ gives $H\ge0$. Nifa's inequality~\cite[Theorem~1.1]{Nifa} gives $N_0\ge0$, where
+Stability with tests $\phi(r)f(X)$ and the sharp radial Hardy constant $(5/2)^2$ gives $H\ge0$. The contact estimate of Lemma~\ref{calc:l1} gives $N_0\ge0$, where
 \[
  H(f)=E\big[|df|^2+(\tfrac14-V)f^2\big],\qquad
  N_0(f)=E\big[|df|^2+Vf^2\big].
@@ -2541,13 +2612,22 @@ Hence \(K\) splits off \(\mathbb R a\) and is one of the two cylinders up to rot
 \end{proof}
 
 \subsection{Accumulation and density}
-At a point admitting a tangent \(C_{3,4}\) or \(C_{2,5}\), the theorem of Edelen and Spolaor~\cite[Theorem~3.1]{Esp} applied along the tangent sequence gives isolation and uniqueness. Indeed the only singular alternative in that theorem is a graph over the quadratic cone with superlinear decay to its vertex. At a cylindrical tangent, uniqueness for minimizers follows from~\cite[Theorem~1.1]{Unique} and~\cite[Theorem~1]{FTW}, even at an isolated point. This proves uniqueness on \(S\setminus\mathcal B\). In particular
+If a tangent has smooth link, Simon's theorem~\cite[Theorem~5 and its corollary]{Simon83}
+gives uniqueness and smooth convergence on compact annuli. Indeed the
+multiplicity is one, so Allard regularity gives the initial graphical
+annuli along the tangent sequence. The convergence on all smaller scales
+implies isolation in \(S\). At a point admitting a tangent \(C_{3,4}\) or \(C_{2,5}\), the theorem of Edelen and Spolaor~\cite[Theorem~3.1]{Esp} applied along the tangent sequence gives isolation and uniqueness. Indeed the only singular alternative in that theorem is a graph over the quadratic cone with superlinear decay to its vertex. At a cylindrical tangent, uniqueness for minimizers follows from~\cite[Theorem~1.1]{Unique} and~\cite[Theorem~1]{FTW}, even at an isolated point. This proves uniqueness on \(S\setminus\mathcal B\). In particular
 \[
  E=S'\setminus(A_{33}\cup A_{24}).
 \]
 By Theorem~\ref{main}, the four sets in the decomposition of \(S\) are disjoint and the claimed description holds off \(E\). This definition of the exceptional set is geometric. Even if the underlying singular set is a smooth curve through a point, we keep the point in \(E\) unless a tangent splits off a line. In particular we need no converse asserting that a smooth arc in the singular set forces splitting.
 
-The set \(E\) is relatively closed. At a point outside \(S\), at an isolated singularity and at a point of either \(A_{pq}\), a neighborhood misses \(E\). Local finiteness of \(\mathcal H^1\) on \(S\) follows from~\cite[Theorem~1.6]{NV}. At \(x\in E\) all tangents have trivial spine. Each has a nonzero singular point since a tangent with smooth link would give isolation by~\cite[Theorem~5 and its corollary]{Simon83}. Lemma~\ref{rays} applies to every such tangent.
+The set \(E\) is relatively closed. At a point outside \(S\), at an isolated singularity and at a point of either \(A_{pq}\), a neighborhood misses \(E\). Local finiteness of \(\mathcal H^1\) on \(S\) follows from~\cite[Theorem~1.6]{NV}. Suppose \(x\in S\) is neither strongly isolated nor of cylindrical type.
+Each tangent has a nonzero singular point by definition. If it split off
+a line, its transverse factor would be nonflat and Theorem~\ref{coneclassification}
+would put \(x\) in one of the two cylindrical classes. Thus its spine
+is trivial and Lemma~\ref{rays} applies. This argument includes every
+\(x\in E\), by isolation in the smooth-link case and the definition of \(E\).
 
 For any sequence \(x_i\in S\setminus\{x\}\) tending to \(x\), dilate by \(s_i^{-1}\) about \(x\), where \(s_i=|x_i-x|\). Passing to a subsequence realizing the upper limit, let \(K\) be the limiting cone and \(a\) the limit of \((x_i-x)/s_i\). Then \(a\) is a singular direction and
 \formula[secant]{\(\displaystyle \limsup_i\Theta(x_i)\le\Theta_K(a)\le\theta_{24}.\)}
@@ -7427,7 +7507,10 @@ ends at \(E\), this proves the last assertion.
 \begin{proof}[Conclusion of the proof of Theorem~\ref{structure}]
 The local description off \(E\), the assertion on density discontinuities
 and the description of the tangents at \(E\) were proved in Section~\ref{global}.
-Theorem~\ref{cnt:bound} gives~\eqref{main:count}. Proposition~\ref{cnt:ends}
+Theorem~\ref{cnt:bound} gives~\eqref{main:count}. Consequently a sufficiently
+small punctured ball about \(x\in E\) misses \(\mathcal B\). In particular
+each isolated point in that ball has a unique tangent congruent to one of
+the four models. Proposition~\ref{cnt:ends}
 now gives the description of the arcs at each exceptional point
 and~\eqref{main:length}. The length and component estimates are
 Proposition~\ref{cnt:number}. Taking the radius \(t\) of that proposition
@@ -7610,9 +7693,18 @@ cut times with an integral upper bound. The last step is a lower
 bound for $G+200L$ in terms of $S$, averaged over the two signs.
 
 \subsection{Differentiating a second contact}\label{density:s2}
-The function $k$ is locally Lipschitz and locally semiconvex, and
-$k\ge\lambda_{\max}(B)$ by the diagonal limit
-\cite[Lemma 3.2]{Nifa}. On the open set $k>\lambda_{\max}(B)$ define
+We recall the contact argument of~\cite[Lemma~3.2]{Contact}.
+For \(y=\exp_x(tv)\) in the link, \(|v|=1\), the numerator and
+denominator in~\eqref{density:k}, divided by \(t^2\), extend smoothly
+to \(t=0\) with values \(B(v,v)/2\) and \(1/2\), respectively.
+Thus \(k\ge\lambda_{\max}(B)\). In a smooth local frame the resulting
+quotients, for \(0\le t\le t_0\) below the injectivity radius, have
+uniformly bounded first and second derivatives in \(x\). The same
+holds for the quotients with \(y\) fixed away from the base point.
+Shrinking the coordinate neighborhood, these two families cover all
+contacts. Their supremum is locally Lipschitz and locally semiconvex.
+
+On the open set $k>\lambda_{\max}(B)$ define
 \[
  D=kI-B,\qquad U=D^{-1}\nabla k,\qquad
  d=6-\frac{(\tr\sqrt D)^2}{6k}.
@@ -7653,7 +7745,7 @@ $\nu(y)=\nu(x)+k(y-x)$. Reflection across $(y-x)^\perp$ takes
 $x$ to $y$ and $\nu(x)$ to $\nu(y)$. Use reflected orthonormal
 frames for the two tangent spaces and denote by $E=kI-B_y$ the
 matrix in the second frame, as in the contact calculation of
-\cite[Proposition 4.1]{Nifa}.
+\cite[Proposition~4.1]{Contact}.
 
 In the limit of the upper tests, differentiation gives the Hessian blocks
 \begin{align*}
@@ -7967,7 +8059,7 @@ Exclude the equator. Write $\lambda=\lambda_1(-\Delta)\le6$ and
 $\Theta=|\Sigma|/|\Sp^6|$. We use the density bound
 $\Theta<1.771$ from Theorem~\ref{density:main} of Appendix~\ref{density}.
 Separation of radial variables in stability, using the sharp Hardy
-constant $25/4$, and Nifa's inequality \cite[Theorem 1.1]{Nifa} give
+constant $25/4$, and the two-sided estimate in Lemma~\ref{calc:l1} give
 two nonnegative quadratic forms
 \begin{align}
  H(v)&=\E\big[|\nabla v|^2+(25/4-S)v^2\big],&
@@ -8479,8 +8571,11 @@ Lemma~\ref{spectrum:extra}, such that
 \]
 \end{theorem}
 \begin{proof}
-Write $b=\E S$. Stability and the equality case of Nifa's inequality
-give $6<b\le6.25$. We include the dimension argument for the operator
+Write $b=\E S$. Stability and Lemma~\ref{calc:l1} give $6\le b\le6.25$.
+If $b=6$, then $S\equiv6$ and each normal component belongs to the
+$6$-eigenspace. Theorem~\ref{spectrum:theorem} makes the normal linear
+in the position, giving a Clifford product by the argument following
+that theorem. Thus $b>6$. We include the dimension argument for the operator
 $J=-\Delta-S$ to explain the role of the moment conditions.
 
 We claim $J$ has at least two negative eigenvalues counted with
@@ -8609,7 +8704,7 @@ Indeed $\sum a_i^4-\tau^2=\frac12\sum_{i,j}a_i^2a_j^2(a_i-a_j)^2
 $|\partial_k c|^2\le(3\tau^2+27|p|^2/4)K_k\le 9K_k/4$.
 All derivatives in the assertions vanish almost everywhere on $\{B=0\}$.
 
-Nifa's average-curvature theorem \cite[Theorem 1.1]{Nifa} gives $b\ge6$.
+Testing Lemma~\ref{calc:l1} with the constant one gives $b\ge6$.
 Separation of variables in cone stability and the
 sharp radial Hardy inequality give
 \[
@@ -8781,13 +8876,13 @@ Every \(f\in H^1(\Sigma)\) satisfies
 \[
  N_0(f)=E\big[|df|^2+(S-6)f^2\big]\ge0 .
 \]
-In particular \(ES\ge6\). Equality implies \(S\equiv6\), and if the cone
-is stable it also implies that \(\nu\) is a linear function of \(X\).
+In particular \(ES\ge6\), with equality only if \(S\equiv6\).
 \end{lemma}
 \begin{proof}
-We specialize the argument of Nifa~\cite[Theorem~1.1]{Nifa}.
-Let \(k\) be the contact function~\eqref{density:k} for one choice of normal.
-The contact function is positive, Lipschitz and locally semiconvex. For the last two properties one may use a compact family of smooth functions near the diagonal. In a smooth local frame write \(y=\exp_x(tv)\) in the link, \(|v|=1\), for \(0\le t\le t_0\) below the injectivity radius. Both numerator and denominator in the contact quotient vanish to order at least two in \(t\), and the denominator divided by \(t^2\) stays positive. For the other contacts use fixed \(y\) away from a neighborhood of the base point, shrinking the neighborhood in \(x\) to ensure coverage. Each family has uniform local bounds on its first and second derivatives in \(x\), which give the assertions for the supremum.
+We give the proof of~\cite[Theorem~1.1]{Contact} in the present setting.
+For one choice of normal let \(k\) be the positive contact
+function~\eqref{density:k}. Its local Lipschitz continuity and
+semiconvexity were established in Section~\ref{density:s2}.
 
 At a point of second differentiability in the sense of Alexandrov take a principal orthonormal basis with curvatures \(\kappa_i\), and write \(k_i=\partial_i k\). We claim
 \[
@@ -8821,7 +8916,7 @@ in the sense of measures. A zero denominator has zero numerator. Testing this in
  \int_\Sigma |df+(f/h)dh|^2 .
 \]
 The Lipschitz test is valid by smooth approximation uniformly and in \(H^1\), since the Laplacian is a finite measure.
-If \(ES=6\), the form vanishes on the constant one. Polarization then gives \(E(S-6)f=0\) for every smooth \(f\), so \(S=6\) everywhere. In this case each component of \(\nu\) lies in the 6-eigenspace of \(-\Delta\), and in the stable case Theorem~\ref{spectrum:theorem} gives zero regression error.
+If \(ES=6\), the form vanishes on the constant one. Polarization then gives \(E(S-6)f=0\) for every smooth \(f\), so \(S=6\) everywhere.
 \end{proof}
 
 \begin{lemma}[Sharp Sobolev inequality on the link]\label{calc:sobolev}
@@ -13399,7 +13494,7 @@ in~\eqref{calc:e15-cert} on each cell. This contradiction excludes the split. Th
 
 \bibitem{NV} A. Naber and D. Valtorta, \emph{The singular structure and regularity of stationary varifolds}, \href{https://doi.org/10.4171/JEMS/987}{J. Eur. Math. Soc. \textbf{22} (2020), 3305--3382}. We use the numbering of \href{https://arxiv.org/abs/1505.03428}{arXiv:1505.03428}.
 
-\bibitem{Nifa} A. Nifa, \href{https://cvgmt.sns.it/paper/8192/}{\emph{Sharp Schr\"odinger inequalities for embedded hypersurfaces}}, \href{https://doi.org/10.5281/zenodo.24120103}{version 3} (November 2026).
+\bibitem{Contact} \href{https://cvgmt.sns.it/paper/8192/}{\emph{Sharp Schr\"odinger inequalities for embedded hypersurfaces}}, preprint, version~3 (10 November 2026), \href{https://doi.org/10.5281/zenodo.24120103}{doi:10.5281/zenodo.24120103}.
 
 \bibitem{PT} C.~K. Peng and C.~L. Terng, \emph{The scalar curvature of minimal hypersurfaces in spheres}, \href{https://doi.org/10.1007/BF01458707}{Math. Ann. \textbf{266} (1983), 105--113}.
 
