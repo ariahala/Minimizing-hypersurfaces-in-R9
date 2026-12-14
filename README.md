@@ -2,6 +2,8 @@
 
 # The singular set of an area minimizing hypersurface in nine dimensions
 
+**[Explore the interactive project and proof maps](https://ariahala.github.io/projects/r9.html)**
+
 Research draft, 14 December 2026
 
 **[Download the standalone paper (PDF, 251 pages)](singular-set-R9.pdf)** · [Linked contents (p. 15)](singular-set-R9.pdf#page=15)
@@ -123,7 +125,7 @@ python3 -B checks/singular-rays/verify_finiteness.py
 
 These checks cover finite inequalities, parameter covers and algebraic identities. The analytical and geometric arguments are in the manuscript. Lean formalization is a project goal.
 
-The bundle receipt timestamps the manifest above. To inspect it, run `ots info SHA256SUMS.ots` with the OpenTimestamps client installed. The [PDF receipt](singular-set-R9.pdf.ots) and [LaTeX receipt](singular-set-R9.tex.ots) correspond to this revision. The [preceding release](https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/e7c77b258aee377caa7a73d4086d6f2c364904d6) retains its own receipts.
+The bundle receipt timestamps the manifest above. To inspect it, run `ots info SHA256SUMS.ots` with the OpenTimestamps client installed. The [PDF receipt](singular-set-R9.pdf.ots) and [LaTeX receipt](singular-set-R9.tex.ots) correspond to this revision. The [preceding release](https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/af03bd999c17062c80e18537c09ffe2bb60f9f1b) retains its own receipts.
 
 To rebuild the paper locally, use a TeX installation with `latexmk` and pdfLaTeX.
 
