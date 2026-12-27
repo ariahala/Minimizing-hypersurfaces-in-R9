@@ -176,7 +176,7 @@
 \address[Luca Spolaor]{Department of Mathematics, University of California, San Diego,
   9500 Gilman Drive, La Jolla, CA 92093-0112, USA}
 \email{\href{mailto:lspolaor@ucsd.edu}{lspolaor@ucsd.edu}}
-\date{December 14, 2026}
+\date{December 27, 2026}
 \begin{document}
 \ifcheckarchive
 \embedfile[desc={Arithmetic verification of the cone classification},mimetype={application/zip}]{classification-checks.zip}
@@ -187,9 +187,9 @@ in \(\R^9\). Away from a locally finite set, it consists of isolated
 points and embedded real analytic curves. For each ball \(B_{2R}\) compactly contained in the domain we find
 \(R<t<3R/2\) such that the number of curves and the number of exceptional
 points in \(B_t\) are bounded by a dimensional constant \(C\), and the
-total length is at most \(CR\). With at most \(C\) exceptions, every singular
-point of \(B_t\) has a unique tangent cone congruent to one of four
-explicit models. The proof combines a local dichotomy at two
+total length is at most \(CR\). The tangent cone is unique at every point.
+At all but at most \(C\) singular points of \(B_t\) it is congruent to one of
+four explicit models. The proof combines a local dichotomy at two
 cylinders, a computer-assisted classification of minimizing boundary
 cones in \(\R^8\) and a rigidity theorem at infinity. We also classify
 all stationary integral hypersurfaces in \(\R^9\) with a multiplicity-one
@@ -212,8 +212,8 @@ such that
  \#\{\text{curves}\}+\#\{\text{exceptional points}\}\le C,\qquad
  \mathcal H^1(\operatorname{sing}M\cap B_t)\le CR.
 \]
-Only the exceptional points can be limits of isolated singularities.
-At each of them at most \(C\) arcs meet.
+The tangent cone is unique at every point, including exceptional points.
+Only there can isolated singularities accumulate, and at most \(C\) arcs meet.
 \end{briefthm}
 
 The choice of \(t\) takes account of the pieces into which a sphere
@@ -265,7 +265,7 @@ Let \(M\) and \(S\) be as above.
 There are dimensional constants \(C,N,N_*<\infty\) and \(\delta>0\)
 with the following properties.
 \begin{enumerate}
-\item Every point of \(S\setminus\mathcal B\) has a unique tangent cone.
+\item Every point of \(M\) has a unique tangent cone, including every point of \(E\).
 Moreover
 \begin{equation}\label{main:count}
  \#(\mathcal B\cap B_R(p))\le N_* \qquad\text{whenever } B_{2R}(p)\Subset\Omega.
@@ -295,7 +295,7 @@ Along the arc the tangent cylinder varies real analytically and its
 spine is the tangent line to the arc.
 \item The discontinuity set of \(\Theta|_S\) is precisely \(E\).
 If \(x\in S\) is neither strongly isolated nor of cylindrical type
-(in particular if \(x\in E\)), every tangent \(K\) at \(x\) has trivial
+(in particular if \(x\in E\)), the tangent cone \(K\) at \(x\) has trivial
 spine and between
 one and \(N\) singular rays, with uniformly separated directions. At each
 nonzero point \(a\) of such a ray its tangent is a unique cylinder of one of
@@ -323,7 +323,7 @@ Thus \(\mathcal B\) is the set to be counted, whereas \(E\) is the
 set at which we must describe accumulation. For example, an isolated
 point with a smooth tangent link different from the two listed above
 would belong to \(\mathcal B\setminus E\). Nor do we exclude an isolated
-point at which every tangent has singular rays and trivial spine.
+point whose tangent cone has singular rays and trivial spine.
 
 \subsection{Analytic arcs, transverse cones and exceptional points}
 \noindent\emph{The analytic alternative.}
@@ -420,22 +420,22 @@ accounted for by the rays of a tangent cone.
 \begin{introends}[The arcs at \(x\in E\)]
 Locally at \(x\), the set \(S'\) is bi-Lipschitz equivalent to \(k\)
 intervals joined at an endpoint, with \(k\le N\). For \(k=0\) it
-reduces to \(\{x\}\). Along a subsequence of any blow-up sequence
-at \(x\), the \(k\) arcs select distinct singular rays of the limit,
-of the corresponding cylindrical types. If every tangent has exactly
-\(k\) singular rays, then \(S=S'\) in a neighborhood of \(x\).
+reduces to \(\{x\}\). The \(k\) arcs extend \(C^1\) to \(x\), tangent to distinct
+singular rays of the unique tangent cone at \(x\), with matching cylindrical
+types. If the cone has exactly \(k\) singular rays, then \(S=S'\)
+in a neighborhood of \(x\).
 \end{introends}
 
-In particular, if isolated singularities accumulate at \(x\), some
-tangent must have at least \(k+1\) singular rays. To see the extra
+In particular, if isolated singularities accumulate at \(x\), the
+tangent cone has at least \(k+1\) singular rays. To see the extra
 direction, take the distances of the isolated points from \(x\) as
 scales. Each incident arc has a neighborhood of width comparable to
 that scale in which it accounts for the whole singular set
 (Proposition~\ref{cnt:ends}). The limiting direction of the isolated
 points therefore misses all \(k\) directions. If \(k=0\), the definition
 of \(S'\) itself forces isolated points to accumulate at \(x\).
-We do not know whether \(E\) can be nonempty or whether the tangent at
-an exceptional point is unique.
+Whether exceptional points occur remains open, as does the possibility
+of isolated singularities accumulating at such a point.
 
 \subsection{The cylinder at infinity}\label{intro:stationary}
 One of the tools in the proof of Theorem~\ref{structure} is a
@@ -907,7 +907,7 @@ of Figure~\ref{fig:intro-link-proof}. It also excludes \(C_{1,5}\)
 itself, leaving \(C_{2,4}\) and \(C_{3,3}\).
 
 \subsection{Part III. Singular directions and density}\label{intro:III}
-First we dispose of the question of uniqueness on \(S\setminus\mathcal B\).
+For uniqueness on \(\mathcal B\) we use the companion argument~\cite{TangentRays}.
 For a tangent with one of the two smooth quadratic links we use Edelen
 and Spolaor~\cite[Theorem~3.1]{Esp}. For a cylindrical tangent at an
 isolated point we use Sz\'ekelyhidi~\cite{Unique} and Firester, Tsiamis
@@ -930,7 +930,7 @@ vertex would give a line of translation invariance by monotonicity.
 Compactness and the isolation result of Lemma~\ref{rotation} make the
 density drop uniform for cones with trivial spine (Lemma~\ref{rays}).
 
-Now fix \(x\in E\). Every tangent at \(x\) has trivial spine. Each
+Now fix \(x\in E\). The unique tangent at \(x\) has trivial spine. It
 has a singular ray, since a tangent with smooth link would imply
 isolation by Simon's theorem~\cite[Theorem~5 and its corollary]{Simon83}.
 For a
@@ -1234,7 +1234,7 @@ Among the leaves so obtained only the connector has an isolated singular point. 
 \let\l@subsubsection\@gobbletwo
 \parfillskip=0pt
 \rightskip=3.1em
-\tableofcontents
+\patchcmd{\@starttoc}{\global\@nobreakfalse}{\par\global\@nobreakfalse}{}{}\tableofcontents
 \makeatother
 \endgroup
 
@@ -2616,7 +2616,7 @@ If a tangent has smooth link, Simon's theorem~\cite[Theorem~5 and its corollary]
 gives uniqueness and smooth convergence on compact annuli. Indeed the
 multiplicity is one, so Allard regularity gives the initial graphical
 annuli along the tangent sequence. The convergence on all smaller scales
-implies isolation in \(S\). At a point admitting a tangent \(C_{3,4}\) or \(C_{2,5}\), the theorem of Edelen and Spolaor~\cite[Theorem~3.1]{Esp} applied along the tangent sequence gives isolation and uniqueness. Indeed the only singular alternative in that theorem is a graph over the quadratic cone with superlinear decay to its vertex. At a cylindrical tangent, uniqueness for minimizers follows from~\cite[Theorem~1.1]{Unique} and~\cite[Theorem~1]{FTW}, even at an isolated point. This proves uniqueness on \(S\setminus\mathcal B\). In particular
+implies isolation in \(S\). At a point admitting a tangent \(C_{3,4}\) or \(C_{2,5}\), the theorem of Edelen and Spolaor~\cite[Theorem~3.1]{Esp} applied along the tangent sequence gives isolation and uniqueness. Indeed the only singular alternative in that theorem is a graph over the quadratic cone with superlinear decay to its vertex. At a cylindrical tangent, uniqueness for minimizers follows from~\cite[Theorem~1.1]{Unique} and~\cite[Theorem~1]{FTW}, even at an isolated point. This proves uniqueness on \(S\setminus\mathcal B\). For \(x\in\mathcal B\), Theorem~\ref{coneclassification} gives the two allowed transverse models at every singular direction of any tangent at \(x\). The companion result~\cite[Theorem~1.1]{TangentRays} therefore gives uniqueness also at \(x\). At regular points the tangent is the tangent plane. In particular
 \[
  E=S'\setminus(A_{33}\cup A_{24}).
 \]
@@ -2633,7 +2633,7 @@ For any sequence \(x_i\in S\setminus\{x\}\) tending to \(x\), dilate by \(s_i^{-
 \formula[secant]{\(\displaystyle \limsup_i\Theta(x_i)\le\Theta_K(a)\le\theta_{24}.\)}
 For \(x\in E\) we also have \(\Theta_K(a)\le\Theta(x)-\delta\). Consequently \(E\) is precisely the set of discontinuities of \(\Theta|_S\). The drop there is bounded below by the same \(\delta\) from every direction.
 
-Let \(F\) be the subset of \(E\) at which some tangent cone has a singular ray of type \(24\). Write \(D'\) for the accumulation points of any set \(D\) in \(\Omega\). We first record what follows from the density gap alone. We have \(\Theta\ge\theta_{33}+\delta\) on \(E\). If the \(x_i\) belong to \(E\), the direction in~\eqref{secant} must therefore have type \(24\). This proves \(E'\subset F\). The same argument gives \(\overline{A_{24}}\setminus A_{24}\subset F\). On \(F\) we have \(\Theta\ge\theta_{24}+\delta\) by~\eqref{drop}, so~\eqref{secant} precludes accumulation of \(F\) anywhere in \(\Omega\). Thus \(E''=\varnothing\). Both the relatively discrete part \(E\setminus E'\) and \(E'\) are countable by second countability.
+Let \(F\) be the subset of \(E\) at which the tangent cone has a singular ray of type \(24\). Write \(D'\) for the accumulation points of any set \(D\) in \(\Omega\). We first record what follows from the density gap alone. We have \(\Theta\ge\theta_{33}+\delta\) on \(E\). If the \(x_i\) belong to \(E\), the direction in~\eqref{secant} must therefore have type \(24\). This proves \(E'\subset F\). The same argument gives \(\overline{A_{24}}\setminus A_{24}\subset F\). On \(F\) we have \(\Theta\ge\theta_{24}+\delta\) by~\eqref{drop}, so~\eqref{secant} precludes accumulation of \(F\) anywhere in \(\Omega\). Thus \(E''=\varnothing\). Both the relatively discrete part \(E\setminus E'\) and \(E'\) are countable by second countability.
 
 
 \subsection{The ends of the curves}
@@ -6489,7 +6489,7 @@ For a symmetric end $M$ we write $\Ome_\pm(M)$ for the two components of $\R^9\s
 \end{equation*}
 By Proposition~\ref{II:prop:axes}, a smooth symmetric end $M$ meets the union of $\{Z=0,\ y=0\}$ and $\{X=0,\ y=0\}$ in $\Gamma_{m(M)}$, and it does not meet the ball $B_{|m(M)|}$.
 
-\begin{lemma}[Ordering]\label{II:lem:fm-order}
+\begin{lemma}[Ordering]\phantomsection\label{II:lem:fm-order}
   \begin{enumerate}[label=\textup{(\roman*)}]
     \item Let $M$ be a symmetric end and let $z\in\reg\mb C$. As $s$ increases, the segment $\{z+s\,\nu_{\mb C}(z):\ |s|<r\}$ passes from $\Ome_-(M)$ into $\Ome_+(M)$ at each of its points on $M$. In particular there is at most one such point.
     \item Let $M$ and $N$ be disjoint symmetric ends. Then, after exchanging $M$ and $N$ if necessary, $N$ lies above $M$ outside a compact set, $N\subset\Ome_+(M)$, $\ol{\Ome_-(M)}\subset\Ome_-(N)$, and $\gamma(N,M)\geq0$.
@@ -7331,8 +7331,8 @@ in this neighborhood are isolated points.
  \mathcal H^1(A_\tau\cap B_s(x))=k_\tau s+o(s),\qquad
  \lim_{s\downarrow0}\frac{\mathcal H^1(S\cap B_s(x))}{2s}=\frac{k}{2}.
 \]
-\item Whenever \(s_i\downarrow0\) and \(M_{x,s_i}\to K\), after passage
-to a subsequence
+\item Let \(K\) be the unique tangent cone at \(x\). For every sequence
+\(s_i\downarrow0\) we have
 \[
  \frac{\gamma_j(s_i)-x}{s_i}\to a_j,\qquad
  P_{\gamma_j(s_i)}\to P(K,a_j),
@@ -7343,8 +7343,8 @@ corresponding types. Locally as Radon measures,
  s_i^{-1}(T_{x,s_i})_\#(\mathcal H^1\!\llcorner S)
  \rightharpoonup \sum_{j=1}^k\mathcal H^1\!\llcorner\R_+a_j .
 \]
-If the tangent at \(x\) is unique, each arc extends \(C^1\) to \(x\) and
-its tangent cylinders converge. If every tangent at \(x\) has exactly
+Each arc extends \(C^1\) to \(x\) and its tangent cylinders converge.
+If \(K\) has exactly
 \(k\) singular rays, then \(S=S'\) near \(x\).
 \end{enumerate}
 \end{proposition}
@@ -7409,13 +7409,13 @@ The cylinder convergence was proved above. Since \(s a_j'(s)=o(1)\),
 Changing variables on the arcs proves the measure convergence away from
 zero, and the length formulas exclude mass at zero.
 
-For a unique tangent \(K\) the cluster set of each continuous \(a_j(s)\)
-at zero is connected and lies in the finite set of singular directions
-of \(K\). Thus each direction converges, giving the \(C^1\) extension and
-cylinder convergence. Finally, isolated points approaching \(x\) would
-give, at their own radii, a tangent with a singular direction distinct
-from all \(k\) assigned directions by the exclusion balls. This proves
-the last assertion.
+By~\cite[Theorem~1.1]{TangentRays} the tangent \(K\) is unique. The cluster
+set of each continuous \(a_j(s)\) at zero is connected and lies in the
+finite set of singular directions of \(K\). Thus the limits are independent
+of the subsequence. Since \(s a_j'(s)=o(1)\), the arcs extend \(C^1\) to
+\(x\). Finally, isolated points approaching \(x\) would give, at their
+own radii, a singular direction of \(K\) distinct from all \(k\) assigned
+directions by the exclusion balls. This proves the last assertion.
 \end{proof}
 
 \subsection{How many curves can occur?}\label{cnt:curves}
@@ -13519,6 +13519,8 @@ in~\eqref{calc:e15-cert} on each cell. This contradiction excludes the split. Th
 \bibitem{SolomonWhite1989} B. Solomon and B. White, \emph{A strong maximum principle for varifolds that are stationary with respect to even parametric elliptic functionals}, \href{https://doi.org/10.1512/iumj.1989.38.38032}{Indiana Univ. Math. J. \textbf{38} (1989), 683--691}.
 
 \bibitem{Cyl} G. Sz\'ekelyhidi, \emph{Minimal hypersurfaces with cylindrical tangent cones}, \href{https://doi.org/10.4310/JDG/1777908179}{J. Differential Geom. \textbf{133} (2026), no.~1, 61--154}. See also \href{https://arxiv.org/abs/2107.14786}{arXiv:2107.14786}.
+
+\bibitem{TangentRays} \emph{Uniqueness and approach to a cone with singular rays}, companion research draft, December 2026, Theorem~1.1. The proof uses the transverse classification in Theorem~\ref{coneclassification} of the present paper, independent smoothings of the link, a multiscale gradient inequality and an annular comparison.
 
 \bibitem{Unique} G. Sz\'ekelyhidi, \emph{Uniqueness of certain cylindrical tangent cones}, Invent. Math. \textbf{246} (2026), 951--1021, \href{https://doi.org/10.1007/s00222-026-01445-1}{doi:10.1007/s00222-026-01445-1}. For the leaf expansion we use the numbering of \href{https://arxiv.org/abs/2012.02065}{arXiv:2012.02065}.
 

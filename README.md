@@ -2,19 +2,23 @@
 
 # The singular set of an area minimizing hypersurface in nine dimensions
 
-**[Explore the interactive project and proof maps](https://ariahala.github.io/projects/r9.html)**
+**[Project and proof maps with the uniqueness statement](https://lspolaor.github.io/r9.html)** · [Aria Halavati’s project page](https://ariahala.github.io/projects/r9.html)
 
-Research draft, 14 December 2026
+Research draft, 27 December 2026
 
-**[Download the standalone paper (PDF, 251 pages)](singular-set-R9.pdf)** · [Linked contents (p. 15)](singular-set-R9.pdf#page=15)
+**[Download the standalone paper (PDF, 252 pages)](singular-set-R9.pdf)** · [Linked contents (p. 15)](singular-set-R9.pdf#page=15)
 
 ## Main theorem in brief
 
 > Let $M$ be a perimeter-minimizing boundary in a neighborhood of a closed ball $\overline B_{2R}\subset\mathbb R^9$. For some $R<t<3R/2$, the singular set in $B_t$ consists of isolated points, finitely many real-analytic curves and finitely many exceptional points.
 >
 > There is a dimensional constant $C$ such that the total number of curves and exceptional points is at most $C$, and the singular set has total length at most $CR$ in $B_t$. Isolated singularities can accumulate only at exceptional points. At most $C$ arcs meet at each exceptional point.
+>
+> **Every point of $M$ has a unique tangent cone, including every exceptional point.**
 
-Whether exceptional points can occur and whether their tangent cones are unique remain open. [Geometric statement (p. 1)](singular-set-R9.pdf#page=1) · [Full Theorem 1.1 (p. 2)](singular-set-R9.pdf#page=2)
+Whether exceptional points occur remains open. For cones with singular rays, [§12](singular-set-R9.tex#L2619) uses Theorem 1.1 of the companion research draft *Uniqueness and approach to a cone with singular rays*. The companion proof is separate from this paper. The proofs await independent verification.
+
+[Geometric statement (p. 1)](singular-set-R9.pdf#page=1) · [Full Theorem 1.1 (p. 2)](singular-set-R9.pdf#page=2)
 
 ## How the tangent cone describes the singular set
 
@@ -23,20 +27,20 @@ By [Theorem 11.1 (p. 4)](singular-set-R9.pdf#page=4), the only nonflat perimeter
 in $\mathbb R^8$ are $C_{3,3}$ and $C_{2,4}$ up to rotation. Each gives
 a cylinder $\mathcal C_{p,q}=C_{p,q}\times\mathbb R$ in $\mathbb R^9$.
 
-- **Strongly isolated points.** If one tangent cone has a smooth link, the point is isolated and the tangent is unique.
+- **Strongly isolated points.** If the tangent cone has a smooth link, the point is isolated.
 - **Cylindrical points.** A point with either cylindrical tangent can be isolated. If other singularities accumulate there, $S$ is locally a single real-analytic arc.
-- **Other isolated points.** The argument leaves open the possibility of an isolated point at which every tangent has singular rays and none splits off a line.
+- **Other isolated points.** The argument leaves open the possibility of an isolated point whose tangent cone has singular rays and does not split off a line.
 
-Let $\mathcal B$ consist of the points of $S$ where no tangent is a rotation
+Let $\mathcal B$ consist of the points of $S$ where the tangent cone is not a rotation
 of one of the four models, namely the two cylinders, $C_{3,4}$ and $C_{2,5}$. [Theorem 33.1 (p. 153)](singular-set-R9.pdf#page=153)
 bounds the number of such points in $B_R$ by a dimensional constant.
 The exceptional set $E=\mathcal B\cap S'$ consists precisely of the points
 of $\mathcal B$ where other singularities accumulate. All points of
 $\mathcal B\setminus E$ are isolated in $S$.
 
-At a point of $E$, every tangent cone has trivial spine and finitely many
+At a point of $E$, the unique tangent cone has trivial spine and finitely many
 singular rays, at least one. By [Proposition 34.1 (p. 4)](singular-set-R9.pdf#page=4), if $k$ analytic arcs meet
-there, the length density of $S$ is $k/2$. If isolated singularities approach the point, some tangent must have at least
+there, the length density of $S$ is $k/2$. Each arc extends $C^1$ to the point and is tangent to a distinct singular ray. If isolated singularities approach the point, the cone must have at least
 $k+1$ singular rays. If $k=0$, isolated singularities necessarily accumulate there.
 
 For the [analytic alternative (Theorem 1.2)](singular-set-R9.pdf#page=3), stationarity suffices. The [classification at the Simons cylinder (Theorem 1.3)](singular-set-R9.pdf#page=5) identifies four possible entire models, including a quadratic family with a single singular leaf.
@@ -91,7 +95,7 @@ Each arrow in [Figure 1.5.1 (p. 7)](singular-set-R9.pdf#page=7) points from a re
 | [checks/polynomials.py](checks/polynomials.py) | The ten polynomial sign checks from [Section 28 (p. 112)](singular-set-R9.pdf#page=112), extracted from the source. |
 | [checks/singular-rays/](checks/singular-rays/) | Four supporting checks for the two cylinders, including trace estimates, cubic coefficients and density comparisons. |
 | [replay.txt](replay.txt) | An earlier record of the arithmetic checks with representative output. |
-| [SHA256SUMS](SHA256SUMS) | SHA-256 checksums for the repository bundle. [SHA256SUMS.ots](SHA256SUMS.ots) is the OpenTimestamps receipt for this snapshot. |
+| [SHA256SUMS](SHA256SUMS) | SHA-256 checksums for this revision, including the archived receipts. |
 
 ## Run the checks
 
@@ -125,7 +129,7 @@ python3 -B checks/singular-rays/verify_finiteness.py
 
 These checks cover finite inequalities, parameter covers and algebraic identities. The analytical and geometric arguments are in the manuscript. Lean formalization is a project goal.
 
-The bundle receipt timestamps the manifest above. To inspect it, run `ots info SHA256SUMS.ots` with the OpenTimestamps client installed. The [PDF receipt](singular-set-R9.pdf.ots) and [LaTeX receipt](singular-set-R9.tex.ots) correspond to this revision. The [preceding release](https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/2ecf7603a387514de1f3d27f6a70af061951e7db) retains its own receipts.
+The [archived manifest and OpenTimestamps receipts](timestamps/b7d7126/) refer to the [14 December draft](https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/b7d7126ae186f6703e665ee45594c046dd0835bf). The 27 December revision has a new checksum manifest and no new timestamp receipts.
 
 To rebuild the paper locally, use a TeX installation with `latexmk` and pdfLaTeX.
 
