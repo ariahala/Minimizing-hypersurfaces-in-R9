@@ -2,11 +2,13 @@
 
 # The singular set of an area minimizing hypersurface in nine dimensions
 
-**[Project and proof maps with the uniqueness statement](https://lspolaor.github.io/r9.html)** · [Aria Halavati’s project page](https://ariahala.github.io/projects/r9.html)
+**Aria Halavati, Zachary Lihn and Luca Spolaor**
+
+**[Project and proof maps](https://lspolaor.github.io/r9.html)** · [Project page on Aria Halavati’s site](https://ariahala.github.io/projects/r9.html)
 
 Research draft, 27 December 2026
 
-**[Download the standalone paper (PDF, 252 pages)](singular-set-R9.pdf)** · [Linked contents (p. 15)](singular-set-R9.pdf#page=15)
+**[Download the standalone paper (PDF, 264 pages)](singular-set-R9.pdf)** · [Linked contents (p. 15)](singular-set-R9.pdf#page=15)
 
 ## Main theorem in brief
 
@@ -44,6 +46,12 @@ there, the length density of $S$ is $k/2$. Each arc extends $C^1$ to the point a
 $k+1$ singular rays. If $k=0$, isolated singularities necessarily accumulate there.
 
 For the [analytic alternative (Theorem 1.2)](singular-set-R9.pdf#page=3), stationarity suffices. The [classification at the Simons cylinder (Theorem 1.3)](singular-set-R9.pdf#page=5) identifies four possible entire models, including a quadratic family with a single singular leaf.
+
+## Stationary cones with two and six singular rays
+
+[Theorem K.1 (p. 251)](singular-set-R9.pdf#page=251) gives two stationary boundary cones in $\mathbb R^9$ with trivial translation spine. In the [two-ray example](singular-set-R9.pdf#page=251), the transverse cones agree at opposite poles and the enclosed phase changes sides. In the [six-ray example](singular-set-R9.pdf#page=257), the rays are the two ends of each of three orthogonal axes. Every singularity of either link has unique tangent cone congruent to $C_{3,3}$.
+
+**Both cones are unstable.** Neither can be a blow-up of an area-minimizing boundary. The [illustrated examples](https://lspolaor.github.io/r9/exceptional.html#stationary) show the singular directions. The [six-ray supplement](checks/six-rays/construction.md) gives the derivation of inequality (K.12) and [replay instructions](checks/six-rays/construction.md#replaying-the-certificate) for its C++17 verifier. This supplement is separate from the classification archive attached to the PDF.
 
 ## Proof map
 
@@ -93,6 +101,7 @@ Each arrow in [Figure 1.5.1 (p. 7)](singular-set-R9.pdf#page=7) points from a re
 | [classification-checks.zip](classification-checks.zip) | The exact archive embedded in the PDF. |
 | [checks/classification/](checks/classification/) | The archive unpacked for inspection. It includes the verifier, rational tables and the integer factors in [rank2.npz](checks/classification/rank2.npz), [rank3.npz](checks/classification/rank3.npz) and [rank4.npz](checks/classification/rank4.npz). The three files correspond to the three sign cases and their 63 parameter cells. |
 | [checks/polynomials.py](checks/polynomials.py) | The ten polynomial sign checks from [Section 28 (p. 112)](singular-set-R9.pdf#page=112), extracted from the source. |
+| [checks/six-rays/](checks/six-rays/construction.md) | Stability inequality for the six-ray example, with interval verifier and coefficients. |
 | [checks/singular-rays/](checks/singular-rays/) | Four supporting checks for the two cylinders, including trace estimates, cubic coefficients and density comparisons. |
 | [replay.txt](replay.txt) | An earlier record of the arithmetic checks with representative output. |
 | [SHA256SUMS](SHA256SUMS) | SHA-256 checksums for this revision, including the archived receipts. |

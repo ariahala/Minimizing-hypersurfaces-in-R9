@@ -434,8 +434,8 @@ that scale in which it accounts for the whole singular set
 (Proposition~\ref{cnt:ends}). The limiting direction of the isolated
 points therefore misses all \(k\) directions. If \(k=0\), the definition
 of \(S'\) itself forces isolated points to accumulate at \(x\).
-Whether exceptional points occur remains open, as does the possibility
-of isolated singularities accumulating at such a point.
+Whether $E$ can be nonempty and whether this accumulation can occur are open.
+See Appendix~\ref{ex:stationary} for two unstable stationary cones.
 
 \subsection{The cylinder at infinity}\label{intro:stationary}
 One of the tools in the proof of Theorem~\ref{structure} is a
@@ -1208,7 +1208,7 @@ Among the leaves so obtained only the connector has an isolated singular point. 
 \begingroup
 \makeatletter
 \hypersetup{linktoc=all}
-\fontsize{10}{11.1}\selectfont
+\fontsize{10}{10.88}\selectfont
 \renewcommand{\contentsnamefont}{\normalfont\large\scshape}
 \renewcommand{\tocpart}[3]{#3}
 \renewcommand{\tocsection}[3]{%
@@ -13426,6 +13426,849 @@ in~\eqref{calc:e15-cert} on each cell. This contradiction excludes the split. Th
 \endgroup
 
 \clearpage
+\section{Stationary cones with two and six singular rays}\label{ex:stationary}
+
+A cone with singular rays can have trivial spine even when the singular
+set is a line and the transverse cones agree. We give two constructions
+that illustrate the role of the minimizing hypothesis in the question
+raised by Section~\ref{cnt:incident}.
+
+\begin{theorem}\label{ex:examples}
+There are two multiplicity-one stationary boundary cones in $\R^9$ with
+trivial translation spine and with the following links in $\sph^8$.
+\begin{enumerate}
+\item The first link has exactly two singular points, at opposite poles.
+In the common tangent space to $\sph^8$ at the poles, the two tangent
+cones are the same copy of $C_{3,3}$. The tangent sets of the enclosed
+phase occupy opposite sides of this cone.
+\item The second link has exactly six singular points, at the ends of
+three mutually orthogonal diameters. Each has tangent cone congruent to
+$C_{3,3}$. The area of this link is strictly less than
+$\tfrac32|\sph^7|$.
+\end{enumerate}
+In both cases the tangent cones of the link at the indicated points are
+unique. Both Euclidean cones are unstable on their regular parts.
+\end{theorem}
+
+In particular, neither example can occur as the tangent cone of an
+area-minimizing boundary. The existence of an exceptional point for such a
+boundary remains open. In each construction we minimize perimeter with
+symmetry constraints that permit some isometries to exchange the phases.
+Averaging gives stationarity for arbitrary variations. The instability
+proof in the second construction uses a computer-assisted inequality.
+
+\subsection{Two antipodal singularities}\label{ex:hopf}
+
+We construct the link by minimizing weighted perimeter under symmetry
+constraints and lifting the boundary through the quaternionic Hopf map.
+Two symmetries exchange the set and its complement.
+They force opposite choices of side at the two poles, while a rearrangement
+fixes the tangent quadric at both. We then use the intersection with the
+equator to test stability of the Euclidean cone.
+
+\topic{The quotient and its symmetries}
+Write the complement of the poles $a_\pm=(0,0,\pm1)$ in $\sph^8$ as
+\[
+   (\rho u,\rho v,t),\qquad (u,v)\in\sph^7\subset\mathbb H^2,\qquad
+   t=\tanh z,\quad \rho=\frac1{\cosh z}.
+\]
+The round metric is $\rho^2(\dd z^2+g_{\sph^7})$. In the product metric
+the quotient by common left multiplication by unit quaternions is
+\[
+   B=\R_z\times\sph^4(1/2),\qquad
+   a=|u|^2-|v|^2,\qquad (X,Y)=2\bar u v\in\R^2\times\R^2.
+\]
+We use unit coordinates $a^2+|X|^2+|Y|^2=1$ on the last factor, with
+one fourth the unit round metric. Indeed the fibers are great
+three-spheres and the differential in unit coordinates doubles lengths on
+$\{(\xi,\eta):\xi\bar u+\eta\bar v=0\}$, the horizontal subspace in
+$T_{(u,v)}\sph^7$. Thus the map is a Riemannian submersion. The perimeter
+of a lifted set in the round metric of $\sph^8$ is $|\sph^3|$ times
+its perimeter in $B$ with weight $\rho^7$. The formula holds for sets of
+locally finite perimeter by the area formula in local fiber charts, since
+the conormal of a lifted set is horizontal.
+
+Put $r=|X|$, $s=|Y|$ and $Q=r^2-s^2$. Minimize the weighted perimeter
+among sets invariant under $\mathrm O(2)\times\mathrm O(2)$ on the two
+blocks and taken to their complements by each of
+\[
+   J_a(a,X,Y,z)=(-a,Y,X,z),\qquad
+   J_z(a,X,Y,z)=(a,Y,X,-z).
+\]
+All conditions on sets hold up to null sets. We call a symmetry positive
+if it preserves the set and negative if it exchanges the two phases.
+The set $\{Q>0\}$ has finite weighted perimeter and is admissible.
+Local BV compactness and lower semicontinuity give a minimizer, since the
+symmetries pass to a local $L^1$ limit. Its perimeter varifold is stationary
+for the weight. Indeed, the flow of an invariant vector field preserves the
+constraints. The perimeter varifold is invariant under the full compact
+group, so averaging gives stationarity for every compactly supported field.
+
+\topic{A choice of minimizer}
+We can arrange that the support $\Sigma$ of the perimeter satisfies
+\begin{equation}\label{ex:hopf-sign}
+   \{Q=a=0\}\cup\{Q=z=0\}\ \subset\ \Sigma\ \subset\ \{Qaz\ge0\}.
+\end{equation}
+The left inclusion holds for every admissible set. Each indicated point
+is fixed by a negative symmetry, after composing with block rotations,
+so every small ball about it meets both phases in positive volume.
+
+For the other inclusion take $q=r^2/(1-a^2)$. In the open region $rs>0$
+the volume after integration over the block orbits is a constant times
+$(1-a^2)\,\dd a\,\dd z\,\dd q$. On invariant functions the inverse metric
+is diagonal in these variables with entries
+\[
+   4(1-a^2),\qquad 1,\qquad \frac{I(q)^2}{1-a^2},
+       \qquad I(q)=4\sqrt{q(1-q)} .
+\]
+Let $p(a,z)$ be the length of the subset of $(0,1)_q$ occupied by the
+minimizer. Replacing these subsets by $\{q>1-p(a,z)\}$ preserves the
+symmetries and does not increase the perimeter. To see this, the sum of
+the endpoint costs $I$ of any interval of length $l$ is at least $I(l)$,
+by concavity in the left endpoint and symmetry. Subadditivity of $I$ for
+lengths of sum at most one gives the same bound for unions of intervals,
+also countable by passage to the limit. For the BV derivative of the
+indicator take the absolute value of the last component, retaining the
+first two signed components. Apply the metric factors and project the
+resulting vector measure to the $(a,z)$ plane. The first two components
+give the weighted derivatives of $p$ by integration in $q$. The last
+dominates the cost of a single upper interval by slicing. The triangle
+inequality therefore bounds the perimeter below, up to the common
+constant, by
+\begin{equation}\label{ex:hopf-bv}
+ \int (1-a^2)\rho^7
+ \left|\left(2\sqrt{1-a^2}\,D_a p,\ D_zp,\
+       \frac{I(p)}{\sqrt{1-a^2}}\,\dd a\,\dd z\right)\right|.
+\end{equation}
+Here the bars denote total variation. The upper intervals attain this bound
+by the graph area formula for smooth $0<p<1$ and approximation in general.
+Indeed, on compact rectangles first move $p$ slightly towards $1/2$, then
+mollify. Convolution contracts variation with the coefficients frozen,
+the errors from varying coefficients tend to zero, and
+$I(p*\varphi_\delta)-I(p)*\varphi_\delta\to0$ in $L^1$ for a standard
+mollifier. Lower semicontinuity on the approximating sets, followed by
+removing the displacement and exhausting by rectangles with zero variation
+on their boundaries, gives the upper bound. The omitted sets $rs=0$
+have ambient codimension at least two. A tubular cutoff with cost tending
+to zero extends the perimeter bound across them.
+
+Either reflection $a\mapsto-a$ or $z\mapsto-z$ takes $p$ to $1-p$.
+Replace $p$ by
+\[
+                 \tfrac12-\sgn(az)\,|p-\tfrac12|.
+\]
+This preserves the reflection laws. In each quadrant the BV chain rule
+gives no increase in \eqref{ex:hopf-bv}, since the last component is
+unchanged and the map of $p$ is $1$-Lipschitz. On each axis the opposite
+traces sum to one, so the jump cost is unchanged. Use the upper intervals
+for this new function. On $\{az>0,Q<0\}$ the set is now empty, and on
+$\{az<0,Q>0\}$ it is full. This proves \eqref{ex:hopf-sign}.
+
+\topic{Local comparisons and tangents}
+We explain the regularity argument because at points fixed by a negative
+symmetry the comparison class is restricted. We use the usual compactness,
+slicing and regularity theorems for perimeter and the multiplicity-one
+regularity theorem of Allard~\cite{Maggi,SimonGMT,Allard}. Locally a smooth
+positive perimeter weight in ambient dimension $d$ can be absorbed by
+multiplying lengths by its $1/(d-1)$ power.
+
+Where the orbit under the positive subgroup is disjoint from its negative
+image, the set is locally perimeter minimizing for unrestricted changes.
+Take an open neighborhood invariant under the positive subgroup and disjoint from
+its negative image. If a compact change decreases perimeter there, average
+the new indicator over the positive subgroup. Convexity of variation and
+coarea give an invariant improving level set, still unchanged off
+a compact subset of the neighborhood. Copy this change with complementation
+on the negative image to contradict minimality. In the dimensions used
+below unrestricted local minimization gives smoothness. Also, whenever
+the orbit of the point is finite one need only respect its stabilizer in
+a small ball, since the change can be copied on disjoint translates.
+
+In such a ball, a tangent at the center is the multiplicity-one boundary
+of a cone minimizing for the linearized action of the stabilizer. Indeed,
+use invariant normal coordinates and rescale. Stationary monotonicity
+gives local perimeter bounds, so a subsequence converges in local $L^1$.
+The normalized metrics and weights converge smoothly on compact sets.
+Given a compact change of the limit set respecting the stabilizer, glue it
+to the rescaled sets along a slightly larger centered sphere. On an annulus
+where the competitor agrees with the limit, the trace discrepancy tends to
+zero along a subsequence for almost every radius by Fubini. Choose such a
+radius charging no perimeter for the sequence, limit or limiting measure.
+The gluing respects the action. First using the unchanged limit gives
+perimeter convergence by lower semicontinuity. Then using the competitor
+gives minimality. The weak convergence of the distributional normals and
+convergence of their variations identify the limiting varifold with the
+perimeter varifold of the limit set. In particular there is no extra
+multiplicity. Monotonicity gives conicality, also for the set since the
+radial derivative of its indicator vanishes. We will also use this gluing
+argument on translated strips, with cuts at constant heights.
+
+\topic{Orbits with $rs>0$}
+Here we can divide by the block rotations. The problem becomes a smooth
+weighted perimeter problem in the three variables $(a,z,\theta)$, where
+$r=\sqrt{1-a^2}\cos\theta$, $s=\sqrt{1-a^2}\sin\theta$ and the weight
+includes the orbit area. The residual action is generated by changing the
+signs of the pair $(\theta-\pi/4,a)$ or the pair $(\theta-\pi/4,z)$.
+Both generators exchange the phases. Each nonidentity element acts at its
+fixed points by a half-turn, with distinct axes where the axes meet.
+
+We claim that any tangent cone in this problem has smooth link. At a
+nonzero point of the cone its stabilizer is trivial or generated by a
+single half-turn. In the latter case a further tangent splits off the
+radial line, fixed pointwise by that half-turn. Its planar factor minimizes
+for changes respecting the induced action of $-I$ with the given sign.
+Indeed any improvement could be repeated along a long cylinder, with
+bounded cost at its ends. A planar boundary cone of locally finite perimeter
+consists of finitely many rays of multiplicity one, since its trace on the
+circle has finite perimeter. If more than two rays occur, choose a closest
+consecutive pair. Replace their radii in the unit disk by the chord, and
+do the same for the opposite pair. The opening angle is less than $\pi$.
+Switching the phases between each chord and the two radii respects either
+sign and strictly reduces length. Thus a nonempty planar factor is a line.
+With trivial stabilizer ordinary regularity suffices. Allard regularity
+therefore gives smoothness away from the vertex of the first tangent.
+Its link is a closed embedded geodesic in $\sph^2$, necessarily a single
+great circle since distinct great circles intersect. A second application
+of Allard regularity proves the claim of smoothness for the original
+boundary. The argument also applies with just one of the two generators.
+
+If just one block vanishes then $Q\ne0$ separates the positive and negative
+orbits. When $r=s=0$ the orbits are still separated unless $z=0$. We
+treat these last two points and the ends using the following observation.
+
+\topic{A sign condition in the four-sphere}
+Let $L^3\subset\sph^4$ be a nonempty smooth closed embedded minimal
+hypersurface in coordinates $(X,Y,b)\in\R^2\times\R^2\times\R$.
+We show that if $Qb\ge0$ on $L$, then $L=\{b=0\}$. Reversing $b$
+gives the same assertion for the other sign.
+
+The hypersurface is connected by the positive Ricci curvature second
+variation argument. It misses both pure $b$ points, since a tangent
+three-plane there would contain directions of both signs of $Q$.
+The hypersurface $Q=0$ is the spherical suspension of a minimal Clifford
+torus and is smooth away from those points. Local agreement with it would
+give agreement on the connected punctured suspension by analytic
+continuation and closedness, which is impossible. Assume $L$ is not the
+equator. Contact with just one of $Q=0$ and $b=0$ would be one-sided,
+contrary to the strong maximum principle. Thus the zero sets on $L$ agree.
+
+At a common zero the ambient spherical gradients are independent.
+If one restriction to $L$ is critical there, the other has a nonzero
+linear term. The critical one has a nonzero homogeneous harmonic leading
+term of degree at least two in orthonormal normal coordinates on $L$.
+Indeed, write the two tangent minimal hypersurfaces as analytic graphs
+over their common tangent space and subtract the equations. The principal
+part at the origin is the Laplacian, and the defining function restricted
+to $L$ differs from the graph difference by a nonvanishing factor.
+Orthogonality of the two leading terms on the unit sphere contradicts the
+product sign. Hence both restrictions are submersions at their common
+zeros, and $h=Q/b$ extends smoothly and strictly positively on $L$.
+
+Let $A_0=\operatorname{diag}(I_2,-I_2,0)$, let $X_0$ denote position and
+$n$ a local unit normal in the sphere. Set
+\[
+ R=|X|^2+|Y|^2,\qquad Y_0=2A_0X_0-he_b-QX_0,\qquad d=Y_0\cdot n .
+\]
+The vector $Y_0$ is tangent to the sphere and its projection to $TL$ is
+$b\nabla h$. Thus
+\[
+ d\,n=Y_0-b\nabla h,\qquad
+ Y_0^\top A_0Y_0=Q\big(4(1-R)+Q^2\big).
+\]
+At a critical point of $h$, $d\ne0$ because the $b$ component of $Y_0$
+is $-h(1+b^2)$. Using $\Delta Q=-8Q-2n^\top A_0n$ and $\Delta b=-3b$
+on $L$ now gives, near the minimum set of $h$,
+\[
+ \begin{split}
+  \dv(b^2\nabla h)&=b(\Delta Q-h\Delta b)\\
+  &=b^2\left(-5h-\frac{2h\big(4(1-R)+Q^2\big)}{d^2}
+                             +O(|\nabla h|)\right).
+ \end{split}
+\]
+The bracket is strictly negative there. Testing by $(k-h)_+$ with $k$
+just above the minimum gives a nonnegative integral on the left and a
+strictly negative one on the right, since $\{b\ne0\}$ is dense. This
+proves the observation.
+
+\topic{The two remaining points of the quotient}
+At $(a,z)=(\pm1,0)$ take a tangent in the five-dimensional manifold $B$.
+The orbit has two points, with stabilizer generated by the two block
+groups and the exchange of $X,Y$ coupled with reversal of $z$.
+The tangent is smooth away from the origin. Indeed, with both blocks
+nonzero the reduced three-dimensional argument applies with one
+half-turn, now in the variables given by the common radial coordinate
+in the blocks, their angle and $z$. At a single collapse or on the
+punctured $z$ axis the signed orbits are disjoint. Thus the tangent link
+is a smooth embedded minimal hypersurface of $\sph^4$ with multiplicity
+one. In orthonormal tangent coordinates the two blocks are rescaled by
+the same factor, so \eqref{ex:hopf-sign} gives a fixed sign for $Qz$
+on this link. The observation gives the equator, and Allard regularity
+gives smoothness at the original point. This proves smoothness throughout
+$B$.
+
+\topic{Lifting and the tangents at the poles}
+Let $M$ be the lift of $\Sigma$ with the two poles added. Both poles are
+in its closure by \eqref{ex:hopf-sign}. Off them the lift is smooth and
+minimal. For invariant variations this follows from the area formula,
+since the vertical part of the field is tangent to the fibers. For general
+variations average over the unit quaternions.
+
+The weighted area of $\Sigma$ on $[j,j+1]\times\sph^4(1/2)$ is
+$O(e^{-7|j|})$ for large $|j|$. Indeed, replace the set by $\{Q>0\}$
+on a slightly larger strip, choosing regular cut heights at distance at
+most one from the strip. Copy the change at the opposite end using $J_z$.
+It respects $J_a$, and both the trial perimeter and the entire areas of
+the cuts satisfy the bound. Summing the estimate gives area $O(\ell^7)$
+in a spherical ball of radius $\ell$ about either pole. A cutoff now
+extends both the finite perimeter property and stationarity across the
+poles.
+
+Translate by any $z_j\to+\infty$ using $\sigma=z-z_j$ and divide the
+weight by $\rho(z_j)^7$. The weights tend smoothly on compact strips to
+$e^{-7\sigma}$. The strip bound gives local compactness. Every compact
+comparison respecting the block action and $J_a$ can be copied at the
+opposite end. Gluing at constant heights as above therefore gives, along
+a subsequence, a locally minimizing limit for these symmetries with
+perimeter convergence. The limit is nontrivial on each full strip by
+the exchange $J_a$. Its boundary is smooth by the argument with one
+half-turn where $rs>0$ and by unrestricted local minimization at all
+collapses, including $a=\pm1$.
+
+Project onto the tangent space at $a_+$ and dilate by $1/\rho(z_j)$.
+On bounded translated strips the lift maps converge smoothly to
+\[
+                (\sigma,u,v)\longmapsto e^{-\sigma}(u,v).
+\]
+Indeed the radial coordinate is $\rho(z_j+\sigma)/\rho(z_j)$. The set
+convergence lifts by the fixed submersion and the perimeter convergence
+by fiber integration. This identifies the lifted limit with multiplicity
+one on compact annuli. It is a cone by stationary monotonicity. Hence the
+limiting quotient boundary is a product in $\sigma$ with a smooth closed
+embedded angular hypersurface in $\sph^4(1/2)$. Stationarity for the
+weight $e^{-7\sigma}$ gives ordinary minimality of this angular factor.
+Its support satisfies $Qa\ge0$ by \eqref{ex:hopf-sign}, so the sign
+condition in the four-sphere gives $a=0$. At the other end the sign
+reverses and the same conclusion holds.
+
+Every sequence of dilation scales is covered by this argument since
+$\rho$ takes all sufficiently small positive values on either end.
+The lift of $a=0$ is $|u|=|v|$. Thus both poles are singular, with the
+same unique tangent cone $C_{3,3}$ in their common transverse space.
+Convergence is smooth on compact annuli by Allard regularity and elliptic
+estimates. Equivalently the quotient boundaries converge smoothly on
+compact translated strips, by restriction to local sections of the
+submersion. At the positive end $p\le1/2$ for $a>0$. This inequality
+passes to the limit in local $L^1$, forcing the limiting phase to be
+$\{a<0\}$. At the negative end the phase is opposite by $J_z$.
+
+The singular set of the cone over $M$ is the line through the two
+poles. A nonzero translation symmetry would have to be along this line
+and, by dilation, would give invariance under every axial translation.
+The cone would then be $C_{3,3}\times\R$. Its link would have $a=0$
+everywhere off the poles, contradicting $\{Q=z=0\}\subset\Sigma$.
+
+\topic{Intersection with the equator}
+We need the full intersection for the stability test. In fact
+\begin{equation}\label{ex:hopf-equator}
+             \Sigma\cap\{z=0\}=\{Q=z=0\}.
+\end{equation}
+First $M\setminus\{a_\pm\}$ is connected. Smooth convergence to the
+connected transverse link on annuli gives a single component near each
+end, by overlapping annuli. Distinct components would therefore have
+disjoint compact closures. A shortest joining arc cannot end at a pole,
+since the Clifford tangent spans the tangent space and takes both signs of
+each nonzero linear functional. With both endpoints regular, parallel
+translation of an orthonormal basis perpendicular to the arc gives seven
+admissible variation fields. The endpoint terms in the sum of the second
+variations vanish by minimality, leaving minus seven times the length,
+a contradiction.
+
+At $z=0$ with $Qa\ne0$, \eqref{ex:hopf-sign} gives a local one-sided
+constraint on $t$. Since $\Delta_M t=-7t$, the strong minimum principle
+and analytic continuation would give $t\equiv0$, impossible at the ends.
+At $a=z=0$ with $Q\ne0$, the phase-preserving map $J_aJ_z$ fixes the
+point. It preserves the oriented normal, which must therefore have zero
+$a,z$ components. The two coordinate directions are then tangent to
+$\Sigma$, contrary to \eqref{ex:hopf-sign} since $az$ takes both signs
+locally on $\Sigma$. This proves \eqref{ex:hopf-equator}.
+
+Write the oriented unit normal of $\Sigma$ in the product metric as
+\[
+   N=\beta\partial_z+P,\qquad
+       P=(\mu_a,\mu_X X/r,\mu_Y Y/s).
+\]
+Here $P$ is a Euclidean vector in the embedding of the sphere of radius
+$1/2$, with coefficients along unit vectors. Block invariance gives this
+form and implies that the scalar coefficients extend locally Lipschitz
+across the collapses. Indeed the smooth vector component in a vanishing
+block vanishes there, and its derivative is locally bounded, so taking
+its scalar product with the radial unit vector has locally bounded
+derivative as well. On $\{z=0\}$ we have
+\begin{equation}\label{ex:hopf-normal}
+                    \mu_a=0,\qquad \mu_X+\mu_Y=0 .
+\end{equation}
+For $rs>0$ this follows because $\{Q=z=0\}$ lies in $\Sigma$ and its
+angular conormal is parallel to $(0,X,-Y)$. The identities extend by
+continuity to the two points of double collapse.
+
+\topic{Area and curvature}
+Put $\Theta=|M|/|\sph^7|$ and $\theta_*=15\pi/32$, the density of
+$C_{3,3}$. The trial set $\{Q>0\}$ gives
+\begin{equation}\label{ex:hopf-upper}
+                     \Theta\le \frac{\pi}{2}\theta_* .
+\end{equation}
+Indeed the angular boundary $Q=0$ is the suspension of the Clifford
+torus in $\sph^3$, whose area relative to an equatorial two-sphere is
+$\pi/2$. Suspension multiplies both areas by the same integral.
+The common radius factor, Hopf fiber volume and integration in $z$
+also cancel when comparing to $\{a=0\}$, whose lift is the suspension
+of the link of $C_{3,3}$.
+
+Use $\E$ for the normalized integral in $\dd\lambda=\rho^7\,\dd A_\Sigma$,
+equivalently the area average on the lift for invariant functions.
+On $\Sigma$ in the product metric put
+\[
+ p=\nabla z,\qquad y=\beta^2,\qquad w=|p|^2=1-y,\qquad x=t^2,\qquad
+ A=\nabla^B N,\qquad H=\tr A .
+\]
+Here $p$ now denotes a tangent vector field. Weighted stationarity and
+the product connection give
+\[
+ H=7t\beta,\qquad \dv_\lambda p=-7t,\qquad
+ \nabla p=-\beta A,\qquad \nabla\beta=Ap .
+\]
+The Ricci tensor on $\sph^4(1/2)$ is $12$ times the metric, so contracted
+Codazzi gives $\dv A=\nabla H-12\beta p$. Taking the divergence of $Ap$
+and using $\nabla t=\rho^2p$ yields
+\begin{equation}\label{ex:hopf-beta}
+  (\Delta-7t\nabla_p)\beta=-\big(|A|^2+(5+7x)w\big)\beta .
+\end{equation}
+All integrations by parts below are justified by cutting off at both
+ends. The product geometry and area on unit strips are uniformly bounded
+by smooth convergence, and the weights decay exponentially even after
+multiplication by $\rho^{-2}$.
+
+Define $U=\E y$, $V=\E(xy/\rho^2)$ and $Z=\E(x/\rho^2)$. We claim
+\begin{equation}\label{ex:hopf-averages}
+      5Z=1-U-2V,\qquad U+7V\le 1-\theta_*/\Theta .
+\end{equation}
+For the identity integrate
+\[
+       \dv_\lambda(\rho^{-2}t p)
+                    =\rho^{-2}\big((1+x)w-7x\big).
+\]
+For the inequality denote the pushforwards by $z$ of $w\,\dd A_\Sigma$
+and $y\,\dd A_\Sigma$ by $\mathcal D(z)\,\dd z$ and $\eta$ respectively.
+The first is absolutely continuous by coarea. Unweighted divergence
+$\dv p=-7ty$ gives $\mathcal D'=-7t\eta$ distributionally.
+At either end $\mathcal D$ tends to the area $d_*$ of the angular equator,
+by smooth convergence to the product there. On $z>0$ we have almost
+everywhere $\mathcal D(z)=d_*+\int_{(z,\infty)}7t\,\dd\eta$ and on
+$z<0$ the analogous expression with the other end. Integrate against
+$\rho^7\,\dd z$ and add $\int\rho^7\,\dd\eta$ to get $\lambda(\Sigma)$.
+The term $d_*\int\rho^7\,\dd z$ corresponds to density $\theta_*$.
+Changing variables by $\dd t=\rho^2\,\dd z$ therefore gives
+\[
+ 1-\frac{\theta_*}{\Theta}
+    =\E\left[y\left(1+7|t|\rho^{-7}
+             \int_0^{|t|}(1-\sigma^2)^{5/2}\,\dd\sigma\right)\right].
+\]
+The integral is at least $|t|\rho^5$, proving \eqref{ex:hopf-averages}.
+
+In the product metric upstairs the horizontal block of the shape operator
+is $A$ and the vertical block vanishes since the fibers are totally
+geodesic. The mixed block has squared norm $3w$ counted once. Indeed,
+along each unit vertical generator the derivative of the lifted normal is
+left multiplication of its angular part by a unit imaginary quaternion.
+It stays horizontal by quaternionic orthogonality to the position and is
+tangent by skew symmetry. Its squared length is $|P|^2=w$.
+The conformal change subtracts $t\beta$ times the identity before division
+by $\rho$. Using $H=7t\beta$, the spherical squared curvature is
+\[
+                   |A_M|^2=\rho^{-2}(|A|^2+6w-7xy).
+\]
+
+\topic{The instability test}
+Suppose the cone is stable. Separation of radial and angular variables in
+the stability inequality gives $\E|A_M|^2\le9$. Indeed use the radial
+factor $R^{-3}$ cut off on increasingly long logarithmic intervals,
+whose Hardy quotient tends to $9$. Use the constant angular test cut off
+near the poles. The angular cutoff energy tends to zero by the area
+bound, and smooth convergence on annuli gives integrability of
+$|A_M|^2$. Thus by \eqref{ex:hopf-averages},
+\[
+ \E(\rho^{-2}|A|^2)
+   \le 3+6U+13V-6Z
+   =\tfrac95+\tfrac{36}5U+\tfrac{77}5V .
+\]
+We compare the resulting bound on the Euclidean differential of $P$
+to the energy forced by \eqref{ex:hopf-normal}. First,
+\[
+                  |\dd P|^2=|A|^2-|Ap|^2+4yw .
+\]
+Indeed projection to the angular factor removes $|\nabla\beta|^2$.
+The radial term from its embedding at radius $1/2$ contributes $4yw$,
+since $\langle P,W_{\rm ang}\rangle=-\beta\langle p,W\rangle$ for
+$W\in T\Sigma$. Test \eqref{ex:hopf-beta} by $\rho^{-2}\beta$ in
+$\dd\lambda$. Integrating the cross term
+$\rho^{-2}t\langle p,\nabla y\rangle$ by the divergence used in
+\eqref{ex:hopf-averages} gives
+\[
+ \E(\rho^{-2}|Ap|^2)
+   =\E\big[\rho^{-2}y\big(|A|^2+(6+8x)w-7x\big)\big].
+\]
+Consequently
+\begin{equation}\label{ex:hopf-energy}
+ \begin{split}
+ \E(\rho^{-2}|\dd P|^2)
+   &=\E\big[\rho^{-2}\big(w|A|^2-(2+8x)yw+7xy\big)\big]\\
+   &\le \tfrac95+\tfrac{36}5U+\tfrac{112}5V .
+ \end{split}
+\end{equation}
+
+For a bounded locally Lipschitz function $f$ on $\Sigma$ of finite lifted
+Dirichlet energy vanishing on $\{z=0\}$, we have
+\[
+                \E(\rho^{-2}|\dd f|^2)\ge 7\E f^2 .
+\]
+In fact the left side is the spherical Dirichlet integral of the lift
+with normalized area. On each side of the equator the positive function
+$|t|$ solves $-\Delta_M |t|=7|t|$. For compactly supported tests there,
+the energy difference is the integral of $t^2|\nabla_M(f/|t|)|^2$.
+For the general case first take $(|f|-\eps)_+$, cut off at the poles,
+then remove the cutoffs and let $\eps\downarrow0$.
+
+Apply this inequality to $\mu_a$ and $(\mu_X+\mu_Y)/\sqrt2$ using
+\eqref{ex:hopf-normal}. In $|\dd P|^2$ the scalar derivative terms
+are orthogonal to the derivatives of the unit block directions, which
+contribute $4\mu_X^2/r^2+4\mu_Y^2/s^2$ since the orbit radii are $r/2$
+and $s/2$. The collapses have zero area, and \eqref{ex:hopf-energy}
+gives finiteness of all these energies. Using $\rho\le1$ and
+$r^2+s^2\le1$, Cauchy's inequality yields
+\[
+ \begin{split}
+ \E(\rho^{-2}|\dd P|^2)
+ &\ge \E\big[7\mu_a^2+\tfrac72(\mu_X+\mu_Y)^2
+                         +4(|\mu_X|+|\mu_Y|)^2\big]\\
+ &\ge 7\E|P|^2=7(1-U).
+ \end{split}
+\]
+For the last inequality the pointwise excess is
+$\tfrac12(\mu_X^2+\mu_Y^2)+7\mu_X\mu_Y+8|\mu_X\mu_Y|\ge0$.
+Combining with \eqref{ex:hopf-energy} and \eqref{ex:hopf-averages} gives
+\[
+           26\le71U+112V\le71(1-\theta_*/\Theta).
+\]
+This forces $\Theta\ge(71/45)\theta_*$, contradicting
+\eqref{ex:hopf-upper} since $\pi/2<71/45$. The cone is therefore unstable.
+
+\subsection{Six singularities on three axes}\label{ex:six}
+
+Write $(X,Z,w)\in\R^3\oplus\R^3\oplus\R^3$ and put
+\[
+ r=|X|,\qquad s=|Z|,\qquad Q=r^2-s^2,\qquad P=w_1w_2w_3 .
+\]
+The singularities of the link $L$ will be the points $\sigma e_i$,
+where $e_1,e_2,e_3$ are the coordinate vectors in the last summand and
+$\sigma=\pm1$. We will determine the tangent of $L$ at each of them
+in the coordinates of $e_i^\perp$. Its equation is
+\begin{equation}\label{ex:quadric}
+            Q=2\sigma w_jw_k,\qquad \{i,j,k\}=\{1,2,3\}.
+\end{equation}
+The construction starts with the symmetries of
+\cite[Proposition~6]{SixDirections}. The main step is to choose a
+minimizer satisfying a sign condition that persists at every blow-up.
+
+\topic{The signed perimeter problem}
+Consider sets invariant under independent orthogonal actions on $X,Z$ and permutations of $w$.
+Exchanging $X,Z$ while negating any single $w_i$ must exchange the set and its complement, modulo null sets.
+Call this the signed action.
+The class is closed in $L^1$ and has fixed half volume.
+The direct method applies with trial set $Q>0$.
+Its boundary $C_{2,2}\times\R^3$ on the sphere has normalized area $|\sph^2(1/\sqrt2)|^2/|\sph^4|=3/2$.
+For $\rho^2=r^2+s^2$ use a normal variation with speed
+\[
+ \rho^{-3/2}\zeta((\log\rho)/T)\,\omega_1\omega_2\omega_3,\qquad
+ \omega=w/|w|,\qquad 0\ne\zeta\in C^\infty_c((-2,-1)).
+\]
+The speed changes sign precisely as the normal does.
+Near $\rho=0$ the area element is a constant times
+$\rho^4(1+O(\rho^2))\,d\rho$ times the orbit and $\omega$ elements.
+The squared curvature is $4/\rho^2$.
+In the second variation divided by $T$ the radial and curvature terms tend together to a positive constant times
+$(9/4-4)\int\zeta^2$, and the other terms tend to zero.
+This proves the strict bound.
+
+\begin{lemma}\label{ex:sign}
+A minimizer can be chosen with
+\[
+ L\subset\{QP\ge0\},\qquad \{Q=w_i=0\}\subset L\quad (1\le i\le3),
+\]
+where $L$ is the support of the perimeter measure.
+\end{lemma}
+\begin{proof}
+On $|w|<1$ set $D=1-|w|^2$, $G=I-ww^t$,
+$r=\sqrt D\sin\theta$, $s=\sqrt D\cos\theta$, $0\le\theta\le\pi/2$.
+The variable
+\[
+ t=(2\theta-\tfrac12\sin4\theta)/\pi,\qquad
+ I_0(t)=dt/d\theta=(4/\pi)\sin^2 2\theta
+\]
+is uniform on each fiber.
+The spherical volume after integration over the two orbits is a fixed multiple of $D^2\,dw\,dt$.
+The inverse metric on invariant functions has blocks $G$ and $I_0(t)^2/D$.
+The profile $I_0$ is symmetric, zero at the endpoints and strictly concave since $I_0'=4\cot2\theta$.
+
+Write $u$ for the indicator and $p(w)=\int_0^1u(w,t)\,dt$.
+Suppressing the volume constant, the perimeter is at least
+\begin{equation}\label{ex:cost}
+ \int D^2\sqrt{|G^{1/2}\nabla p|^2+I_0(p)^2/D}\,dw
+ +\int D^2|G^{1/2}D^s p|.
+\end{equation}
+Indeed take the total variation of the vector measure with entries $G^{1/2}D_wu$ and $D^{-1/2} I_0(t)|D_tu|$, weighted by $D^2$.
+Projection onto the base can only decrease it.
+The first entry projects to $G^{1/2}Dp$ locally.
+For the second, an interval of length $l$ costs at least $I_0(l)$ by concavity in its left endpoint, including intervals touching the boundary.
+Subadditivity and slicing prove the bound.
+The axes omitted in the coordinates have codimension at least three and carry no perimeter.
+
+The upper interval $t>1-p(w)$ attains \eqref{ex:cost}.
+For smooth $p$ strictly between zero and one this is the area formula.
+Locally on compact subballs approximate $p$ by convolution, first moving its values slightly into $(0,1)$.
+For the upper bound convolve the pair $(Dp,I_0(p)\,dw)$, use convexity of the norm with coefficients frozen on the convolution balls and use $I_0(p_\delta)-I_0(p)*\varphi_\delta\to0$ in $L^1$.
+Lower semicontinuity and exhaustion by subballs with zero boundary variation give the assertion.
+Extension over omitted axes adds no cost by a tubular cutoff.
+
+The upper intervals respect the signed action since interchanging blocks replaces $t$ by $1-t$.
+Now replace $p$ by
+\[
+ \tfrac12-\sgn(P)|p-\tfrac12|.
+\]
+Inside each octant the BV chain rule and symmetry of $I_0$ give no increase of \eqref{ex:cost}.
+On each wall the two original traces sum to one.
+Their absolute difference is preserved and intersections of walls carry no variation.
+The new upper intervals obey the action and have boundary in $QP\ge0$.
+At $Q=w_i=0$ a phase-exchanging symmetry fixes the point, using block rotations if necessary.
+Neither phase can fill any ball there.
+\end{proof}
+
+\topic{Reduction at the free directions}
+Let $K$ be the boundary cone obtained from Lemma~\ref{ex:sign}.
+Radial coarea and signed angular minimality imply that $K$ minimizes perimeter under compact changes respecting the signed action.
+Indeed almost every radial slice costs at least $|L|$ in unit coordinates.
+Integrating against $R^7\,\dd R$ gives a lower bound on the perimeter in a centered ball containing the change, with equality for the cone.
+First variation vanishes for equivariant fields, hence for all fields by averaging since the perimeter measure and tangent planes transform without a sign.
+At $\pm e_i$ a regular normal would be in the $w$-space by block rotations.
+It would have to reverse under each of the two other coordinate flips with block exchange, which is impossible.
+
+On either of the open sets $Q>0$ and $Q<0$, $K$ is locally perimeter minimizing under arbitrary changes.
+Average a hypothetical compact improvement in the first open set over the phase-preserving subgroup, which preserves $Q$.
+Use an invariant bounded open neighborhood of the union of the changed regions with closure in $Q>0$.
+Convexity of variation followed by coarea gives an invariant improving level set.
+Copy its change by a phase-exchanging element and complementation to $Q<0$.
+This contradicts signed minimality.
+The same proof works in the second open set.
+
+We take iterated stationary varifold tangents at nonzero pure $w$ directions $(0,0,w)$ in the current support, splitting off the radial line after each blow-up.
+All the resulting cones in ambient dimension $d\le8$ are nonzero by monotonicity, are integral, have density below $3/2$ by monotonicity, and retain the independent block rotations.
+Local perimeter minimality on $Q\ne0$ persists.
+Indeed dilations about free points preserve these open sets, and local compactness of minimizing boundaries gives convergence with perimeter there.
+A product boundary which minimizes locally has a minimizing factor.
+To see this, its phase is constant along the line by vanishing directional variation, and an improvement in the factor can be repeated on a long interval with bounded end cost.
+These arguments take place entirely inside $Q\ne0$.
+
+We first show that all these cones, including $K$, are smooth on $r+s>0$.
+For $Q\ne0$ this follows from the dimension bound $d-8$ on the singular set and the presence of an orbit of dimension at least two.
+At $r=s>0$ a tangent splits off the radial and four independent orbit directions.
+Indeed the rescaled actions converge to translations and the radial line splits by conicality.
+The remaining stationary integral cone has ambient dimension at most four.
+Such a hypersurface cone of density below $3/2$ is flat.
+In ambient dimension one a zero-dimensional cone is a multiple of the origin.
+In dimension two count half-lines with multiplicity and use balance.
+Induction by tangent splitting and Allard regularity then gives smooth embedded links.
+In $\sph^2$ these are great circles.
+In $\sph^3$ a minimal sphere is equatorial by Hopf's theorem, and positive genus requires area at least $2\pi^2>6\pi$ by \cite[Theorem B]{MN}.
+Multiplicity is one by the density bound.
+Allard regularity proves the assertion.
+
+At a pure $w$ point, the factors of $P$ which vanish are orthogonal coordinate functions on the remaining free space.
+Nonzero factors can be replaced by their signs in the limiting constraint.
+The same rule holds at every subsequent reduction.
+The forced sets of Lemma~\ref{ex:sign} persist for each vanishing factor, since their dilations contain those sets in transverse coordinates and stationary supports converge locally.
+After changing signs, the possible constraints on a transverse tangent are
+\[
+ Q\ge0,\qquad Qb\ge0,\qquad Q\psi\ge0,\quad \psi=2ab.
+\]
+These cases correspond to zero, one and two vanishing factors of $P$, respectively.
+Here $a,b$ denote orthogonal unit free coordinates, and each listed free factor $f$ forces $\{Q=f=0\}$ in the support.
+Passing to a new tangent removes at least one free dimension.
+We will use this fact to treat the constraints in order.
+
+\topic{The three sign constraints}
+Write $m=d-2$ for the dimension of a transverse link, $x$ for its position, $\nu$ for a local unit normal and $A=\operatorname{diag}(I_3,-I_3,0)$.
+Set $R=r^2+s^2$.
+On its smooth part,
+\begin{equation}\label{ex:lap}
+ \Delta Q=-2(m+1)Q-2\nu^tA\nu .
+\end{equation}
+This follows by tracing the Hessian and using $\Delta x=-mx$.
+
+\topic{No remaining factor}
+The case $Q\ge0$ is impossible by induction from $d=6$ to $8$.
+Any pure $w$ direction in the support would reduce to the same problem in lower dimension.
+Thus the link is smooth.
+Contact at $Q=0$ forces coincidence with the regular product by the one-sided maximum principle.
+Continuation along its connected regular part would give density at least $3/2$.
+If the minimum of $Q$ were positive it would be less than one by dimension.
+At a minimizing point $\nu$ would be parallel to $Ax-Qx$.
+Hence
+\[
+ \nu^t A\nu=Q\,\frac{1-2R+Q^2}{R-Q^2}\ge -Q .
+\]
+This contradicts \eqref{ex:lap} at the minimum.
+
+\topic{One remaining factor}
+We prove that the cone is the plane $b=0$, first for $d=7$ and then for $d=8$.
+A pure $w$ direction with $b\ne0$ is excluded by the preceding case.
+For $d=8$ the remaining free axis at $b=0$ reduces to the one-factor problem in dimension seven, hence gives regularity by induction.
+The link is smooth, connected by Frankel's theorem, and real analytic.
+
+Suppose it differs from $b=0$.
+Then $h=Q/b$ extends smoothly and strictly positively.
+Here and below we use the following elementary observation.
+At tangency of two distinct analytic minimal graphs their first nonzero difference in orthonormal tangent coordinates is harmonic, by subtracting the two equations and taking the lowest degree.
+A nonzero homogeneous harmonic polynomial whose product with a given nonzero homogeneous harmonic polynomial is nonnegative must have the same degree, by orthogonality on the sphere.
+
+At $r+s>0$, vanishing of just one of $Q,b$ gives forbidden one-sided contact with the product or plane.
+At a common zero the ambient spherical gradients are independent.
+If one restriction has zero differential, the other has a linear leading term.
+The tangent restriction has harmonic leading term of degree at least two by the observation, since a defining function differs from graph height by a nonvanishing factor.
+This contradicts the sign constraint.
+Both restrictions are thus submersions with the same zero set, giving the assertion by division.
+
+At a pure point of the extra axis the normal is in the $b$ direction by symmetry.
+The link is an analytic graph $b=B(r^2,s^2)$ in spherical coordinates by block invariance.
+The forced set implies divisibility by $Q$ (also seen by restricting the convergent power series to equal arguments).
+Its first nonzero term is harmonic with the sign of $Q$, hence is a positive multiple of $Q$.
+This proves the extension everywhere.
+
+Let $Y=2Ax-he_b-Qx$ and $d_0=Y\cdot\nu$.
+Then
+\[
+ d_0\nu=Y-b\nabla h,\qquad
+ Y^tAY=Q(4(1-R)+Q^2).
+\]
+At critical points $d_0\ne0$ since $Y\cdot e_b=-h-Qb<0$.
+Near the compact minimum set use \eqref{ex:lap} and $\Delta b=-mb$ to obtain
+\begin{align*}
+ \diver(b^2\nabla h)&=b\Delta Q-Q\Delta b\\
+ &=b^2\left[-(m+2)h-\frac{2h(4(1-R)+Q^2)}{d_0^2}
+ +O(|\nabla h|)\right].
+\end{align*}
+The error follows by expanding the square of $Y-b\nabla h$ in the form $A$.
+The bracket is strictly negative in a neighborhood of the minimum set.
+Testing with $(k-h)_+$ just above the minimum gives a nonnegative left integral and a strictly negative right integral.
+This proves flatness.
+
+\topic{Two remaining factors}
+Here $d=8$.
+Pure free directions with $ab\ne0$ are excluded and those with $ab=0$ are regular by the one-factor case.
+Again the link is smooth, connected and analytic.
+Neither coordinate plane contains it by the two forced sets, and coincidence with the regular product is excluded by density.
+
+We claim $h=Q/\psi$ extends smoothly and strictly positively.
+Where one free coordinate is nonzero the preceding division argument applies, including the graph argument at a pure axis.
+Where both vanish, suppose first $Q\ne0$.
+The tangent space projects to a subspace of the $ab$-plane on which $ab$ has fixed weak sign.
+That subspace is a line by codimension.
+The normal therefore lies in the free two-plane.
+After interchanging coordinates write the link locally as a graph for $b$ in the coordinates on $\sph^5$ and $a$, where the first six components are scaled to length $\sqrt{1-a^2-b^2}$.
+The sign for both signs of $a$ forces graph value zero at $a=0$.
+Thus an open piece of $\sph^5=\{a=b=0\}$ lies in the link.
+The whole equator lies in it by continuation of local analytic defining functions along this connected sphere.
+At $Q=0$ on this equator the two forced sheets supply both additional directions $e_a,e_b$, contradicting the dimension of the link.
+
+At $a=b=Q=0$ the tangent spaces of the two forced sheets span the tangent space of $Q=0$.
+The invariant graph $Q=F(a,b)$ vanishes on both axes, so is divisible by $ab$.
+Its first nonzero term is harmonic by comparison with $Q=0$ (the free coordinates are orthonormal at the point), and has the sign of $ab$.
+Hence it is a positive multiple of $ab$.
+This proves the claim.
+
+Let $A_h$ be the matrix of $Q-h\psi$, with $h$ frozen at the point.
+Its last block has zero diagonal and off-diagonal entries $-h$.
+With $d_0=2\nu\cdot A_hx$,
+\[
+ d_0\nu=2A_hx-\psi\nabla h,\qquad x^tA_h^3x=h(1-h^2)\psi .
+\]
+At critical points $d_0\ne0$ by invertibility.
+Applying \eqref{ex:lap} to both quadratic forms yields near those points
+\[
+ \diver(\psi^2\nabla h)=-2\psi\,\nu^tA_h\nu
+ =\psi^2\left[\frac{8h(h^2-1)}{d_0^2}+O(|\nabla h|)\right].
+\]
+If the maximum exceeds one, test with $(h-k)_+$ just below it.
+If the minimum is less than one, test with $(k-h)_+$ just above it.
+Each gives a strict contradiction since the weights are positive on a dense open set.
+Thus $h=1$.
+The support equals the full quadratic cone by dimension and connectedness of its link.
+
+Restoring the sign of the deleted factor proves \eqref{ex:quadric} for every transverse tangent.
+Diagonalization gives four eigenvalues of each sign.
+Density below $3/2$ excludes higher multiplicity.
+The preceding reductions show there are no other singular directions.
+A translation leaving $K$ invariant must preserve the union of the six singular rays, hence fixes their unique common vertex.
+
+\topic{Instability of the cone with six rays}
+Write $\Theta=|L|/|\sph^7|$, let $\E$ denote averaging on $L$ and put
+\[
+ k(u)=(1-u^2)^{-7/2}\int_0^u(1-y^2)^{5/2}\,\dd y,\qquad
+ \nu_i=\nu\cdot e_i .
+\]
+We use the following computer-assisted estimate from
+\cite[Theorem~8]{SixDirections}. Let a closed, two-sided minimal link in
+$\sph^8$ be invariant under independent rotations of $X$ and $Z$ and
+smoothly embedded outside finitely many conical points. Suppose that
+at each such point the area in a ball of radius $t$ is $O(t^7)$ and
+the curvature on the annulus of scale $t$ is $O(1/t)$. If the Euclidean
+cone is stable on its regular part, then
+\begin{equation}\label{ex:cert}
+                  \E\sum_{i=1}^3 k'(w_i)\nu_i^2\ge 0.05476 .
+\end{equation}
+Here $k'(u)$ is the function denoted by $H(u^2)$ in that estimate.
+The interval computation for the estimate, replayed with the supplied
+coefficients, covers $771040$ terminal boxes in total, with maximum depth $32$.
+
+Our link is two-sided as a boundary. At each pole, the unique
+multiplicity-one tangent just identified gives smooth convergence on
+compact annuli by Allard regularity and elliptic estimates. This yields
+both local bounds in the estimate.
+
+On the regular part of $L$ we have $\Delta w_i=-7w_i$ and
+$|\nabla w_i|^2=1-w_i^2-\nu_i^2$. Hence
+\[
+ \diver(k(w_i)\nabla w_i)=1-k'(w_i)\nu_i^2 .
+\]
+Excise geodesic balls of radius $t$ around the six points and integrate.
+At each of $\pm e_i$ we have $w_i=\pm\cos t$ on the cut and the
+magnitude of its outward conormal derivative is $(1+o(1))\sin t$.
+The signs of this derivative and $k(w_i)$ agree. By annular convergence,
+the area of the cut is $(1+o(1))|\sph^6|\theta_* t^6$, where
+$\theta_*=15\pi/32$ as above. The limiting flux at each of these two
+points is therefore
+\[
+ |\sph^6|\theta_*\int_0^1(1-y^2)^{5/2}\,\dd y
+      =\tfrac12|\sph^7|\theta_* .
+\]
+The remaining four cuts contribute zero in the limit. Since $k'>0$,
+monotone convergence and the strict area bound give
+\[
+ \E\sum_{i=1}^3 k'(w_i)\nu_i^2
+       =3(1-\theta_*/\Theta)<3-15\pi/16<0.05476 .
+\]
+This contradicts \eqref{ex:cert} under the stability hypothesis and
+completes the proof of Theorem~\ref{ex:examples}.
+
+\clearpage
 \begin{thebibliography}{99}
 
 \bibitem{Alexandrov1962} A.~D. Alexandrov, \emph{A characteristic property of spheres}, \href{https://doi.org/10.1007/BF02413056}{Ann. Mat. Pura Appl. (4) \textbf{58} (1962), 303--315}.
@@ -13466,6 +14309,10 @@ in~\eqref{calc:e15-cert} on each cell. This contradiction excludes the split. Th
 
 \bibitem{Giusti1984MinimalSurfaces} E. Giusti, \href{https://doi.org/10.1007/978-1-4684-9486-0}{\emph{Minimal Surfaces and Functions of Bounded Variation}}, Monographs in Mathematics \textbf{80}, Birkh\"auser, Boston, 1984.
 
+\bibitem{SixDirections} A. Halavati, Z. Lihn and L. Spolaor, \emph{Two symmetry constructions with many singular rays}, research notes, 14 December 2026, Proposition~6 and Theorem~8. The \href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/checks/six-rays/construction.md}{verification supplement} contains the derivation of Theorem~8, the interval verifier and the coefficients.
+
+\bibitem{TangentRays} A. Halavati, Z. Lihn and L. Spolaor, \emph{Uniqueness and approach to a cone with singular rays}, companion research draft, December 2026, Theorem~1.1. The proof uses the transverse classification in Theorem~\ref{coneclassification} of the present paper, independent smoothings of the link, a multiscale gradient inequality and an annular comparison.
+
 \bibitem{HSstrata} A. Halavati and L. Spolaor, \emph{Higher regularity and analyticity of \(C^{1,\alpha}\) singular strata} (2026).
 
 \bibitem{HaS} A. Halavati and L. Spolaor, \emph{On cylindrical singularities of minimal hypersurfaces}, \href{https://arxiv.org/abs/2610.10754}{arXiv:2610.10754} (2026).
@@ -13485,6 +14332,8 @@ in~\eqref{calc:e15-cert} on each cell. This contradiction excludes the split. Th
 \bibitem{Loh} J. Lohkamp, \emph{Hyperbolic unfoldings of minimal hypersurfaces}, \href{https://arxiv.org/abs/1805.02180}{arXiv:1805.02180} (2018), Appendix A.
 
 \bibitem{Maggi} F. Maggi, \emph{Sets of Finite Perimeter and Geometric Variational Problems}, Cambridge Studies in Advanced Mathematics \textbf{135}, Cambridge University Press, Cambridge (2012).
+
+\bibitem{MN} F.~C. Marques and A. Neves, \emph{Min-max theory and the Willmore conjecture}, \href{https://arxiv.org/abs/1202.6036}{Ann. of Math. (2) \textbf{179} (2014), 683--782}.
 
 \bibitem{MP} R. Mazzeo and G. J. Parker, \emph{Nonproduct minimal submanifolds with cylindrical tangent cones}, \href{https://arxiv.org/abs/2610.20862v2}{arXiv:2610.20862v2} (2026).
 
@@ -13519,8 +14368,6 @@ in~\eqref{calc:e15-cert} on each cell. This contradiction excludes the split. Th
 \bibitem{SolomonWhite1989} B. Solomon and B. White, \emph{A strong maximum principle for varifolds that are stationary with respect to even parametric elliptic functionals}, \href{https://doi.org/10.1512/iumj.1989.38.38032}{Indiana Univ. Math. J. \textbf{38} (1989), 683--691}.
 
 \bibitem{Cyl} G. Sz\'ekelyhidi, \emph{Minimal hypersurfaces with cylindrical tangent cones}, \href{https://doi.org/10.4310/JDG/1777908179}{J. Differential Geom. \textbf{133} (2026), no.~1, 61--154}. See also \href{https://arxiv.org/abs/2107.14786}{arXiv:2107.14786}.
-
-\bibitem{TangentRays} \emph{Uniqueness and approach to a cone with singular rays}, companion research draft, December 2026, Theorem~1.1. The proof uses the transverse classification in Theorem~\ref{coneclassification} of the present paper, independent smoothings of the link, a multiscale gradient inequality and an annular comparison.
 
 \bibitem{Unique} G. Sz\'ekelyhidi, \emph{Uniqueness of certain cylindrical tangent cones}, Invent. Math. \textbf{246} (2026), 951--1021, \href{https://doi.org/10.1007/s00222-026-01445-1}{doi:10.1007/s00222-026-01445-1}. For the leaf expansion we use the numbering of \href{https://arxiv.org/abs/2012.02065}{arXiv:2012.02065}.
 
