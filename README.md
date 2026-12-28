@@ -8,7 +8,7 @@
 
 Research draft, 27 December 2026
 
-**[Download the standalone paper (PDF, 273 pages)](singular-set-R9.pdf)** · [Linked contents (p. 15)](singular-set-R9.pdf#page=15)
+**[Download the standalone paper (PDF, 279 pages)](singular-set-R9.pdf)** · [Linked contents (p. 15)](singular-set-R9.pdf#page=15)
 
 ## Main theorem in brief
 
