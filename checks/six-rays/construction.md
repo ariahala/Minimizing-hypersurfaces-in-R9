@@ -2,7 +2,7 @@
 
 **Aria Halavati, Zachary Lihn and Luca Spolaor**
 
-Verification supplement to [Appendix K of the manuscript](../../singular-set-R9.pdf#page=251). We derive inequality (K.12) of the paper. The passage from that inequality to instability is on [pages 261–262](../../singular-set-R9.pdf#page=261).
+Verification supplement to [Appendix K of the manuscript](../../singular-set-R9.pdf#page=305). We derive inequality (K.12) of the paper. The passage from that inequality to instability is on [pages 315–316](../../singular-set-R9.pdf#page=315).
 
 The **[replay instructions](#replaying-the-certificate)** use [the C++17 verifier](construction_cert.cpp) and [the integer coefficients](construction_coeffs.txt). The geometric argument below reduces stability to an inequality in five variables. The verifier proves the required pointwise comparison by interval bounds in the three spatial variables and polynomial inequalities in the other two.
 

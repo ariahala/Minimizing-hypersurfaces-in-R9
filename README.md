@@ -6,13 +6,9 @@
 
 **[Project and proof maps](https://lspolaor.github.io/r9.html)** · [Project page on Aria Halavati’s site](https://ariahala.github.io/projects/r9.html)
 
-Research draft, 27 December 2026
+Research draft, 28 December 2026
 
-**[Download the main paper and uniqueness proof in one PDF (346 pages)](https://ariahala.github.io/files/r9/singular-set-R9-complete.pdf)**
-
-The main paper occupies pages 1–279. The [uniqueness proof and its six supporting papers](https://ariahala.github.io/files/r9/singular-set-R9-complete.pdf#page=280) occupy pages 280–346. Use the bookmarks to move between the papers. Each keeps its own printed page numbers.
-
-[Main paper only (279 pages)](singular-set-R9.pdf) · [Linked contents (p. 15)](singular-set-R9.pdf#page=15) · [Uniqueness proof only (67 pages)](uniqueness/uniqueness.pdf)
+**[Download the paper (PDF, 334 pages)](https://ariahala.github.io/files/r9/singular-set-R9.pdf)** · [Linked contents (p. 15)](singular-set-R9.pdf#page=15) · [LaTeX source](singular-set-R9.tex)
 
 ## Main theorem in brief
 
@@ -22,7 +18,7 @@ The main paper occupies pages 1–279. The [uniqueness proof and its six support
 >
 > **Every point of $M$ has a unique tangent cone, including every exceptional point.**
 
-Whether exceptional points occur remains open. For cones with singular rays, [§12](singular-set-R9.tex#L2619) uses Theorem 1.1 of the companion research draft [*Uniqueness and approach to a cone with singular rays* (PDF, 67 pages)](uniqueness/uniqueness.pdf). The collection opens with the eight-page argument. The [reading guide](uniqueness/README.md) links to the six supporting papers and all seven LaTeX sources. The proofs await independent verification.
+Whether exceptional points occur remains open. For tangent cones with singular rays, [§12](singular-set-R9.pdf#page=50) uses [Theorem 35.1](singular-set-R9.pdf#page=157). Part V proves uniqueness by allowing the conical points of a comparison link to be smoothed independently. The arguments await independent verification.
 
 [Geometric statement (p. 1)](singular-set-R9.pdf#page=1) · [Full Theorem 1.1 (p. 2)](singular-set-R9.pdf#page=2)
 
@@ -53,15 +49,15 @@ For the [analytic alternative (Theorem 1.2)](singular-set-R9.pdf#page=3), statio
 
 ## Infinitely many stationary links with two Clifford poles
 
-[Theorem L.1 (p. 263)](singular-set-R9.pdf#page=263) constructs an infinite family of stationary boundary cones in $\mathbb R^9$. Their links are connected and embedded, smooth except at the same two antipodal points, with unique tangent $C_{3,3}$ at each. The enclosed phase switches sides between poles. No member splits off a line.
+[Theorem L.1 (p. 317)](singular-set-R9.pdf#page=317) constructs an infinite family of stationary boundary cones in $\mathbb R^9$. Their links are connected and embedded, smooth except at the same two antipodal points, with unique tangent $C_{3,3}$ at each. The enclosed phase switches sides between poles. No member splits off a line.
 
-The [density estimates](singular-set-R9.pdf#page=268) distinguish infinitely many members up to rotation. The densities approach $1+15\pi/32$ from below. The index on a fixed annulus tends to infinity. [Proposition L.3 (p. 269)](singular-set-R9.pdf#page=269) also rules out stability at a fixed symmetry order under the stated geometric hypotheses. The [meridional diagram](https://lspolaor.github.io/r9/exceptional.html#cyclic-family) compares the cylinder, a schematic slice of the family and the limiting crossing.
+The [density estimates](singular-set-R9.pdf#page=322) distinguish infinitely many members up to rotation. The densities approach $1+15\pi/32$ from below. The index on a fixed annulus tends to infinity. [Proposition L.3 (p. 323)](singular-set-R9.pdf#page=323) also rules out stability at a fixed symmetry order under the stated geometric hypotheses. The [meridional diagram](https://lspolaor.github.io/r9/exceptional.html#cyclic-family) compares the cylinder, a schematic slice of the family and the limiting crossing.
 
 ## Stationary cones with two and six singular rays
 
-[Theorem K.1 (p. 251)](singular-set-R9.pdf#page=251) gives two stationary boundary cones in $\mathbb R^9$ with trivial translation spine. In the [two-ray example](singular-set-R9.pdf#page=251), the transverse cones agree at opposite poles and the enclosed phase changes sides. In the [six-ray example](singular-set-R9.pdf#page=257), the rays are the two ends of each of three orthogonal axes. Every singularity of either link has unique tangent cone congruent to $C_{3,3}$.
+[Theorem K.1 (p. 305)](singular-set-R9.pdf#page=305) gives two stationary boundary cones in $\mathbb R^9$ with trivial translation spine. In the [two-ray example](singular-set-R9.pdf#page=305), the transverse cones agree at opposite poles and the enclosed phase changes sides. In the [six-ray example](singular-set-R9.pdf#page=311), the rays are the two ends of each of three orthogonal axes. Every singularity of either link has unique tangent cone congruent to $C_{3,3}$.
 
-**Both cones are unstable.** Neither can be a blow-up of an area-minimizing boundary. The [illustrated examples](https://lspolaor.github.io/r9/exceptional.html#stationary) show the singular directions. The [six-ray supplement](checks/six-rays/construction.md) gives the derivation of inequality (K.12) and [replay instructions](checks/six-rays/construction.md#replaying-the-certificate) for its C++17 verifier. This supplement is separate from the classification archive attached to the PDF.
+**Both cones are unstable.** Neither can be a blow-up of an area-minimizing boundary. The [illustrated examples](https://lspolaor.github.io/r9/exceptional.html#stationary) show the singular directions. The [six-ray supplement](checks/six-rays/construction.md) gives the derivation of inequality (K.12) and [replay instructions](checks/six-rays/construction.md#replaying-the-certificate) for its C++17 verifier. It is included in the supplementary ZIP attached to the paper.
 
 ## Proof map
 
@@ -88,7 +84,7 @@ Each arrow in [Figure 1.5.1 (p. 7)](singular-set-R9.pdf#page=7) points from a re
 </details>
 
 <details>
-<summary>Follow the proof through Parts I–IV, with links to the paper</summary>
+<summary>Follow the proof through Parts I–V, with links to the paper</summary>
 
 | Part | What it proves and how it is used | Where to start |
 | --- | --- | --- |
@@ -96,6 +92,7 @@ Each arrow in [Figure 1.5.1 (p. 7)](singular-set-R9.pdf#page=7) points from a re
 | II. Minimizing cones in eight dimensions | Bound the error in approximating the link normal by a linear map. Rounding excludes small positive errors, and exact moment certificates exclude the rest. A two-plane area comparison rules out $C_{1,5}$, leaving the plane, $C_{2,4}$ and $C_{3,3}$. This identifies the transverse factors used in Part III. | [Classification flowchart (p. 10)](singular-set-R9.pdf#page=10), [Theorem 11.1 (p. 42)](singular-set-R9.pdf#page=42), [certificate guide (p. 48)](singular-set-R9.pdf#page=48) |
 | III. Singular directions and density | Apply Parts I and II at a singular ray of a tangent cone to identify its transverse cylinder. Separation of rays and a density drop control how the singular strata can meet. Tube and curvature limits recover the lengths of the two kinds of analytic arcs. | [Section 12 (p. 49)](singular-set-R9.pdf#page=49), [length formula (p. 52)](singular-set-R9.pdf#page=52) |
 | IV. Cylindrical ends and the number of exceptions | Rescale at the first departure from a cylinder about a marked singularity. For the Simons cylinder, the stationary classification identifies the noncylindrical limit with the Halavati–Spolaor connector. For $C_{2,4}\times\mathbb R$, a separate rigidity argument uses minimization. These limits identify the possible marked tangents and give the counting and length bounds. | [First departure (p. 54)](singular-set-R9.pdf#page=54), [construction of the quadratic family (p. 98)](singular-set-R9.pdf#page=98), [counting theorem (p. 153)](singular-set-R9.pdf#page=153) |
+| V. Uniqueness of tangent cones | Construct comparison links, control the reduced area for independent smoothing lengths and sum the changes on successive annuli. | [Theorem 35.1 (p. 157)](singular-set-R9.pdf#page=157), [gradient estimate (p. 193)](singular-set-R9.pdf#page=193), [annular comparison (p. 206)](singular-set-R9.pdf#page=206) |
 
 </details>
 
@@ -103,13 +100,15 @@ Each arrow in [Figure 1.5.1 (p. 7)](singular-set-R9.pdf#page=7) points from a re
 
 | File or directory | Contents |
 | --- | --- |
-| [singular-set-R9-complete.pdf](singular-set-R9-complete.pdf) | The paper and the collected uniqueness proof. Two ZIP attachments contain the classification checks, all eight LaTeX sources, diagrams, the six-ray supplement and the other verification files. |
-| [singular-set-R9.pdf](singular-set-R9.pdf) | The full paper, including all appendices. The classification archive is also embedded as a PDF attachment. |
+| [singular-set-R9-complete.pdf](singular-set-R9-complete.pdf) | The same manuscript at the earlier download address. |
+| [singular-set-R9.pdf](singular-set-R9.pdf) | The full paper, including Part V and Appendices A–L. Both verification archives below are attached. |
 | [singular-set-R9.tex](singular-set-R9.tex) | LaTeX source with the figures and the Section 28 polynomial code. |
+| [sources-and-supplements.zip](sources-and-supplements.zip) | Integrated source, diagrams, six-ray argument, additional verification scripts and replay log. |
+| [Earlier uniqueness papers](uniqueness/README.md) | Separate drafts and a guide to their locations in Part V. |
 | [proof-map.svg](proof-map.svg) | The flowchart from Figure 1.5.1, rendered from the TikZ source in the paper. |
 | [dichotomy.svg](dichotomy.svg) | Figure 1.6.1 follows the nonisolated case of the cylindrical dichotomy. |
 | [cone-classification.svg](cone-classification.svg) | Figure 1.7.1 shows the two error ranges in the classification of nonflat minimizing boundary cones. |
-| [classification-checks.zip](classification-checks.zip) | The exact archive embedded in the PDF. |
+| [classification-checks.zip](classification-checks.zip) | Arithmetic verification of the classification. |
 | [checks/classification/](checks/classification/) | The archive unpacked for inspection. It includes the verifier, rational tables and the integer factors in [rank2.npz](checks/classification/rank2.npz), [rank3.npz](checks/classification/rank3.npz) and [rank4.npz](checks/classification/rank4.npz). The three files correspond to the three sign cases and their 63 parameter cells. |
 | [checks/polynomials.py](checks/polynomials.py) | The ten polynomial sign checks from [Section 28 (p. 112)](singular-set-R9.pdf#page=112), extracted from the source. |
 | [checks/six-rays/](checks/six-rays/construction.md) | Stability inequality for the six-ray example, with interval verifier and coefficients. |
@@ -149,7 +148,7 @@ python3 -B checks/singular-rays/verify_finiteness.py
 
 These checks cover finite inequalities, parameter covers and algebraic identities. The analytical and geometric arguments are in the manuscript. Lean formalization is a project goal.
 
-The [archived manifest and OpenTimestamps receipts](timestamps/b7d7126/) refer to the [14 December draft](https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/b7d7126ae186f6703e665ee45594c046dd0835bf). The 27 December revision has a new checksum manifest and no new timestamp receipts.
+The [archived manifest and OpenTimestamps receipts](timestamps/b7d7126/) refer to the [14 December draft](https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/b7d7126ae186f6703e665ee45594c046dd0835bf). The 28 December revision has a new checksum manifest and no new timestamp receipts.
 
 To rebuild the paper locally, use a TeX installation with `latexmk` and pdfLaTeX.
 
