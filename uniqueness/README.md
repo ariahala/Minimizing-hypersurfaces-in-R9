@@ -2,7 +2,7 @@
 
 **Aria Halavati, Zachary Lihn and Luca Spolaor** · 28 December 2026
 
-**[Read the collected proof (PDF, 67 pages)](uniqueness.pdf)**
+**[Read the collected proof (PDF, 67 pages)](uniqueness.pdf)** · [Read it with the main paper (PDF, 346 pages)](../singular-set-R9-complete.pdf)
 
 Theorem 1.1 on the first page is the uniqueness result used in [§12 of the main paper](../singular-set-R9.pdf#page=50). It applies even when a singular ray of the tangent cone receives no singular points of the hypersurface on some annuli. Whether exceptional points occur remains open.
 
@@ -10,7 +10,7 @@ The first paper explains how the four arguments that follow it fit together. For
 
 ## Reading order
 
-The page ranges refer to the collected PDF. Each paper keeps its own printed page and theorem numbers. The bookmarks open the papers and their sections. Bibliography links between papers stay within the collection.
+The page ranges below refer to the 67-page PDF. In the [combined volume](https://ariahala.github.io/files/r9/singular-set-R9-complete.pdf#page=280), add 279 to each page number. Each paper keeps its own printed page and theorem numbers. The bookmarks open the papers and their sections. Bibliography links between papers stay within the collection.
 
 | PDF pages | Paper | Role | LaTeX |
 | --- | --- | --- | --- |

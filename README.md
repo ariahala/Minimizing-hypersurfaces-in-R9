@@ -8,7 +8,11 @@
 
 Research draft, 27 December 2026
 
-**[Download the standalone paper (PDF, 279 pages)](singular-set-R9.pdf)** · [Linked contents (p. 15)](singular-set-R9.pdf#page=15)
+**[Download the main paper and uniqueness proof in one PDF (346 pages)](https://ariahala.github.io/files/r9/singular-set-R9-complete.pdf)**
+
+The main paper occupies pages 1–279. The [uniqueness proof and its six supporting papers](https://ariahala.github.io/files/r9/singular-set-R9-complete.pdf#page=280) occupy pages 280–346. Use the bookmarks to move between the papers. Each keeps its own printed page numbers.
+
+[Main paper only (279 pages)](singular-set-R9.pdf) · [Linked contents (p. 15)](singular-set-R9.pdf#page=15) · [Uniqueness proof only (67 pages)](uniqueness/uniqueness.pdf)
 
 ## Main theorem in brief
 
@@ -99,6 +103,7 @@ Each arrow in [Figure 1.5.1 (p. 7)](singular-set-R9.pdf#page=7) points from a re
 
 | File or directory | Contents |
 | --- | --- |
+| [singular-set-R9-complete.pdf](singular-set-R9-complete.pdf) | The paper and the collected uniqueness proof. Two ZIP attachments contain the classification checks, all eight LaTeX sources, diagrams, the six-ray supplement and the other verification files. |
 | [singular-set-R9.pdf](singular-set-R9.pdf) | The full paper, including all appendices. The classification archive is also embedded as a PDF attachment. |
 | [singular-set-R9.tex](singular-set-R9.tex) | LaTeX source with the figures and the Section 28 polynomial code. |
 | [proof-map.svg](proof-map.svg) | The flowchart from Figure 1.5.1, rendered from the TikZ source in the paper. |
