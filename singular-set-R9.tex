@@ -14987,8 +14987,8 @@ For the cones of Theorem~\ref{cyc:main} the singular set is exactly
 the line through the two poles. Indeed away from the vertex the
 cone is locally the product of the link with an interval in polar
 coordinates. Thus these cones have no isolated singularities.
-This observation alone gives no such conclusion for another
-stationary hypersurface having one of them as a tangent at a point.
+For another stationary boundary with the same unique tangent,
+Proposition~\ref{cyc:axes} gives persistence under symmetry.
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=1.42cm,y=1.42cm,font=\small]
@@ -15496,6 +15496,60 @@ is smooth with multiplicity one. Allard regularity \cite{Allard}
 on small balls and interior estimates for the minimal graph
 equation give smooth convergence. Monotonicity excludes any
 additional support on compact sets off the limiting boundary.
+\end{proof}
+
+\subsection{Persistence of the singular rays under symmetry}\label{cyc:persist}
+
+\begin{proposition}\label{cyc:axes}
+Let $V$ be the stationary perimeter varifold of a set $E$ in a ball
+about zero in $\R^9$. Suppose $V$ has a unique tangent cone $K$ at zero,
+of multiplicity one, from Theorem~\ref{ex:examples} or~\ref{cyc:main}.
+In the coordinates of that example impose the following symmetries
+on $E$, up to null sets.
+\begin{enumerate}
+\item For two rays, simultaneous left multiplication by unit quaternions
+preserves $E$. At almost every axial height and transverse radius,
+$J_a$ of the corresponding construction exchanges the two phases
+on the Hopf quotient.
+\item For six rays, independent rotations of $X,Z$ preserve $E$.
+Interchanging $X,Z$ and negating any one $w_i$ exchanges the phases.
+\end{enumerate}
+Then $\sing V\cap B_\rho=\sing K\cap B_\rho$ for some $\rho>0$.
+Thus all rays persist and there are no isolated singularities near zero.
+\end{proposition}
+
+\begin{proof}
+In the two-ray case every ball centered on the axis inside the domain
+has half its volume in $E$. Indeed the Hopf map sends round measure
+to a constant multiple of round measure on the quotient, and $J_a$
+preserves that measure. Integrate first on the transverse spheres.
+Thus the axis lies in the support, since zero perimeter in a ball
+would make the phase constant there. At a regular axis point the
+connected quaternion group would fix the normal, forcing it to lie
+along the axis. This contradicts tangency of the axis.
+
+In the six-ray case each point of the $w_i$-axis is fixed by the
+two exchanges negating the other coordinates. Again the half-volume
+property puts the axis in the support. At a regular point the normal
+oriented by $E$ would lie in the $w$-space by block invariance and
+reverse under both reflections there. Their negative eigenspaces
+intersect only at zero. Thus in both cases $\sing K\subset\sing V$
+locally.
+
+Suppose $q_j\in\sing V\setminus\sing K$ tend to zero. Put $r_j=|q_j|$.
+By Allard regularity off $\sing K$, after passage to a subsequence
+$q_j/r_j\to a$ for a singular direction $a$ of $K$. Put $z_j=r_ja$
+and $h_j=|q_j-z_j|=o(r_j)$. Choose $s_j$ with $h_j/s_j,s_j/r_j\to0$
+so the dilations about $z_j$ at scales $s_j$ converge on $B_2$ to the
+tangent cylinder of $K$ at $a$. Indeed first use a fixed small scale
+in units of $r_j$, then let it decrease sufficiently slowly.
+Since $z_j$ is nonisolated, the stationary case of
+Proposition~\ref{cnt:avoid} gives a tangent there congruent to
+$\mathcal C_{3,3}$ for large $j$. Lemma~\ref{match} gives convergence
+to the same cylinder on $B_1$ at scales $2h_j$. Thus any limit of
+$(q_j-z_j)/h_j$ is parallel to $a$ by regularity off its axis.
+But $q_j-z_j$ is perpendicular to $q_j+z_j$ by equality of radii,
+and $(q_j+z_j)/r_j\to2a$, a contradiction.
 \end{proof}
 
 \clearpage
