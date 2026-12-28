@@ -2,7 +2,7 @@
 
 **Aria Halavati, Zachary Lihn and Luca Spolaor**
 
-Verification supplement to [Appendix K of the manuscript](../../singular-set-R9.pdf#page=251). This is the derivation of Theorem 8 from our research notes *Two symmetry constructions with many singular rays* (14 December 2026), with the notation needed to read it independently. The inequality is (K.12) in the paper. The passage from that inequality to instability is on [pages 261–262](../../singular-set-R9.pdf#page=261).
+Verification supplement to [Appendix K of the manuscript](../../singular-set-R9.pdf#page=251). We derive inequality (K.12) of the paper. The passage from that inequality to instability is on [pages 261–262](../../singular-set-R9.pdf#page=261).
 
 The **[replay instructions](#replaying-the-certificate)** use [the C++17 verifier](construction_cert.cpp) and [the integer coefficients](construction_coeffs.txt). The geometric argument below reduces stability to an inequality in five variables. The verifier proves the required pointwise comparison by interval bounds in the three spatial variables and polynomial inequalities in the other two.
 
@@ -16,7 +16,7 @@ For $0\le z<1$ define
 H(z)=\frac1{1-z}+\frac{7\sqrt z}{(1-z)^{9/2}}\int_0^{\sqrt z}(1-y^2)^{5/2}\,dy,\qquad c_*=\frac{5476}{100000}.
 ```
 
-**Theorem 8.** Write $n=\nu_w$. In every orthonormal frame of the remaining three-plane,
+**Six-ray stability estimate.** Write $n=\nu_w$. In every orthonormal frame of the remaining three-plane,
 
 ```math
 E\sum_{i=1}^3 H(w_i^2)n_i^2\ \ge\ c_*.
@@ -403,4 +403,4 @@ For clarity, the following are details of the rounding proof. Use IEEE binary64 
 - To divide, take the proposed quadratic quotient and bound the residual by the multiplication and subtraction rules. Divide its norm by the positive lower bound for the absolute denominator given by its absolute center minus its inflated radius. A further factor $1+10^{-12}$ covers rounding in that subtraction and division. This verifies the quotient regardless of how well its proposed coefficients were computed.
 - For a scalar positivity check, either use the absolute sums or minimize each diagonal quadratic with its linear term on $[-1,1]$ and bound mixed terms by absolute values. With absolute linear coefficient $b$ and diagonal coefficient $t$, the loss is $b^2/(4t)$ for $t>0,\ b\le2t$, and $b-t$ otherwise. These are nonnegative, and the sum is inflated as above. To choose a multiplier minorant, decrease the center by the error radius and move the rounded result one binary number toward negative infinity. The resulting polynomial, with the original linear and quadratic coefficients, is a pointwise lower bound. Its coefficients can now be treated as exact.
 
-The final check passed on 771040 terminal spatial boxes, with maximum depth 32. Consequently the pointwise lower bound holds on the entire parameter range. Integrating the original comparison against the link and using the nonnegative average of the divergence and stability tests proves Theorem 8.
+The final check passed on 771040 terminal spatial boxes, with maximum depth 32. Consequently the pointwise lower bound holds on the entire parameter range. Integrating the original comparison against the link and using the nonnegative average of the divergence and stability tests proves the stated estimate.

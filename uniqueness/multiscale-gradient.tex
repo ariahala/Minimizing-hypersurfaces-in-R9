@@ -1,0 +1,1315 @@
+% Compile with pdflatex until references stabilize (three passes from a clean directory). All references are included below.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{22,55,97}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+  pdfauthor={Aria Halavati, Zachary Lihn and Luca Spolaor},pdftitle={A gradient inequality for independent lengths and a uniqueness criterion at a singular cone}]{hyperref}
+\setlength{\textwidth}{34pc}
+\setlength{\textheight}{55pc}
+\calclayout
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sing}{\operatorname{sing}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\jac}{\mathcal J}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cyl}{\mathcal C}
+\date{28 December 2026}
+
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\ran}{\operatorname{ran}}
+
+\newcommand{\pa}{\partial}
+\newcommand{\op}{\operatorname}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\CC}{\mathbb C}
+\title[Independent lengths and uniqueness]{A gradient inequality for independent lengths\\
+and a uniqueness criterion at a singular cone}
+\author{Aria Halavati}
+\author{Zachary Lihn}
+\author{Luca Spolaor}
+\thanks{AI-assisted research draft. The arguments await independent verification.
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/main/uniqueness}{Companion papers and sources}.}
+\begin{document}
+\begin{abstract}
+We study the composition of an analytic map with finitely
+many one-variable Banach-valued functions. Each function
+has an expansion in real powers with polynomial logarithms
+on a quadratic domain. We give a gradient inequality with
+integrable reciprocal, with one logarithm for each vanishing
+argument. No restriction is imposed on their relative
+rates. The main steps are a preparation over the field of
+slower variables, a half-plane test for zero expansions,
+and a reduction of the failure of the inequality to a
+one-dimensional family by nondegenerate critical points.
+Together with separate geometric comparison arguments this
+yields uniqueness at a tangent cone with finitely many
+singular rays of the two Clifford types, without requiring
+singular samples in those directions.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Let $E_i$ be complex Banach spaces with real forms. Let
+$Q_i(z)$ be $E_i$-valued holomorphic functions, real on the
+positive real ray, on
+\[
+             \Qc_{A,B}=\{z:\Re z>A+B\sqrt{|\Im z|}\}.
+\]
+Assume on this domain, in Banach norm,
+\begin{equation}\label{data}
+ Q_i(z)=\sum_{0<\lambda<M}e^{-\lambda z}P_{i,\lambda}(z)
+                              +O_M(e^{-M\Re z})
+\end{equation}
+where the polynomials have coefficients in $E_i$, the
+positive support is locally finite in $[0,\infty)$, and
+$M>0$ is arbitrary outside that support. No restriction
+on the constants as $M$ increases is made.
+
+
+Let $\Phi$ be scalar analytic near zero on the product of
+a finite-dimensional space and $E_1,\ldots,E_m$, taking
+real values on real arguments, with $\Phi(0)=0$. Set
+\[
+     F(h,y)=\Phi\big(y,Q_1(z_1),\ldots,Q_m(z_m)\big),
+                 \qquad z_i=-\log h_i,\quad h_i>0 .
+\]
+In all gradients use the original real coordinates $(h,y)$.
+
+\begin{theorem}\label{main}
+For $m\ge1$ put $d=m-1$, $L_0=\log(1/|F|)$ and
+$L_{j+1}=\log L_j$. For some $c,\delta>0$, near the
+origin with $F\ne0$,
+\begin{equation}\label{kl}
+ |\nabla F|\ge c |F|\left(\prod_{j=0}^d L_j\right)L_d^\delta .
+\end{equation}
+\end{theorem}
+
+The reciprocal of the function on the right is integrable
+in $|F|$ at zero, by successive logarithmic substitutions.
+For $m=1$ this is the estimate of \cite{one}. The
+two-argument example in Section~\ref{extra} precludes retaining the
+single logarithm with exponent $1+\delta$ in general.
+
+\begin{corollary}\label{geo}
+Let a locally perimeter-minimizing boundary in $\R^9$
+have a multiplicity-one tangent $K$ with link $L$ smooth
+except for a nonempty finite set of conical points of
+types $C_{3,3}$ or $C_{4,2}$. Use the power end estimates
+and the transverse leaf and nonconcentration inputs of
+\cite{static,comparison}. Then $K$ is the unique tangent.
+\end{corollary}
+\begin{proof}
+Use the comparison family of \cite{fill} at all poles.
+For each choice of signs and each face its area difference
+from $L$ is of the stated form, using only the positive
+lengths on the face. By first variation on the support
+of the fitted mean curvature, the full gradient in the
+regular variables and those lengths is bounded by a
+constant times the curvature norm. On the empty face
+use the finite-dimensional analytic gradient inequality.
+Take the largest number of lengths and smallest exponent
+gain among the finitely many estimates. Each earlier
+logarithm to a fixed positive power dominates any fixed
+product of powers of subsequent logarithms. The resulting
+common lower bound is increasing near zero, doubling
+and bounded by the square root, and has integrable
+reciprocal. Apply \cite[Theorem 1.1]{comparison} with
+no marks required.
+\end{proof}
+
+The geometric conclusion uses the cited geometric arguments.
+It concerns tangent uniqueness. In particular it does not
+exclude a sequence of isolated singularities near an
+unmarked ray.
+
+\subsection*{Plan of proof}
+We give the relative induction, the contour argument and
+the selection of isolated points in detail. General background on one-variable logarithmic
+expansions is in \cite{Sp}. We use no several-variable
+definability assumption about \eqref{data}.
+
+Along a sequence extract ordered large variables from the
+$z_i$ by linear elimination. Process them from slowest
+to fastest. If a new variable differs by a bounded amount
+from a function already constructed, treat that difference
+as a regular analytic variable. Otherwise leave it free.
+The key point is to decide the sizes of coefficient
+functions before introducing exponentials of the new
+variable. This avoids using a multiplicative change of
+a large logarithm as a bounded analytic parameter in its
+exponential.
+
+To test a zero expansion we use families of paths on which
+each faster variable is a function of the preceding ones.
+Section~\ref{path} proves the required uniqueness on a path.
+Sections~\ref{relative}--\ref{several} construct the
+coefficient calculus and the paths through open domains.
+In Section~\ref{selection} we project finite systems of
+signs to the free coordinates. A generic perturbation of a
+positive score leaves at most one such free coordinate.
+The derivative estimate along that last coordinate gives
+\eqref{kl}.
+
+\section{The calculation along a single path}\label{path}
+
+Here $u\to+\infty$, $s=\log u$, and $A\gg B$ for positive
+functions means $B/A\to0$. We use Banach-valued germs
+and simultaneously their scalar versions, including
+complexification and reflection. A \emph{normalizer} for
+a nonzero germ is a positive scalar such that division
+by it gives a finite nonzero limit in norm. Analytic maps
+used below are evaluated on a neighborhood of finite limits.
+They include bounded multilinear operations on such
+arguments. General products are obtained by extracting
+the normalizers first. We include spaces of bounded
+holomorphic functions on balls in regular variables,
+using smaller balls for Cauchy operations.
+
+\subsection{Rules of construction}
+The bottom coefficient functions are convergent generalized
+powers of $u^{-1}$, by which we mean expressions
+\[
+         u^\alpha H(u^{-\beta_1},\ldots,u^{-\beta_l}),
+              \qquad \alpha\in\R,\quad\beta_i>0 ,
+\]
+with $H$ analytic at zero. They normalize by real powers of
+$u$. Indeed group equal powers in the absolutely convergent
+Taylor series. The exponent set is locally finite. After
+extracting the leading power the result is again of this
+form with an analytic factor tending to a nonzero limit.
+For instance after removing the finitely many initial
+Taylor terms through the leading order, partition the
+remaining indices according to a componentwise minimal
+predecessor of strictly higher order, and extract its
+power in each part. There are only finitely many such
+minimal indices, since every infinite list of distinct
+multi-indices has a pair ordered componentwise. This
+last fact follows by successively extracting nondecreasing
+subsequences of natural numbers in each coordinate.
+
+Starting with $T_b=u$, adjoin exponential levels
+$e^{-T_b},\ldots,e^{-T_1}$ in this order. For $i<b$
+choose $T_i$ to be a positive scalar germ already
+constructed with $T_i\gg T_{i+1}$. At the $i$th level
+include
+\begin{equation}\label{gen}
+ e^{a T_i},\qquad
+ Q\left(\sum_{j\ge i}a_jT_j+v\right),\quad a_i>0 ,
+\end{equation}
+for real constants and $Q$ of type \eqref{data}, allowing
+a bounded analytic shift $v$ in a fixed complex ball
+of regular coordinates. Include also fixed derivatives
+of the unary inputs. Use finite expressions
+with the preceding operations, sums, monomial division,
+scalar inversion of nonzero germs and real powers of
+positive ones. Branches near a nonzero limiting value
+are chosen analytically after normalization.
+
+\begin{lemma}\label{pathlem}
+These operations are well defined as operations on germs.
+Each nonzero element at level $i$ normalizes by
+\[
+                   u^\alpha\exp\Big(\sum_{j\ge i}c_j T_j\Big).
+\]
+It has an expansion in $e^{-T_i}$ with locally finite real
+exponents bounded below and coefficients at the preceding
+level. A zero expansion implies the zero germ.
+For every bounded germ $g$,
+\begin{equation}\label{gprime}
+                      dg/ds=O(u^{-\eta})
+\end{equation}
+for some $\eta>0$ depending on the germ.
+Writing $D_i=d\log T_i/ds$, one has $D_b=1$, and
+\begin{equation}\label{logrow}
+    \log T_i=c_i+\sum_{j>i}a_{ij}T_j+b_i s+V_i,\qquad
+    V_i\to0 ,
+\end{equation}
+where $V_i$ is a bounded germ at the preceding level.
+The first nonzero entry of the row in $(T_{i+1},\ldots,T_b,s)$
+is positive. This holds also for the difference of rows
+$i$ and $i+1$, extending by zeros.
+\end{lemma}
+
+\begin{proof}
+We give the complex estimates in the induction. A remainder
+at a threshold $M$ off the support means $O(e^{-M\Re T_i})$
+after keeping all orders below $M$. We use the estimates
+on the real path and after holomorphic substitutions
+real on the positive ray for which
+\begin{equation}\label{good}
+ \Re T_j\gg\Re T_{j+1},\quad |T_j|\gg|T_{j+1}|,\qquad
+ \Re T_j\gg\sqrt{|T_j|},\quad |u|\to\infty .
+\end{equation}
+Use consecutive indices where available. Logarithms are
+continued from their real values. The domains used are
+radial tails of connected half-planes or sectors around the
+positive ray, with the limits uniform as the modulus goes
+to infinity. The exterior radius can depend on a finite
+truncation. Previous identities on the real path then
+extend by the identity theorem to the connected radial
+tails. One uses the preceding level first, evaluating
+each new prescribed scale there before checking its
+conditions in \eqref{good}.
+
+\subsection*{Expansion before the zero test}
+In the induction from lower levels, relabel the current
+one as $1$. The formulas \eqref{logrow} follow already
+from lower normalization, taking the logarithm of the
+unit. They hold on the continued paths. The rows and
+their differences have positive first entries because
+the corresponding real quantities diverge to positive
+infinity. Thus
+\[
+             D_i=\sum_{j>i} a_{ij}T_jD_j+b_i+o(1)
+\]
+by the preceding derivative assertion. Backwards induction
+shows that each $D_i$ and each adjacent difference is
+asymptotic to a positive constant or to a positive multiple
+of $T_jD_j$ at its leading column. In particular all $D_i$
+are eventually positive, strictly decreasing in the index
+and bounded by fixed powers of $T_i$. Ratios $D_i/D_1$
+have limits by the leading terms.
+
+The expansions follow by substitution and Taylor operations
+as soon as nonzero coefficients can be recognized.
+The leading argument of a unary function in \eqref{gen}
+has real part comparable to $\Re T_1$ and lies eventually
+in its quadratic domain by \eqref{good}. In substituting
+\eqref{data}, exponential factors in later variables
+become lower monomials, and polynomial factors are at
+the preceding level since $T_1$ itself is there. Cauchy
+on fixed discs proves the same claims for derivatives.
+Products and shifts by monomials use a small extra margin
+in each truncation. Any fixed lower normalizer and its
+inverse cost at most $e^{o(\Re T_1)}$ by \eqref{good}.
+For analytic operations on finite-limit inputs retain
+the \emph{entire} order-zero coefficient, applying Taylor's
+formula only in the positive-order tail. The derivative
+coefficients are lower analytic operations. At each
+threshold only finitely many terms enter and the positive
+support still generates a locally finite monoid. A first
+nonzero coefficient gives normalization by that coefficient's
+normalizer times the exponential order. This makes scalar
+division and powers just monomial shifts and analytic
+operations at a nonzero limit. These arguments are
+inductive on finite expressions.
+
+The remaining point is that if all coefficients vanish
+the function vanishes identically. At the first step
+$T_b=u$ take $u=A'+W+B'(1+W)^{3/4}$ on $\Re W\ge0$,
+with $B'$ and then $A'$ large. This lies in the desired
+quadratic domain, with $\Re u\ge\Re W$ and
+$\Re u\to\infty$ uniformly at infinity. An identically
+zero expansion makes the function times $e^{MW}$ bounded
+for each $M>0$, with bound on the imaginary axis independent
+of $M$. The bounded half-plane maximum principle and
+$M\to\infty$ prove the assertion, by scalarization in the
+Banach case. The following construction supplies the
+corresponding half-plane at every further step.
+
+\subsection*{Removing small terms before inverting a scale}
+Keep also the following sector assertion in the induction.
+On a fixed small complex disc in $\log T_i$ about each
+late real center one has a holomorphic inverse $s$, all
+the $D_j$ for $j\ge i$ have relative change $o(1)$,
+and the bounded-germ derivative estimate holds in a
+possibly smaller such disc in the current fastest variable.
+Here and below one works with finitely many specified
+germs at a time. For $T_b=u$ the assertion follows by
+differentiating the convergent zero coefficient in $s$
+and using Cauchy on the exponentially small remainder.
+
+Let $k$ be the first nonzero column in the row of
+$\log T_1$ in \eqref{logrow}, using $k=b+1$ for $s$.
+None of the rows with $i<k$ involves $T_j$ for $j<k$
+in its linear part. Otherwise its leading positive term
+would outrun the first row. In $V_i$ for $i<k$ take
+successively the entire order-zero coefficient at levels
+$i+1,\ldots,k-1$, obtaining $V_i^0$. This vanishing
+germ belongs to the level starting at $T_k$, or is
+convergent in powers of $u^{-1}$ if $k=b+1$.
+Where these lower levels satisfy \eqref{good},
+\[
+                V_i-V_i^0=O(e^{-\epsilon\Re T_{k-1}})
+\]
+with some positive $\epsilon$, by the strict first gaps.
+A zero difference needs no estimate. Replace $V_i$ by
+$V_i^0$ in the rows for $i<k$, defining
+$\widetilde T_i$ by exponentiation. All later variables
+stay unchanged. On the real path $\widetilde T_i/T_i\to1$.
+Use tildes for the corresponding logarithmic derivatives.
+
+Near a real center $s_0$ consider the disc
+$|s-s_0|\le4/\widetilde D_1(s_0)$. When $k\le b$ this
+lies in the inverse chart in $\log T_k$ by the induction
+assertion. In fact $D_k/\widetilde D_1=O(1/T_k)$ at the
+center. The image of that fixed log disc under the lower
+inverse contains an $s$-disc of radius a fixed constant
+divided by $D_k(s_0)$ by the derivative estimate and
+Rouch\'e's theorem. On the smaller disc all $T_j$ with
+$j\ge k$ vary by a relative $o(1)$. If $k=b+1$ use the
+entire fixed-width $s$-disc, evaluating powers of $u$ as
+exponentials in $s$. In both cases each model derivative
+and each adjacent derivative difference has relative
+change $o(1)$. Indeed the same leading-term proof applies
+to the rows and their differences. Derivatives of $V_i^0$
+are $o(1)$ on this disc even if just a nonzero constant
+is leading.
+
+\subsection*{Half-plane correction}
+Invert $w=\widetilde T_1$ on the disc of radius two in
+$\log w$ about the real log center by comparing to the
+linear part of $\log\widetilde T_1(s)$ on the preceding
+disc. The inverse branches agree on real overlaps.
+Thus the model extends through $|\arg w|\le\pi/2+1/10$
+for large modulus. With $R=|w|$ let
+$q_i(R)=\widetilde D_i/\widetilde D_1$ at the real
+point with $\widetilde T_1=R$. Use composition with this
+inverse in writing $\widetilde T_i(w)$. Integrating the
+derivatives on the vertical segment in $\log w$, with
+$\theta=\arg w$, gives
+\begin{align}
+ |\widetilde T_i(w)|&=(1+o(1))\widetilde T_i(R),\nonumber\\
+ \arg\widetilde T_i(w)&=\theta q_i(R)(1+o(1)),\label{angles}\\
+ \arg(\widetilde T_i/\widetilde T_{i+1})(w)
+                 &=\theta(q_i(R)-q_{i+1}(R))(1+o(1)).\nonumber
+\end{align}
+The errors in the last line are relative even for nearly
+equal derivatives, by the estimates for the row differences.
+The estimate for $w/\widetilde T_i(w)$ follows by summing
+these differences. Real ratios and their positive
+differences also have relative change $o(1)$ if the
+real log center changes by $o(1)$.
+
+Now set
+\begin{equation}\label{contour}
+ w(W)=W+W^{3/4}+\sum_{i<b}
+                   W\sqrt{\widetilde T_{i+1}(W)/\widetilde T_i(W)}
+\end{equation}
+on a right half-plane $\Re W>A$, taking branches
+positive for positive $W$. Write now $R=|W|$,
+$B_i=\widetilde T_{i+1}(R)/\widetilde T_i(R)$,
+$\Delta_i=q_i(R)-q_{i+1}(R)$ and $e=\cos\arg w(W)$.
+Each added term has positive real part by \eqref{angles}.
+Indeed the angle of the term with the square root is
+$\arg W$ times $1-\Delta_i(1+o(1))/2$. Hence
+\[
+  w/W\to1,\qquad
+  \Re w\ge\Re W,\qquad
+  e\ge c\left(R^{-1/4}+\sum_{i<b}\sqrt{B_i}\Delta_i\right).
+\]
+Using the angle of $w/\widetilde T_i(w)$ gives
+$\cos\arg\widetilde T_i(w)\asymp e+1-q_i(R)$.
+For $|\arg w|\le1$ both sides are comparable to one.
+Otherwise use that the cosine on $[0,\pi/2]$ is comparable
+to the distance from $\pi/2$. Thus
+\[
+ \frac{\Re\widetilde T_{i+1}(w)}{\Re\widetilde T_i(w)}
+ \ \le\ C B_i\left(1+\frac{\Delta_i}{e+1-q_i(R)}\right)
+ \ \le\ C'(B_i+\sqrt{B_i})\longrightarrow0 .
+\]
+
+If $q_i$ has limit below one, the real part is comparable
+to the modulus. If $q_i\to1$, integration on the
+positive real ray gives $\widetilde T_i(R)\ge R^{3/4}$
+eventually, so $e\sqrt{\widetilde T_i(R)}\to\infty$.
+This proves \eqref{good} for the model. Moreover
+$\Re\widetilde T_{k-1}\gg\log R$. Indeed for $k\le b$
+at real centers $\widetilde T_{k-1}\gg T_k\asymp\log R$.
+Use either the positive cosine bound or the just proved
+power estimate. For $k=b+1$, $u$ has positive power
+growth in $R$ and the same reasoning applies.
+
+\subsection*{Restoring the exact scales}
+Keep the parameter $s$ from the model inverse and
+\eqref{contour}. Restore the rows in decreasing index order.
+In each, the linear part uses only unchanged variables.
+The previously restored variables satisfy \eqref{good},
+so the discarded part of $V_i$ is $O_N(R^{-N})$ for
+every $N$ by the preceding estimate. Since all model
+scales have size $O(R)$, the same estimate holds for
+$T_i-\widetilde T_i$. This proves the induction down
+the rows. Thus on a fixed translated half-plane the exact
+scales satisfy \eqref{good} and $\Re T_1\ge\frac12\Re W$.
+In particular the exact fastest variable need never be
+inverted near the imaginary boundary.
+
+If all coefficients vanish, the resulting function is
+$O_M(e^{-M\Re W})$ for every $M$ on radial tails
+of that same half-plane. The half-plane maximum principle
+on a further fixed translate proves vanishing exactly
+as at the base. The real $s$ parameter so obtained is
+continuous and tends to infinity, giving the required
+real identity.
+
+To finish the sector assertion work on a small fixed
+disc in $\log w$ before the half-plane correction.
+Here real parts are comparable to moduli. The same
+restoration gives $\log T_1=\log w+O_N(|w|^{-N})$,
+also after one log derivative on a smaller disc by
+Cauchy. This gives the inverse in a fixed smaller log
+disc. Derivatives of the other restored differences in
+$s$ have the same arbitrary gains, since the extra
+factor $\widetilde D_1$ has at most polynomial growth.
+Finally a bounded germ is its bounded lower coefficient
+at zero plus an exponentially small remainder.
+The lower derivative assertion holds on a sufficiently
+small current disc by the derivative ratios. For the
+remainder use Cauchy in $\log T_1$ and multiply by $D_1$.
+This proves \eqref{gprime} there and completes the induction.
+\end{proof}
+
+\section{A coefficient lemma with one more real variable}
+\label{relative}
+
+We now work over an existing collection of scalar and
+Banach-valued germs in real coordinates $X$. The scalar
+collection is a field, with complexification, closed
+under positive real powers. Every nonzero Banach germ
+normalizes by a positive scalar germ. All germs are real
+analytic on connected open domains, restricted as necessary.
+We suppose that the collection permits analytic maps at
+finite limits and the Banach operations of
+Section~\ref{path}. In particular the complex scalar field
+permits monic polynomial splitting. To recall the argument,
+center a polynomial of degree $k$. Unless it is now a pure
+power, scale the root variable by the largest of the
+normalizers to the powers $1/(k-i)$ for its nonzero
+coefficients at degrees $i<k$. The limit is monic with
+zero next-to-leading coefficient and some nonzero lower
+coefficient. It has two coprime nonconstant factors.
+Lift that factorization analytically by the implicit
+function theorem, whose derivative here is invertible by
+coprimality. Induct on degree. Sizes are compared by the
+ratios of positive scalars. Reality and order of real
+roots are determined by the signs of real scalar germs.
+
+For simultaneous comparisons along a sequence fix a free
+ultrafilter on its indices. A neighborhood contains the
+sequence if the indices it contains belong to the
+ultrafilter. Limits along the sequence in this section are
+ultrafilter limits. Thus every scalar size ratio has a
+limit in $[0,\infty]$. We will prove convergence in norm
+for the normalized Banach quantities. In all finite
+constructions one may pass to a subsequence realizing the
+finitely many indicated limits. In Section~\ref{several}
+we specify a filtered family of connected neighborhoods
+and obtain uniform versions for every finite list.
+
+Let $S$ be an additional positive variable with
+\begin{equation}\label{free}
+            |S-C(X)|\longrightarrow\infty
+                     \quad\text{for every old real scalar } C.
+\end{equation}
+In this section adjoin $S$ by arithmetic, real powers of
+positive scalars and analytic maps at finite limits.
+The exponential inputs at $S$ are added only in
+Section~\ref{several}. Denote by $t$ the old fastest
+scale. Suppose $S\gg t$ and every positive old scalar
+has logarithm of size $O(t)$.
+
+\begin{lemma}\label{coeff}
+Every nonzero expression in the extended coefficient
+collection normalizes by a positive scalar, consisting
+of old factors and powers of $S$ or of positive affine
+differences from old scalars. The logarithm of this
+normalizer is $O(t+\log S)$. A zero expression is
+identically zero on a neighborhood. The statements
+allow Banach values, including holomorphic dependence
+on fixed smaller balls.
+\end{lemma}
+
+\subsection{Comparable to an old scale}
+Suppose $S$ is comparable to some positive old scalar
+along the sequence. Write
+\begin{equation}\label{chart}
+               S=C+D v,\quad C\sim S,\quad 0<D=O(C),
+                      \quad v\to0
+\end{equation}
+with $C,D$ old. Initially use a constant multiple of a
+comparable scalar for $C$ and take $D=C$. Keep a finite
+list of expressions in a common chart, each represented
+by an old scalar times an old bounded germ with values
+in holomorphic functions on a fixed $v$-disc. The initial
+$S$ and all old expressions have this form. We explain
+normalization after a finite refinement, sufficient to
+continue with analytic operations. For addition divide
+the two outside factors by the larger before adding.
+
+Normalize first in the old holomorphic norm. If the
+result is not identically zero, call the normalized
+function $G(v)$. Its limiting holomorphic function
+is nonzero, possibly vanishing at zero. Pick a continuous
+scalar functional $l$ detecting a nonzero Taylor coefficient
+of the limit. Use preparation on a fixed smaller circle
+and vector-valued Cauchy division to write
+\[
+       lG=W V,\qquad G=W H+P,\qquad lH=V,\qquad lP=0,
+\]
+where $V$ is a unit, $W$ is monic in $v$ and $P$ is a
+vector polynomial of degree less than $\deg W$. These
+are analytic operations in the old holomorphic norms.
+Indeed the contour integrals of powers of the coordinate
+times the logarithmic derivative give the power sums
+of the roots. Newton's formulas give $W$, and division
+uses $1/W$ on the circle. All operations can take place
+on smaller concentric discs.
+
+Write $P=\sum B_j p_j$ with scalar polynomials $p_j$
+and vector coefficients $B_j$ having independent limits
+in $\ker l$. For this, normalize one nonzero vector
+coefficient by an old scalar, then divide by a functional
+nonzero at its limit. Project along the resulting vector
+into the functional kernel, on all coefficients. This
+kills at least one coefficient and preserves the previous
+kernels. Iterate. Since $lH$ is a unit, the limit of $H$
+at $v=0$ is independent of these vector limits.
+
+Split $W$ and the nonzero $p_j$ over the old complex field.
+As centers take zero and the real parts of roots tending
+to zero. Choose a closest center $c$ to $v$, and write
+$v=c\pm\Delta$ with $\Delta>0$. Condition \eqref{free}
+gives $D\Delta\to\infty$ since $C+Dc$ is old.
+If $\Delta$ is comparable to a positive old scalar $m$,
+put $\Delta=m(\sigma+v')$ with $\sigma>0$, $v'\to0$.
+Each root difference now normalizes by an old scalar
+to a holomorphic expression in $v'$ with nonzero limit
+at zero. Indeed compare $m$, the distance of the real
+part to $c$, and the absolute imaginary part. Cancellation
+of the largest terms for a root tending to zero is
+impossible since its real-center distance from $v$ is
+at least $\Delta$. The other roots are separated from
+zero or diverge.
+
+Take the largest scalar size among the normalized
+polynomial factors $W,p_j$, including their leading
+coefficients. Independence of the vector limits
+prevents cancellation. This gives a nonzero normalized
+limit at zero after just this refinement. The new chart
+has form \eqref{chart}, reversing $v'$ if needed.
+All earlier analytic operations remain defined on a
+fixed smaller disc. This suffices for the next operation,
+including inversion or taking powers of a unit.
+
+If $\Delta$ is comparable to no old positive scalar,
+use $w=\Delta$ in the next argument. All earlier
+expressions in the chart have the required representation
+there by analytic translation by $c$ and evaluation
+at the small argument $\pm w$. If $S$ was comparable
+to no old scalar in the first place, use $w=S$ directly.
+
+\subsection{An independent size}\label{independent}
+No $w^a$ for $a\ne0$ is comparable to any positive old
+scalar, by closure under real powers. Use monomials
+$w^a m$ with $m$ positive old, and expressions of the form
+\begin{equation}\label{indform}
+       w^a m\, G(M_1,\ldots,M_l),\qquad
+          M_j=w^{a_j}m_j\to0 ,
+\end{equation}
+with $G$ bounded old in the Banach norm of holomorphic
+functions on a fixed polydisc. We prove normalization
+within this form, allowing finitely many more small
+arguments. This gives closure under the required
+operations. Indeed for addition first divide both
+outside factors by the larger. The ratio is bounded
+old or a new small monomial. For analytic substitution
+after normalization the arguments on a smaller polydisc
+are close to their finite limits.
+
+An issue here is that infinitely many Taylor terms
+can have the same power of $w$. Their old coefficients
+may cancel. We detail the regrouping. Group indices
+$\alpha\in\mathbb N^l$ by $a\cdot\alpha$ with
+$a=(a_1,\ldots,a_l)$. Within each group prefer the
+index with larger size of $M^\alpha$ in the order of
+dominance, breaking comparability ties by lexicographically
+smaller index. This gives a translation-invariant strict
+order on that group and is unchanged by translating both
+indices to another group. Each nonempty subset has a
+preferred index, for an infinite improving sequence would
+contain a pair ordered componentwise and every $M_j\to0$.
+
+Nonpreferred indices form a monomial ideal, with finitely
+many componentwise minimal generators $p_j$. Replace
+each $p_j$ by its preferred representative $q_j$, multiplying
+the coefficient by the bounded old ratio
+$r_j=M^{p_j}/M^{q_j}$. Reduce an arbitrary index by
+applying the first available rule to a subindex until
+it reaches its preferred representative. The strict
+improvements ensure termination.
+
+The reduction is a bounded analytic operation on smaller
+domains. We supply the estimates. There exist positive
+weights $\omega$ with $\omega\cdot(p_j-q_j)>0$ for
+every rule. Otherwise a nontrivial nonnegative combination
+of the differences and the coordinate vectors would
+sum to zero by separation. The combination can be taken
+integral, by rational linear feasibility. Indeed an integral relation
+$\sum_j n_j(p_j-q_j)+\nu=0$ with $n_j\ge0$ and
+$\nu\in\mathbb N^l$ gives $\prod_j r_j^{n_j}M^\nu=1$.
+This forces $\nu=0$ and every participating rule to be
+a tie.
+If only tie rules occur, their differences are all
+lexicographically positive, also impossible. Thus the
+number of reductions from $\alpha$ is at most $C|\alpha|$.
+
+Likewise there is a strictly positive vector orthogonal
+to all tie differences. Otherwise their span would
+contain a nonzero nonnegative vector, again by separation
+and rational feasibility. Clearing denominators gives
+a monomial tending to zero equal to a product of powers
+of tie ratios bounded above and below. Pair the total
+change of an index with this second weight vector.
+If $\beta$ is the final index and $N_0$ the number
+of nontie reductions, this gives
+\[
+                     |\alpha|\le C'(|\beta|+N_0).
+\]
+Here $|\alpha|$ denotes the sum of the entries. In the
+transformed Taylor series regard the ratios as additional
+variables. Give the tie ratios any sufficiently large
+fixed radii. By the first estimate their cost is at
+most exponential in $|\alpha|$. Cauchy's bound for the
+original coefficients has the same growth. By the second
+estimate the new argument radii and nontie ratio radii
+can be taken small enough to absorb both costs with a
+geometric margin. This proves bounded linear dependence
+on the original holomorphic function. Evaluate the
+ratio variables at the old scalar germs, an analytic
+operation in the old class. Absolute convergence gives
+the original values, and now just one Taylor index is
+used per power of $w$.
+
+Normalize the whole regrouped function in the old
+holomorphic norm. If nonzero, some Taylor coefficient at
+$\alpha_0$ has nonzero limit after this normalization.
+On the subseries of all $\alpha\ge\alpha_0$ componentwise,
+factor $M^{\alpha_0}$ to get a function with nonzero
+limit at the origin. Partition the remaining indices by
+the first deficient coordinate and its fixed smaller
+value. Each piece has one fewer variable after removing
+this fixed power. All these series projections and
+divisions are bounded on smaller polydiscs. Apply the
+old normalization to each piece and induct on the number
+of variables. Restoring factors, this gives finitely many
+units times monomials with distinct $w$ powers, since
+the retained indices were disjoint preferred indices.
+Their sizes are strictly ordered. Divide by the largest
+one, using the smaller ratios as additional small arguments.
+This proves normalization, including the identity assertion
+in the zero case.
+
+\begin{proof}[Conclusion of Lemma~\ref{coeff}]
+For a finite list replay the finite defining operations
+in order, refining the chart whenever required. Earlier
+normalizers are old factors and powers of positive affine
+differences, so are included by first normalizing those
+differences and then taking powers. After passage to
+\eqref{indform} every such affine expression is covered
+by the same rule. The logarithmic bound for the normalizers
+is immediate for $w=S$. For $w=\Delta$ use
+$D\Delta\to\infty$, $\Delta\to0$, and $|\log D|=O(t)$.
+In a comparable chart the normalizers are old. This
+proves the claims. The real neighborhoods needed here
+are specified next.
+\end{proof}
+
+\section{Successive scales and testing on paths}\label{several}
+
+Let $z_1=\max z_i\to\infty$ along a sequence, and suppose
+the other arguments are bounded below in their analytic
+range and at most $2z_1$. Include compact regular variables.
+Extract real linear coordinates $T_1^*,\ldots,T_b^*$ and
+bounded shifts by eliminating leading multiples of $z_1$,
+then of the largest remaining unbounded residual and so
+forth. Use signs to make each pivot positive and take limits
+of all ratios involved, in the ultrafilter sense. Thus
+\begin{equation}\label{piv}
+  z_1=T_1^*\gg T_2^*\gg\cdots\gg T_b^*\gg1,\qquad
+  z_i=\sum_j a_{ij}T_j^*+v_i .
+\end{equation}
+The pivot arguments have $v_i=0$, and the remaining
+$v_i$ together with the pivots give invertible linear
+coordinates. Unbounded arguments have positive leading
+coefficient. Bounded arguments with interior limits will
+be treated as regular variables.
+
+Process the pivots from $T_b^*=u$ upwards. Use the
+one-variable field of Section~\ref{path} for $u$. Given
+the field in the already processed free variables, consider
+the next pivot $S=T_i^*$.
+\begin{enumerate}
+\item If $S=A+O(1)$ for an old scalar, take $T_i=A$.
+Adjoin $S-A$ to the bounded regular variables. The
+positive germ $A$ depends on older free coordinates
+only.
+\item Otherwise use $T_i=S$, a new free variable. Then
+\eqref{free} holds. Use Lemma~\ref{coeff} for its
+coefficient class.
+\end{enumerate}
+
+At each step adjoin the exponential level with generators
+\eqref{gen} and the same finite operations as before.
+In particular the scalar fields deciding whether a pivot
+is free use no bounded regular coordinate as an independent
+input. Banach spaces of functions on the regular balls
+are allowed throughout, and evaluating them at constant
+arguments in those balls gives scalar germs when the
+values are scalar. The replacements in \eqref{piv} are
+triangular coordinate changes. Each $z_i$ is a fixed linear
+combination of the $T_j$ plus a fixed linear combination
+of bounded coordinates. Thus the shift is additive in
+the unary maps. No analytic continuation in a bounded
+parameter multiplying an unbounded unary argument is
+involved.
+
+\begin{proposition}\label{germs}
+The construction is well defined. In the free coordinates
+there is a filtered family of nonempty connected open
+domains containing the sequence in the sense above.
+Each finite expression is analytic on such a domain.
+Each nonzero germ has a positive scalar normalizer, with
+logarithm $O(T_i)$ at the current fastest level $T_i$.
+The normalized limit is nonzero in norm and any finite
+list of limit assertions holds to any prescribed fixed
+accuracy on a sufficiently small domain. A zero germ
+vanishes identically there. These assertions include
+expressions with values in a space of bounded holomorphic
+functions on a fixed smaller polydisc in the bounded
+coordinates.
+\end{proposition}
+
+The principal issue is the zero theorem for divergent
+expansions after this method of choosing pivots. We
+prove the following additional assertion simultaneously.
+For every finite list of expressions and normalizations
+and every sufficiently small prescribed domain, there
+is a family of one-dimensional paths eventually in that
+domain, starting with the free variable $u\to\infty$.
+On each path all the $T_i$ are formed as in
+Lemma~\ref{pathlem}, the listed expressions become
+path germs and the listed limits hold exactly. The family
+tests analytic identities on the domain. That is, an
+arbitrary real analytic function vanishing on a tail of
+every path is identically zero there. This also suffices
+for Banach functions by scalarization.
+
+\begin{proof}
+For $u$ alone use real tails and the single path.
+Suppose the assertion proved for the older free variables
+$X$, their field and their domains $\Omega$. Denote the
+fastest old scale by $t$. For a prescribed new scale
+$T_i=A$, keep the old domains, including the condition
+$A/t\to\infty$ in the tests via $t/A\to0$.
+Also include the finite operations defining $A$. The
+coefficient class is just the old class in this case.
+We treat the extension by the new exponential order
+for both cases at the end of the proof.
+
+\subsection*{Domains for a new free scale}
+Use domains
+\begin{equation}\label{tube}
+                  X\in\Omega,\qquad L(X)<S<U(X)
+\end{equation}
+with old endpoints, allowing $+\infty$ as upper endpoint.
+Use only inequalities holding along the sequence, and
+shrink $\Omega$ by the old signs so that the endpoints
+are ordered everywhere. These are connected open domains.
+They are filtered under refinement, by ordering finitely
+many endpoints and taking the most restrictive ones.
+One may always impose $S>Kt$ for any fixed $K$. A
+zero identity on a refinement extends to a connected
+domain on which the expression is defined.
+
+Every finite list of coefficient estimates of
+Lemma~\ref{coeff} holds to fixed accuracy on such
+a domain. In a comparable chart impose bounds on $v$
+by its two affine endpoints and shrink $\Omega$ for the
+old limits. In \eqref{indform} each small monomial
+inequality is an endpoint condition by taking powers
+and using the affine formula for $w$. A comparison
+involving old factors only uses the old domains.
+Retain all earlier finite conditions in subsequent
+refinements. This justifies the real domains used in
+Lemma~\ref{coeff}, including the norm estimates for
+the holomorphic factors.
+
+To obtain the paths, include the endpoint differences
+for any prescribed tube among the expressions to be
+normalized. In the final comparable chart take $v=c/u$
+with $1<c<2$. Then $S=C+Dc/u$ specializes to an old
+positive scalar, and $S/t\to\infty$ on paths preserving
+the finitely many old requirements, since $C\sim S$ on
+the sequence. These paths preserve the normalized limits
+in the chart. In the independent-size case each required
+smallness relation with nonzero $w$ exponent becomes
+$w\gg L_j$ or $w\ll U_j$ with positive old scalars
+as endpoints. Include $w\gg t$ if $w=S$, or
+$w\gg 1/D$, $w\ll1$ if $w=\Delta$. Choose the largest
+lower and smallest upper by the old order, denoted by
+$L_*,U_*$. Use
+\[
+ w=c\sqrt{L_* U_*}\quad\text{if there is an upper bound},
+        \qquad w=c L_* u\quad\text{otherwise},
+                  \qquad 1<c<2 .
+\]
+Here $U_*/L_*\to\infty$ when both occur. The earlier chart
+gives $S\sim C\gg t$ in the $\Delta$ case. Thus all
+specified limits persist. After specialization all
+coefficient expressions are old path expressions. To
+arrange this, prescribe the finitely many old comparisons
+and limits in the old path construction, including the
+old inputs of the normalized holomorphic functions.
+These requirements are independent of $c\in(1,2)$,
+since evaluation is on arguments tending to the indicated
+centers uniformly for such $c$.
+
+These paths test analytic identities. Fix an older path.
+If an analytic function vanishes on each new path, an
+uncountable set of the parameters $c$ has a common
+integer threshold in $u$ for membership in the tube and
+vanishing. For every later $u$ their $S$ values are
+distinct. The one-variable identity theorem gives zero
+on the entire vertical interval. Now evaluate at each
+fixed fractional position between $L$ and $U$, or at
+fixed positive distance above $L$ for infinite $U$.
+The resulting analytic function on $\Omega$ vanishes
+eventually on each older path, hence identically.
+Vary the chosen position to conclude.
+
+\subsection*{Adjoining the exponential order}
+Use the expansion rules of Lemma~\ref{pathlem} with
+the preceding coefficient class. They hold along the
+sequence and as estimates on sufficiently small domains
+for each fixed precision and truncation. Indeed each
+fixed lower monomial and its inverse cost at most
+$\exp(Ct)T_i^C$ with a constant depending on the monomial.
+For a free scale this follows from Lemma~\ref{coeff},
+using $D\Delta>1$ in its last chart and the old
+exponential bounds on sufficiently small domains.
+Such old bounds follow also by testing the ratios against
+$e^{\pm Ct}$ for a sufficiently large $C$. Now require
+$T_i>Kt$ with $K$ sufficiently large to absorb each
+finite loss in an exponential gap. The same bounds
+apply in the prescribed case. This proves the requisite
+estimates for products, monomial shifts and Taylor
+operations.
+
+We detail the order of the zero test. Work inductively
+on finite defining expressions, writing every division
+as a shift and an analytic operation on a unit after
+normalization. For a new expression choose a connected
+domain supporting the preceding finite operations and
+all the formulas for the coefficients of this expression.
+Such a common domain exists. In a Taylor operation one
+only needs the whole input at order zero to lie in its
+analytic neighborhood to evaluate derivatives of
+\emph{every} order. There are just finitely many such
+input tests. Coefficients at each order use finite sums
+and bounded multilinear operations. They require no
+division other than the monomial divisions already
+used in the defining expressions. For the primitives
+the polynomial coefficient formulas and exponentials of
+the bounded shifts are defined on a common domain too.
+The regular polydiscs can thus be decreased finitely
+many times. Individual coefficient bounds and remainder
+thresholds may depend on order.
+
+If each coefficient vanishes as a germ, analytic
+continuation makes every one zero on this common
+domain. Choose the testing family for the finite data
+defining the domain, the earlier operations and their
+zero-order inputs. Along every path the coefficient
+formulas are exactly those for the corresponding
+one-dimensional expression, since $T_i$ becomes an old
+path germ, the required limits persist and positive
+orders retain strict gaps. The coefficient identities
+hold on these real paths and hence as path germs.
+Lemma~\ref{pathlem} shows that the expression vanishes
+on every such path. The identity test just proved
+implies that it is zero on the common domain.
+
+Otherwise take the first nonzero coefficient. Only
+finitely many earlier identities are needed, and the
+coefficient normalizer times its exponential factor
+normalizes the expression. Include that single
+coefficient normalization in the finite list for the
+testing family. It then preserves the desired exact
+limit. All logarithms of normalizers have the claimed
+bound. The argument also proves closure under scalar
+inversion and real powers of positive scalars by
+normalizing first. These steps establish the induction
+on finite expressions and on the number of scales.
+\end{proof}
+
+\section{Projection of sign conditions}\label{selection}
+
+Consider a finite Boolean combination of sign conditions,
+allowing equalities, in the coordinates of Section
+\ref{several}, with witnesses along the sequence.
+Suppose the functions in the signs are of the constructed
+class with bounded holomorphic dependence on the regular
+variables near their limiting values. These regular
+variables include all the bounded additive shifts,
+together with $y$.
+
+\begin{lemma}\label{elimination}
+The sign conditions have witnesses in any prescribed
+neighborhood of the regular limits for every point of
+a sufficiently small open domain of the free variables.
+If $u$ alone is free, and at the chosen points the
+regular witnesses are locally isolated at fixed $u$,
+they can be recovered along the sequence by a finite
+list of bounded one-dimensional germs as in
+Lemma~\ref{pathlem}.
+\end{lemma}
+
+\begin{proof}
+Normalize in the space of bounded holomorphic functions
+on a fixed regular polydisc. Drop zero identities after
+checking their signs. The remaining limits are analytic
+functions not identically zero. Choose a generic real
+line through the limiting regular point on which none
+vanishes identically, avoiding the zeros of the first
+nonzero Taylor polynomials. Use this as last coordinate.
+For each function prepare on a fixed circle around
+the limiting zero on the line, or use degree zero for
+a unit. The number of roots inside, counted with
+multiplicity, stays fixed when the other coordinates
+are small and the normalized inputs close in norm.
+Contour integration of the logarithmic derivative gives
+power sums as analytic operations on the inputs, with
+the remaining coordinates retained. Thus the monic
+coefficients belong to the stated class. Evaluate at the
+rightmost real point of the preparation circle to fix the sign of the remaining unit.
+
+Restrict the last variable to a smaller open interval,
+and project existence by real polynomial sign elimination
+\cite{rcf} in the coefficients. Repeat with the other
+variables. All neighborhoods can be taken arbitrarily
+small and the operations require finitely many limit
+conditions. At the end, the remaining parameter signs
+hold on an entire open domain by Proposition~\ref{germs}.
+This proves the first assertion.
+
+For the second, record during elimination the ordered
+pattern of all real roots of the monic polynomials, including
+those outside the smaller interval, the positions of both
+endpoints, the multiplicity of
+each polynomial separately at each root, all signs at
+roots and on intervening intervals, and the position
+of the chosen witness. This is a finite semialgebraic
+test. Retain the pattern on the ultrafilter. Ordered real
+roots are continuous within a fixed pattern. Indeed no
+real root can escape under convergence of monic
+polynomials, the total real multiplicities are fixed,
+and distinct ordered roots cannot coalesce at a point
+of the same pattern. An isolated witness must lie on
+a section, since a point in a selected interval would
+admit a vertical variation. The projection is itself
+isolated within the retained pattern by continuity of
+the selected section. Induct on the remaining variables.
+
+When lifting, split the monic polynomials over the complex
+scalar field as at the start of Section~\ref{relative}.
+Reality, coincidences and order are decided by eventual
+signs. The selected section is therefore an actual
+germ, agreeing with the selected values along the
+sequence in the ultrafilter sense. All evaluations lie
+strictly inside the holomorphic domains by our choice
+of smaller neighborhoods. This finishes the lift.
+\end{proof}
+
+\subsection{Two smaller parameters}
+We use the first assertion also with parameters $r,q>0$
+satisfying $r=o(e^{-M z_1})$, $q=o(r^M)$ for every
+$M>0$ along the sequence. Permit polynomial dependence
+on $r,q$ in the initial signs. Then existence along
+the sequence gives existence for fixed sufficiently
+late free coordinates, all sufficiently small $r>0$
+depending on them, and all sufficiently small $q>0$
+depending on both.
+
+Here is the adjunction argument from \cite{one}. Add the
+parameters in order. For the new variable $\xi$ allow
+an old positive scalar factor times an integer power of
+$\xi$ times an old bounded germ with values holomorphic
+on a disc in $\xi/a$ for some positive old scalar $a$.
+The new variable is smaller than every old positive
+scalar by the logarithm estimates. Normalize at the
+first nonzero Taylor coefficient. If all vanish, each
+zero identity holds on the connected common domain
+of the holomorphic germ and the series vanishes there.
+After division by the initial Taylor power, write the
+inside expression as
+\[
+                 m B+(\xi/a) M H(\xi/a)
+\]
+where $m,M$ are old positive normalizers, $B$ has a
+nonzero finite limit and $H$ is bounded in holomorphic
+norm with a limit. Use $a'=a\min(1,m/M)$ and divide
+by $m$. The minimum is one of the two old expressions
+on a smaller domain by the sign property. This gives
+a holomorphic unit on a smaller fixed disc in $\xi/a'$.
+Shrinking this scale further absorbs any old factor
+when the leading power of $\xi$ is positive. Thus one
+can add and compose analytic expressions at finite
+limits by taking a common smaller scale. The new
+normalizers for the first adjunction have logarithm
+$O(z_1+|\log r|)$ along the sequence, as needed for
+the second. The open domains here are intervals
+$0<\xi<c a'$ over the old domains. Normalized signs
+and limits hold to fixed precision in these smaller
+domains, giving the stated successive specialization
+by the same polynomial projection. Root splitting for
+these two extra parameters is unnecessary.
+
+
+\section{The gradient inequality}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We can assume the unary inputs have bounded first
+derivatives in the length variables. Indeed take
+$\widehat h_i=h_i^\theta$ for $0<\theta<1$ strictly
+smaller than all first positive orders. This divides
+the orders by $\theta$, and Cauchy on smaller domains
+gives the claim. The derivatives of this length change
+are bounded below, so an estimate in the new variables
+implies one in the old. An identically zero expansion
+gives the zero germ by Section~\ref{path}.
+
+Induct on $m$, beginning with the ordinary analytic
+gradient inequality in the absence of any lengths
+\cite{lo}. At a regular zero this follows also by
+continuity of the nonzero gradient. After permutation
+write $z_1=\max z_i$.
+
+\subsection*{Values larger than a small power}
+If $|F|\ge e^{-a z_1}$ with sufficiently small fixed
+$a>0$, discard the first input $Q_1$, setting it to zero.
+Its cost in $F$ and the derivatives in the other variables
+is $O(e^{-2a z_1})$ by analyticity and the bounded
+derivative reduction. The values are comparable. The
+induction estimate on the remaining function suffices,
+since a fixed positive logarithmic gain dominates
+the next logarithm to any fixed power. When the remaining
+function vanishes identically the range is empty.
+
+\subsection*{Values smaller than every tested power}
+There is an integer $N>a+1$ such that near the origin
+\[
+ 0<|F|<e^{-N z_1}\quad\Longrightarrow\quad
+             |\nabla F|\ge |F|^{1-1/N}.
+\]
+Otherwise take failures for $N=n^2$ tending to zero.
+Use $q=|F|$ and $r=q^{1/n}$. These parameters have the
+orders of Section~\ref{selection}, and the signs
+\[
+                  F^2=q^2,\qquad r^2|\nabla F|^2<q^2
+\]
+hold. Apply the construction to this sequence. The
+length derivatives are allowed expressions since they
+use unary derivatives and exponentials of the linear
+forms in \eqref{piv}, with bounded analytic shifts.
+Fix the free coordinates sufficiently late, then fix
+$r>0$ sufficiently small. Arbitrarily small positive
+$q$ admit witnesses in a compact regular neighborhood.
+At these fixed free coordinates $F$ is an ordinary
+analytic function of the regular variables. The derivatives
+in the bounded shifts are bounded by a constant times
+$|\nabla F|$ by the affine shift dependence and boundedness
+of the lengths. At a limiting zero the analytic gradient
+inequality contradicts these signs. With no regular
+variables a fixed value cannot have the required varying
+absolute values. This proves the assertion.
+
+
+\subsection*{A nondegenerate selection in the middle range}
+It remains to work on $a z_1\le L_0\le N z_1$.
+Suppose the conclusion fails, and take failures tending
+to zero with $c=1$ and $\delta=1/n$. Write
+$H_0=z_1$ and $H_{j+1}=\log H_j$. On the original
+sequence $L_j\asymp H_j$ for each of the required
+indices. Choose $0<a'<a<N<N'$. At each fixed $z_1$
+vary $z'=(z_2,\ldots,z_m)$ and $y$ on the compact set
+\[
+     z_*\le z_i\le 2z_1\ (i>1),\qquad |y|\le\epsilon,\qquad
+                 e^{-N'z_1}\le |F|\le e^{-a'z_1}
+\]
+for fixed sufficiently large $z_*$ and small $\epsilon$.
+Maximize
+\begin{align*}
+ R={}&\frac{z_1^2 F^2}{z_1^2 F^2+|\nabla F|^2}
+ (1-e^{-2N'z_1}/F^2)(1-e^{2a'z_1}F^2)\\
+ &\quad\cdot(1-|y|^2/\epsilon^2)
+ \prod_{i>1}(1-z_*/z_i)(1-z_i/(2z_1))
+                  \exp\big(\lambda\cdot (y,z'/z_1)\big)
+\end{align*}
+for a fixed real vector $\lambda$. This perturbation is
+bounded above and below by positive constants. At the
+original points the cutoff factors are also bounded below
+by positive constants. In particular a maximizer is
+interior, and on the maximizers
+\begin{equation}\label{lower}
+ \sqrt R\ge c_1
+       \left(\prod_{j=1}^d H_j\right)^{-1} H_d^{-1/n}.
+\end{equation}
+For $d=0$ use the empty product. We can choose one
+$\lambda$ such that all interior critical points are
+nondegenerate in $(y,z')$ for every member of this
+countable sequence of fixed parameters $z_1$. Apply
+Sard's theorem to the gradient of the unperturbed log
+score in the scaled coordinates $(y,z'/z_1)$, choosing
+$-\lambda$ a common regular value. In dimension zero
+the nondegeneracy requirement is empty.
+
+Apply \eqref{piv} and Proposition~\ref{germs} to this
+new sequence. Some arguments can now stay bounded,
+in which case use the ordinary analytic dependence
+near their limits. Impose the open conditions and the
+stationary equations of the log score with nonvanishing
+fixed-$z_1$ Jacobian determinant. After clearing
+denominators these are precisely allowed analytic sign
+conditions. In fact the perturbation enters only through
+its logarithmic derivative. The lower bound
+\eqref{lower} is not imposed as an analytic sign.
+
+By Lemma~\ref{elimination} there are witnesses over an
+open set of the free coordinates. But the solution
+set of these signs is locally a one-dimensional analytic
+graph over $z_1$ by the implicit function theorem.
+There are countably many such patches. Projection to
+any two or more free pivots has image of measure zero
+there, since free pivots are linear in the original
+logarithms. Thus $u$ is the sole free pivot.
+
+There is one further issue. The fastest argument $z_1$
+may itself be a prescribed scale plus a bounded shift.
+Hence isolation at fixed $z_1$ does not immediately
+give isolation at fixed $u$. On the preceding analytic
+graphs include the sign of $du/dz_1$, obtained by
+implicit differentiation and clearing determinants.
+This uses only additional fixed derivatives allowed
+by \eqref{gen}. The zero sign cannot hold along the
+sequence in the ultrafilter. Otherwise the same
+elimination gives an open interval in the image of
+the critical points of $u$ on the countably many
+graphs, contradicting Sard's theorem. Keep the nonzero
+sign. All chosen solutions are now locally isolated
+at fixed $u$. By Lemma~\ref{elimination} recover these
+very witnesses as bounded regular germs of the
+one-dimensional field.
+
+\subsection*{Comparison of the two derivative bounds}
+Use $s=\log u$ on this selected path. The retained range
+conditions imply that the first exponential order of
+$f=F(h(u),y(u))$ at $T_1$ is $\gamma\in[a',N']$,
+since $z_1=T_1+O(1)$. All bounded selected arguments
+$h_i,y$ have $s$ derivatives $O(u^{-\eta})$ for a common
+$\eta>0$ by Lemma~\ref{pathlem}. Indeed the lengths
+are exponential monomials times analytic bounded shifts.
+Differentiating the normalized representation of $f$,
+\[
+       \frac{d\log |f|}{ds}\sim-\gamma T_1D_1 .
+\]
+The later terms have derivatives $O(T_iD_i)$ for $i>1$,
+negligible by separation and the derivative ratios. The
+bounded unit contributes $o(1)$ to this derivative.
+
+On the sequence the chain rule and the definition of
+the score give
+\[
+      T_1D_1\le C u^{-\eta}|\nabla F|/|F|
+                 \le C' u^{-\eta} z_1/\sqrt R,
+      \qquad
+      \sqrt R\le C'' u^{-\eta}/D_1 .
+\]
+Follow the leading columns of \eqref{logrow} from
+$T_1$ until reaching a row led by $s$. At each step
+$\log T_i\sim a_{ik}T_k$ and $D_i\sim a_{ik} T_kD_k$.
+The last row has $\log T_i\sim b_i\log u$,
+$D_i\sim b_i>0$. If there were $p$ steps before
+the last row then $p\le b-1\le d$ and
+\[
+        D_1\asymp\prod_{j=1}^{p} H_j,\qquad
+           H_{p+1}\asymp\log u,\qquad H_p\le u^C .
+\]
+Use $H_{p+1}$ here also when $p=d$. Thus all the extra
+factors in the denominator of \eqref{lower} beyond
+$D_1$ cost only $u^{o(1)}$, including $H_d^{1/n}$.
+This contradicts the preceding upper bound and proves
+\eqref{kl}.
+\end{proof}
+
+\section{Why an additional logarithm occurs}\label{extra}
+Put $z=-\log h$, $w=-\log k$ and let
+\[
+       F=h^6(1-z k^3)+k^6(1-wy)^2 .
+\]
+It has the required form, even with unary inputs starting
+at order three with constant coefficients at that order.
+Take $k^3=6/(6z-1)$ so $F_h=0$. Put $b=1-wy$ and solve
+\[
+        k^6\big(6b^2+2b(1-b)/w\big)=3h^6 z k^3
+\]
+for the small positive root. This makes $F_k=0$ and
+$b\sim 3h^6 z k^3 w/(2k^6)$. Then
+$F\sim-h^6/(6z)$ and $|F_y|/|F|\asymp z w^2$.
+Here $w\sim(\log z)/3$, so no lower bound of the form
+$c |F|L_0^{1+\delta}$ with $\delta>0$ holds in general.
+The example concerns the scalar class. It has no asserted
+realization by a minimal link.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Sp} P.~Speissegger, \emph{Quasianalytic Ilyashenko
+algebras}, \href{https://arxiv.org/abs/1606.02751}{arXiv:1606.02751}.
+\bibitem{lo}
+P.~M.~N.~Feehan and M.~Maridakis,
+\emph{\L ojasiewicz--Simon gradient inequalities for analytic and
+Morse--Bott functions on Banach spaces}, Section 2.2, Theorem 2.2(1),
+\href{https://arxiv.org/abs/1510.03817}{arXiv:1510.03817}.
+\bibitem{rcf}
+J.~Bochnak, M.~Coste and M.-F.~Roy,
+\emph{Real Algebraic Geometry}, Springer, 1998,
+Chapter~2.
+\bibitem{fill} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/independent-fillings.pdf}{\emph{Combining independent fillings on a singular link}}, research draft, December 2026.
+\bibitem{static} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/static-one.pdf}{\emph{A static reduction with one free pole}}, research draft, December 2026.
+\bibitem{comparison} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/moving-comparison.pdf}{\emph{An annular comparison with a family of partially filled links}}, research draft, December 2026.
+\bibitem{one} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/single-scale-gradient.pdf}{\emph{A logarithmic gradient inequality with one vanishing length}}, research draft, December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,672 @@
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{xcolor,booktabs}
+\definecolor{blueink}{RGB}{20,55,105}
+\usepackage[colorlinks=true,linkcolor=blueink,urlcolor=blueink,citecolor=blueink,
+pdftitle={Uniqueness at a cone with singular rays},pdfauthor={Aria Halavati, Zachary Lihn and Luca Spolaor}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sp}{\mathbb S}
+\newcommand{\Cyl}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sing}{\operatorname{sing}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\mean}[1]{\left\langle #1\right\rangle}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\Tan}{\operatorname{Tan}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\Area}{\operatorname{area}}
+\title[Uniqueness at a cone with singular rays]{Uniqueness at a cone with singular rays}
+\date{28 December 2026}
+\author{Aria Halavati}
+\author{Zachary Lihn}
+\author{Luca Spolaor}
+\thanks{AI-assisted research draft. The arguments await independent verification.
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/main/uniqueness}{Companion papers and sources}.}
+\begin{document}
+\begin{abstract}
+Let one tangent of a minimizing boundary in nine-space have finitely many singular rays with transverse models \(C_{3,3}\) or \(C_{2,4}\). We give a uniqueness argument with no assumption on the kernel of the link Jacobi operator. It suffices that, on each annulus sufficiently close to this tangent, one singular point occurs near each ray in a fixed range of radii. The points may have smaller density and need not lie on curves. More generally, an error given by the cube of an inverse curvature scale is allowed. This paper treats the sampling criterion. For the argument without
+sampling see \cite{assembly}.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Let \(M\) be a locally perimeter-minimizing boundary in a neighborhood of \(0\in\sing M\) in \(\R^9\), identified with its multiplicity-one perimeter varifold. Suppose that one tangent \(K\) has link \(L=K\cap\Sp^8\) smooth except at a nonempty finite set \(P\). The points of \(P\) will be called poles. At each \(a\in P\) suppose that the tangent to \(K\) is the cylinder
+\[
+ \Cyl=C_{p,q}\times\R a,\qquad
+ C_{p,q}=\{q|X_+|^2=p|X_-|^2\}\subset a^\perp,\qquad
+ (p,q)=(3,3)\ \text{or}\ (2,4),
+\]
+in orthogonal blocks of dimensions \(p+1,q+1\). We use the following local estimate. On \(1/2<y<2\), in coordinates \(z=(X,y)\) along \(a\), \(K\) off the axis is a single normal graph over \(\Cyl\) for small transverse radius \(r\), with
+\begin{equation}\label{end}
+ |\nabla^j u|\le C_j r^{1+\alpha-j},\qquad 0<\alpha<1,\quad j\ge0 .
+\end{equation}
+We list~\eqref{end} as an input to separate the argument from the classification problem. See Appendix~\ref{fixed} for the local conical argument and~\cite[Section~4]{Draft} for the cylindrical estimate. Higher derivatives on regular annuli follow by interior estimates. The other transverse input is the nonconcentration estimate recalled in Section~\ref{transfer}.
+
+Write \(M_t=\e^t M\), \(\omega(z)=z/|z|\), and take disjoint small closed spherical balls \(U_a\) about the poles with no other poles in their closures. Fix \(T\ge1\) and put
+\[
+ Q_a=\{z:|\log|z||\le T,\ \omega(z)\in U_a\}.
+\]
+Closeness on an open annulus means local weak varifold closeness. One can equivalently use weak convergence of the mass measures on that annulus in our class, by minimizing boundary compactness.
+
+\begin{theorem}\label{main}
+Suppose that whenever \(t_i\to\infty\) and \(M_{t_i}\to K\) locally, each \(Q_a\) contains a singular point of \(M_{t_i}\) for all sufficiently large \(i\). Then \(K\) is the unique tangent. On fixed compact annuli the bounded Lipschitz distance of the mass measures, tested with functions supported there, is \(O((1+t)^{-\gamma})\) for some \(\gamma>0\). No integrability or rigidity of the Jacobi fields on \(L\) is required.
+\end{theorem}
+
+Only one tangent is tested. For instance, suppose that $k$ disjoint
+incident arcs cross each sufficiently small sphere once, and that along
+every convergent blow-up sequence a subsequence of their directions selects
+$k$ distinct singular rays of the limit. If one tangent has exactly $k$
+rays, each sector about a ray of that tangent receives an arc on every
+sufficiently close visit. Otherwise a contrary sequence would violate
+the subsequence property. Thus Theorem~\ref{main} gives uniqueness.
+The rate is logarithmic in the physical radius. We do not obtain a
+H\"older modulus at the endpoint in general.
+
+\begin{corollary}\label{missing}
+If the tangent is nonunique, then along a sequence of dilations tending to \(K\) at least one whole open ray of \(\sing K\) is absent from the local closed-set limit of the singular sets.
+\end{corollary}
+\begin{proof}
+Apply the contrapositive for \(T=1,2,\ldots\), keeping the same angular balls. For each integer choose a dilation as close to \(K\) as desired, on a growing family of compact subsets, with some \(Q_a\) empty of singular points. Pass to a common pole and a locally converging subsequence of closed sets. Every compact subinterval of the ray has a neighborhood eventually missing all those sets.
+\end{proof}
+
+There is also a version allowing smooth regions. For a rescaled surface \(V\) define
+\[
+ h_a(V)=
+ \begin{cases}
+ 0&\text{if }\sing V\cap Q_a\ne\varnothing,\\
+ (1+\sup_{Q_a\cap V}|A_V|)^{-1}&\text{otherwise},
+ \end{cases}
+ \qquad h(V)=\max_{a\in P} h_a(V),
+\]
+with empty supremum zero. The curvatures here are in rescaled units. Put \(H=T+3\), \(V_j=M_{jH}\), and
+\[
+ \delta_j=\frac{\mu_M(B_{\e^{-jH}})}{\omega_8\e^{-8jH}}-\Theta_M(0),
+ \qquad D_j=\delta_{j-3}-\delta_{j+3}.
+\]
+In particular \(D_j\ge0\). All statements involving \(j\) refer to sufficiently large positive integers.
+
+\begin{theorem}\label{quant}
+The conclusion of uniqueness holds if on visits of \(V_j\) to some neighborhood of \(K\) on \(\{|\log |z||<4H\}\) one has
+\begin{equation}\label{condition}
+ h(V_j)^3\le C\sqrt{D_j}+\eta_j,\qquad
+ \eta_j\ge0,\quad\sum_j\eta_j<\infty .
+\end{equation}
+If \(\eta_j=0\) the rate in Theorem~\ref{main} holds as well.
+\end{theorem}
+
+We adapt the analytic reduction in Simon's work~\cite{Simon83} to the space of links retaining their conical points. The resulting finite dimensional family may have nonzero mean curvature on regular patches. Its purpose is to include all Jacobi fields which preserve the poles, allowing their positions and frames to move. The other infinitesimal deformation has transverse order \(r^{-2}\). Its geometric meaning is a smoothing by a Hardt--Simon leaf~\cite{HS}, as in the cylindrical work of Sz\'ekelyhidi~\cite{SzU} and Firester, Tsiamis and Wang~\cite{FTW}. The estimate at this order is the main point of the proof.
+
+Section~\ref{sparse} allows the sampling intervals to grow as the square root of the reciprocal of the density excess. Section~\ref{profile} describes the smooth replacement that would have to occur if uniqueness failed.
+
+\section{A finite dimensional family of links}\label{family}
+
+Let \(L_*=L\setminus P\), let \(s\) denote spherical distance to \(P\) near each pole, and write \(J=\Delta_L+|A_L|^2+7\). Use a smooth positive extension of \(s\) away from the poles in the function spaces. On an end set \(b=-\log s\) and identify the punctured link with a half-cylinder in \((b,\theta)\), where \(\theta\in\Sigma=C_{p,q}\cap\Sp^7\). The norm in \(H^m_\lambda\) on this end is the ordinary cylindrical \(H^m\) norm of \(\e^{\lambda b}v\). Take \(m\ge10\).
+
+Near a pole the coefficients of \(s^2J\), including their cylindrical derivatives, differ by \(O(s^\alpha)\) from those of
+\begin{equation}\label{euler}
+ P_0=\partial_{bb}-5\partial_b+\Delta_\Sigma+6 .
+\end{equation}
+This follows from~\eqref{end} and the spherical polar metric. Powers \(s^\lambda\) occur when \((\lambda+2)(\lambda+3)\) is an eigenvalue of \(-\Delta_\Sigma\). The eigenvalues through twelve are \(0,6,12\), and the next is at least \(15\), by the product spectrum. The corresponding powers on the larger root branch are \(-2,0,1\), followed by an exponent greater than \(4/3\). All the smaller roots are at most \(-3\).
+
+Choose \(0<\beta<\min(\alpha/4,1/6)\). Adjoin to \(H^m_{1+\beta}\) the normal components on \(L_*\) of the following infinitesimal ambient rotations, cut off separately at each end. First move the pole in each tangent direction of \(\Sp^8\). Then rotate the two transverse blocks into one another with the pole fixed. Denote the augmented space by \(X\) and put \(Y=H^{m-2}_{-1+\beta}\). The added fields are exactly Jacobi near the pole. Their leading orders are respectively zero and one, with angular parts spanning the full eigenspaces of six and twelve. This follows by taking the scalar product with the product normal on \(\Sigma\). The errors are \(O(s^\alpha)\) and \(O(s^{1+\alpha})\), respectively, with scaled derivatives.
+
+\begin{lemma}\label{fred}
+The map \(J:X\to Y\) is Fredholm. If \(Jv\) is smooth with compact support on \(L_*\) and \(|v|\le C s^{-2}\), then on each end
+\[
+ v=c_a s^{-2}+O(s^{-2+\alpha'}),\qquad 0<\alpha'<\alpha
+\]
+with scaled derivatives. If all \(c_a=0\), then \(v\in X\).
+\end{lemma}
+\begin{proof}
+On the nonaugmented space this is cylindrical Fredholm theory for \(s^2J\) at the nonindicial weight \(1+\beta\)~\cite[Theorem~6.2]{LM}. See also the proof of~\cite[Theorem~3.2]{CLW} for conical Jacobi operators. Finite dimensional augmentation preserves Fredholmness.
+
+For clarity, the expansion can be obtained by the same weight calculation. On the full cylinder the conjugated symbol on a link eigenfunction of eigenvalue \(\mu\) is
+\[
+ (\lambda-i\xi)^2+5(\lambda-i\xi)+6-\mu .
+\]
+At a nonindicial weight its modulus is bounded below by \(c_\lambda(1+\xi^2+\mu)\). Invert on the full cylinder after cutting off at the finite end. In changing from one weight to a larger weight, the two inverses applied to data in both spaces differ only by solutions with exponents strictly between the two weights. Indeed the difference solves the homogeneous equation, and projection to each angular mode and the bounds at the two infinities give precisely these powers. The roots are simple.
+
+The bound on \(v\) gives the same bound on all scaled derivatives by elliptic estimates, so one starts at weight just below \(-2\). The term \((P_0-s^2J)v\) gains \(\alpha\) in weight. Crossing \(-2\) gives the asserted scalar coefficient and remainder, by choosing the starting weight sufficiently close to \(-2\). If the coefficient vanishes, continue in increments less than \(\alpha\). Upon crossing zero and one take the upper weight less than \(\alpha\) above the root and subtract the corresponding exact local rotation fields described above. Their errors belong to the improved space. The new remainder is again Jacobi near the end. Stop at \(1+\beta\). This gives the last assertion.
+\end{proof}
+
+\begin{lemma}\label{ls}
+There is a real analytic finite dimensional family \(L_\xi\), \(L_0=L\), with the same conical models, allowed to move independently at the poles. The members are minimal near the poles and satisfy~\eqref{end} uniformly, with a possibly smaller exponent. Pulled back to \(L_*\), their scalar mean curvatures \(f_\xi\) belong to a fixed finite dimensional complement \(Z\subset C^\infty_c(L_*)\) of \(JX\) in \(Y\). For some \(0<\vartheta<1/2\),
+\begin{equation}\label{LS}
+ |\Area(L_\xi)-\Area(L)|^{1-\vartheta}\le C |f_\xi| .
+\end{equation}
+The parameters can be chosen to be linear measurements \(\ell\) of the normal graph on fixed regular patches, with \(\ell\) an isomorphism on \(\ker(J:X\to Y)\). We use any fixed norm on \(Z\).
+\end{lemma}
+
+\begin{proof}
+Choose \(Z\) by density of smooth functions of compact support in \(Y\), and \(\ell\) by taking finitely many integrals against smooth functions of compact support separating the kernel. A chart for \(X\) first takes the spherical normal graph of its \(H^m_{1+\beta}\) component, then applies the rotations with their specified cutoffs. More explicitly the second step multiplies a graph point over \(\omega\) by \(\exp(\sum_a\chi_a(\omega)B_a)\), with \(B_a\) in the finite span specified at \(a\). The cutoffs equal one near the respective poles and have disjoint supports missing the measurements and \(Z\). Shrinking the supports after choosing \(\ell,Z\) does not change \(X\), since the differences are smooth and compactly supported. This is an embedded link for small parameters by uniform smallness in scaled charts, and is a rigid motion of the normal graph near each pole.
+
+The mean curvature in this parametrization is analytic into \(Y\). On a unit strip in \(b\), divide the displacement by \(s\) and multiply the mean curvature by \(s\). The metric of the reference immersion after rescaling is uniformly elliptic on fixed charts with bounded derivatives. The graph formula uses analytic functions of the scaled jet, with uniformly convergent power series for small arguments. Its constant term vanishes, and the rotations have no effect on a far end. The scaled displacement has strip \(H^m\) norms square summable with weight \(\e^{\beta b}\). The product estimates in \(H^{m-2}\) give the asserted analytic map by summation, since only one factor needs the weight. The same argument for the area integrand uses the additional integrable factor \(\e^{-7b}\). In the compact transition region both maps are ordinary analytic functions of the graph and its derivatives between the corresponding Sobolev spaces.
+
+Choose sign so the curvature linearization is \(J\). The differential of the map consisting of curvature modulo \(Z\) and the graph measurements is \((J\bmod Z,\ell)\), an isomorphism from \(X\) onto \(Y/Z\oplus\R^{\dim\ker J}\). The analytic inverse function theorem with right side \((0,\xi)\) gives the asserted family. Elliptic estimates on the ends give~\eqref{end} uniformly in the new frames, with any fixed exponent smaller than \(\beta\). The first variation of area gives
+\[
+ |D_\xi\Area(L_\xi)|\le C|f_\xi|.
+\]
+There is no term at a pole, since the variations are bounded and the cut sections have area \(O(s^6)\). Apply the finite dimensional \L{}ojasiewicz gradient inequality~\cite{Feehan} to the analytic area function. Decreasing the exponent \(\vartheta\) if necessary gives~\eqref{LS}, also when the function is constant.
+\end{proof}
+
+\section{Comparison on an annulus}\label{annulus}
+
+Write \(t=-\log|z|\) in rescaled units. For a boundary \(V\) close to \(K\) on \(|t|<4H\), choose the parameter \(\xi\) by applying \(\ell\) to its spherical graph at \(t=0\). This is well defined by regular convergence on the sampling patches. Write \(P_\xi\) for the poles of \(L_\xi\) and set
+\[
+ W_\xi(\omega)=\dist(\omega,P_\xi)^2\dist(\omega,L_\xi),\qquad
+ e(V)=|f_\xi|+\sup_{z\in V,\,|t|\le H}W_\xi(\omega(z)).
+\]
+Here distances are spherical. The same definition needs only a slightly enlarged central annulus. Let \(e_j=e(V_j)\). The key estimates are
+\begin{align}
+ \delta_{j+1}^{1-\vartheta}&\le C e_j,\label{energy}\\
+ e_j&\le\tfrac14\max(e_{j-1},e_{j+1})
+                     +C\big(\sqrt{D_j}+h(V_j)^3\big).\label{rec}
+\end{align}
+They apply whenever \(V_j\) is sufficiently close to \(K\) on \(|t|<4H\). The first requires the density at the center to be that of \(K\), as is the case here. The second uses only the annular comparison and the monotonicity drop.
+
+\subsection{Graphical regions}
+We record the details used in both inequalities. Suppose \(V_i\to K\) on a fixed open annulus, \(\xi_i\to0\), \(E_i\downarrow0\), and \(W_{\xi_i}\le C E_i\) on the surfaces there. On a smaller annulus outside the pole tubes \(s_i\le A E_i^{1/3}\), where \(s_i=\dist(\cdot,P_{\xi_i})\) and \(A\) is sufficiently large, one has a spherical normal graph \(v_i\) over the comparison cone with
+\begin{equation}\label{graph}
+ |v_i|+s_i|\nabla v_i|+s_i^2|\nabla^2 v_i|
+ \le C E_i s_i^{-2},
+\end{equation}
+provided \(|f_{\xi_i}|\le C E_i\). A fixed enlargement of the omitted tubes is allowed. The estimates include the time variable.
+
+Indeed the height bound follows from the definition of \(W\) once small graphicality holds. On regular compact sets this is Allard regularity~\cite{Allard}. If small graphicality fails arbitrarily far outside the omitted tubes take offending scales \(s_i\to0\) with \(s_i/E_i^{1/3}\to\infty\). Dilate by \(s_i^{-1}\) about the projection to the corresponding ray. The comparison cones tend to the model cylinder by~\eqref{end}. Since \(\dist(\omega,L_{\xi_i})^3\le W_{\xi_i}(\omega)\), the limiting minimizing boundary is supported on that cylinder. At an offending surface point there is a nonempty limit by the lower area bound. The limit is the cylinder with multiplicity one by constancy and perimeter convergence. This gives regular single-sheet convergence at transverse distance one. These graphical patches cover the comparison surface outside an enlarged tube. Indeed the normal projection at fixed radius is locally invertible and proper over smaller regions away from the tube, and each end connects to fixed regular patches. No sheet can end before entering the tube, and two sheets above the same point would violate the same rescaling argument. Interior estimates for the difference of the graph equations on balls of radius comparable to \(s_i\) give~\eqref{graph}. On the support of the forcing one uses equivalence of all fixed derivative norms on \(Z\).
+
+\subsection{The area comparison}
+In units of \(\e^{-jH}\) consider \(|t|\le H/2\). The mass of a tube of width \(A e_j^{1/3}\) about a ray is \(O_A(e_j^{7/3})\) on either surface, by covering along the ray and the local upper mass bound. In the graph region the relative change in the area element at fixed ambient radius is bounded by
+\[
+ C\big(|f_\xi|\,|v|+|\nabla v|^2+s^{-2}v^2\big).
+\]
+Here \(s\) denotes angular distance to the fitted poles. The first term is the first variation in spherical normal coordinates. The other terms use \(|A_{L_\xi}|\le C/s\). By~\eqref{graph} the integral is \(O(e_j^2)\), since the end volume element is comparable to \(s^6\,ds\,d\theta\). Thus the annular mass differs from that of the cone on \(L_\xi\) by \(O(e_j^2)\). The same assertion for zero error follows by containment and constancy on the regular patches.
+
+Monotonicity bounds the annular mass above that of \(K\) from below by \(c_H\delta_{j+1}\). In fact subtract the two ball masses at radii \(\e^{H/2},\e^{-H/2}\) and use the smaller of the two density excesses for both. Hence
+\[
+ \delta_{j+1}\le C\big(|\Area(L_\xi)-\Area(L)|+e_j^2\big).
+\]
+This proves~\eqref{energy} by~\eqref{LS}.
+
+\subsection{A putative failure of decay}
+If~\eqref{rec} fails in arbitrarily small neighborhoods with arbitrarily large constants, take rescaled surfaces \(V_i\to K\) on \(|t|<4H\). Denote their central errors by \(e_i>0\), using \(i\) here as a sequence index. Then \(e_i\to0\), the two neighboring errors are at most \(4e_i\), and
+\begin{equation}\label{bad}
+ D(V_i)=o(e_i^2),\qquad h(V_i)=o(e_i^{1/3}),
+\end{equation}
+where \(D\) is the drop across \(|t|\le3H\). On each overlap the two fitted parameters differ by \(O(e_i)\). To see this compare the two graphs with the surface at one common time on the sampling patches and apply \(\ell\). Since the family and the positions of its poles vary Lipschitz continuously in the parameter, in the central fit
+\begin{equation}\label{larger}
+ W_{\xi_i}\le C e_i\quad\text{on }V_i\cap\{|t|\le2H\}.
+\end{equation}
+
+On compact regular subsets, \(v_i/e_i\) converges smoothly along a subsequence to \(v\), and \(f_{\xi_i}/e_i\to f\in Z\). The difference equation in angular graph coordinates is, in the limit,
+\[
+ v_{tt}-8v_t+Jv=-f.
+\]
+Indeed the Euclidean normal displacement is \(|z|v\), and the cone on the comparison link has mean curvature \(|z|^{-1}f_{\xi_i}\). The monotonicity integral of \(|z^\perp|^2 |z|^{-10}\) is \(\omega_8D(V_i)\). The linearized radial tilt divided by \(e_i\) is, up to sign, \(v_t\). Thus~\eqref{bad} gives \(v=\psi(\omega)\), with
+\begin{equation}\label{limit}
+ J\psi=-f,\qquad |\psi|\le C s^{-2},\qquad \ell(\psi)=0 .
+\end{equation}
+The last equality uses the choice of the central fit. Transforming graphs between the fitted link and the original link changes the normalized difference on the sampling patches by \(o(1)\), since the derivative of this change tends to the identity there.
+
+By Lemma~\ref{fred}, if the scalar coefficients \(c_a\) vanish then \(\psi\in X\). Since \(Z\) complements \(JX\), this gives \(f=0\) and then \(\psi=0\) by the choice of \(\ell\). We must prove both that these coefficients vanish and that the full supremum cannot be lost in a shrinking tube.
+
+\section{The coefficient at a pole}\label{transfer}
+
+Keep the sequence of the preceding section, retaining for now only the first condition in~\eqref{bad}. Rotate coordinates by motions tending to the identity so that a chosen fitted pole and its tangent cylinder are fixed. Use \((X,y)\) along this pole with transverse radius \(R=|X|\). All arguments are local in positive height on compact subintervals of \(|\log y|<2H\).
+
+\subsection{The intermediate region}
+Write \(u_i^*\) for the comparison graph over \(\Cyl\), with base radius \(r\) on \(C_{p,q}\). It satisfies~\eqref{end} with a common exponent \(0<\alpha_0<1\). Choose
+\[
+ \frac{1}{3+\alpha_0}<p<p'<\frac13,\qquad
+ b_i=e_i^p,\quad l_i=e_i^{p'} .
+\]
+In particular \(e_i^{1/3}\ll l_i\ll b_i\), and \(b_i^{3+\alpha_0}=o(e_i)\). By~\eqref{graph} the actual surface has a graph \(u_i\) over the same cylinder on \(l_i\le r\le r_0\) for small fixed \(r_0\). The estimates in these coordinates are
+\[
+ \sum_{j=0}^2 r^j|\nabla^j(u_i-u_i^*)|\le C e_i r^{-2}.
+\]
+Indeed on charts of size \(r\) the change of graph coordinates is uniformly smooth with bounded inverse differential, and the difference estimate follows also by interior estimates on a slightly enlarged chart.
+
+Set \(w_i=r^2(u_i-u_i^*)/e_i\). It is bounded and satisfies
+\begin{equation}\label{P}
+ \left|\mathcal P w_i\right|\le C(r^{\alpha_0-2}+e_i r^{-5}),
+ \qquad
+ \mathcal P=\partial_{rr}+2r^{-1}\partial_r+\partial_{yy}
+                        +r^{-2}\Delta_\Sigma .
+\end{equation}
+In fact both graphs are minimal here. After scaling by \(r\) the coefficients of their difference equation differ from the cylindrical Jacobi coefficients by \(O(r^{\alpha_0}+e_i r^{-3})\). The first term bounds the scaled jet of \(u_i^*\), the second its difference from that of \(u_i\). Conjugating the Jacobi operator by \(r^{-2}\) gives \(\mathcal P\), since the squared curvature of the cylinder is \(6/r^2\). The scaled bounds on the derivatives of \(w_i\) give~\eqref{P}.
+
+Off the axis \(w_i\) converges smoothly to \(w\). In the original limit the Euclidean displacement is \(|z|\psi(\omega)\) in the normal direction of \(K\). To express it as a graph over the cylinder, divide by the scalar product of the two normals, which tends to one as \(r\to0\). Since \(s\sim r/y\), Lemma~\ref{fred} gives
+\begin{equation}\label{trace}
+ w(0,y)=c_a y^3
+\end{equation}
+by continuous extension. We claim the convergence of \(w_i-w\) to zero is uniform down to \(r=b_i\) on smaller height intervals.
+
+Fix \(|y-y_0|\le d\) strictly inside the available interval. On \(l_i\le r\le r_0\), compare both signs of \(w_i-w\) with
+\[
+ m_i+C\left[
+ r_0^{\alpha_0}-r^{\alpha_0}
+ +e_i(l_i^{-3}-r^{-3})+\frac{l_i}{r}
+ +\frac{(y-y_0)^2+r_0^2-r^2}{d^2}\right],
+\]
+where \(m_i=\sup_{r=r_0}|w_i-w|\to0\). The negative of \(\mathcal P\) on the first two differences gives respectively
+\(\alpha_0(1+\alpha_0)r^{\alpha_0-2}\) and \(6e_i r^{-5}\). The third term is harmonic and the last contributes \(4/d^2\). The bound holds on all boundary faces by boundedness and the definition of \(m_i\), with \(C\) independent of \(i,r_0,y_0\) on compact height intervals. Apply the maximum principle at \(y=y_0\), use \(e_i l_i^{-3}\to0\), \(l_i/b_i\to0\), and let \(r_0\downarrow0\). The same proof works down to any fixed positive multiple of \(b_i\).
+
+\subsection{Passing to the scale of a leaf}
+Let \(F\) be the signed Hardt--Simon coordinate of the fixed cylinder. The leaves \(H_\pm\) are normalized separately, with leading heights \(\pm r^{-2}\). Then \(F=0\) on \(\Cyl\) and for \(\lambda\ne0\),
+\[
+ \{F=\lambda\}=|\lambda|^{1/3}H_{\operatorname{sgn}\lambda}\times\R .
+\]
+It is homogeneous of degree three and independent of \(y\). By the leaf expansion and compactness on the transverse unit sphere,
+\[
+ |F|\asymp R^2\dist(\cdot,\Cyl),\qquad
+ F(r\theta+u\nu_\Sigma,y)=r^2u(1+o(1))\quad (|u|/r\to0).
+\]
+We use the following form of the nonconcentration theorem of Edelen and Sz\'ekelyhidi~\cite[Theorem~4.4 and Remark~1.2]{ES}, as in~\cite[(4.3)]{Draft}. For a ball \(B_s\) centered on the axis put \(A=\sup_{V\cap B_s}|F-\lambda|\). Given \(\eta>0\), whenever \(A+|\lambda|\le c_\eta s^3\),
+\begin{equation}\label{NC}
+ \sup_{V\cap B_{s/2}}|F-\lambda|
+ \le C\sup_{V\cap B_s\cap\{R\ge\delta_\eta s\}}|F-\lambda|+\eta A .
+\end{equation}
+The normalization is legitimate for both transverse cones, which are strictly stable and strictly minimizing~\cite[Section~2.5]{Esp}. On the exterior sector the derivative of leaf height in the parameter is bounded by \(C r^{-2}\) for small normalized parameter, giving the exterior graph trapping used in the theorem.
+
+For any \(y_i\to y_0\) in the interior take the ball of radius \(16b_i\) about \((0,y_i)\). On the whole ball, on \(V_i\),
+\begin{equation}\label{compare}
+ |F|\le C\big(e_i+b_i^{3+\alpha_0}\big),\qquad
+ W_{\xi_i}(\omega)\le C\big(|F|+R^{3+\alpha_0}\big).
+\end{equation}
+Indeed the comparison cone and the cylinder are within \(C R^{1+\alpha_0}\) on comparable transverse scales. If a closest point is at a different scale, use direct comparability of either distance to \(R\) when the distance exceeds a fixed fraction of \(R\). In the other case ordinary distance comparison applies. On this height interval angular and Euclidean distances to a cone are comparable. Use~\eqref{larger} for the first bound.
+
+On \(R\ge\delta_\eta 16b_i\) in this ball, the intermediate estimate and~\eqref{trace} imply \(F/e_i\to c_a y_0^3\) uniformly. Indeed \(r/R\to1\), \(r^2u_i^*=O(b_i^{3+\alpha_0})=o(e_i)\), and \(e_i/b_i^3\to0\). Apply~\eqref{NC} with \(\lambda=e_i c_a y_0^3\), first for fixed \(\eta\) and then let \(\eta\downarrow0\). We obtain
+\begin{equation}\label{core}
+ \sup_{V_i\cap B_{8b_i}(0,y_i)}
+       |F/e_i-c_a y_0^3|\longrightarrow0 .
+\end{equation}
+There is no loss from the part of the surface where the original graphs over the cylinder were unavailable.
+
+\begin{lemma}\label{opening}
+If \(c_a\ne0\), then for every \(y_i\to y_0>0\) in the indicated height interval one has smooth local convergence, in the fitted frames,
+\begin{equation}\label{leafzoom}
+ e_i^{-1/3}\big(V_i-(0,y_i)\big)
+ \longrightarrow |c_a|^{1/3}y_0 H_{\operatorname{sgn}c_a}\times\R .
+\end{equation}
+In particular the entire closed sector \(Q_a\) is regular for large \(i\) and \(\sup_{Q_a\cap V_i}|A_{V_i}|\le C e_i^{-1/3}\), where the sector in this assertion is taken in the original coordinates.
+\end{lemma}
+\begin{proof}
+The distance \(d_i\) of the center to the surface is at most \(2b_i\) by using the graph at \(r=b_i\). If along a subsequence \(d_i/e_i^{1/3}\to\infty\), dilate by \(d_i^{-1}\) about the center. By~\eqref{core} a nonempty limit in \(B_3\) lies on the cylinder, with a point at distance one and no point closer. This contradicts constancy on the connected regular part. Thus the limits at scale \(e_i^{1/3}\) are nonempty. By~\eqref{core} and homogeneity they are supported on the stated smooth leaf. Constancy and perimeter convergence give the whole leaf with multiplicity one, whence smooth convergence on compact sets by Allard regularity.
+
+For the last assertion any contrary sequence in \(Q_a\) tends to the given ray, by smooth convergence away from the poles. In the fitted coordinates its height stays in a compact subinterval. At bounded transverse distance in units of \(e_i^{1/3}\) use~\eqref{leafzoom}. If that distance tends to infinity, dilate in units of the transverse distance and use the smooth cylindrical convergence in the proof of~\eqref{graph}. Both alternatives give the required bound.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of~\eqref{rec}]
+The second part of~\eqref{bad} rules out the conclusion of Lemma~\ref{opening} at every pole. Thus \(\psi=f=0\) by~\eqref{limit} and Lemma~\ref{fred}. On regular compact sets \(W_{\xi_i}/e_i\to0\). For any remaining sequence of points of the central annulus approaching a pole, at \(R\ge 2b_i\) use the intermediate comparison, which gives \(r^2|u_i-u_i^*|/e_i\to0\). At \(R<2b_i\) use~\eqref{compare} and~\eqref{core} with the height of the point as \(y_i\) and \(c_a=0\). Thus the full supremum divided by \(e_i\) tends to zero, as does \(|f_{\xi_i}|/e_i\). This contradicts the definition of \(e_i\).
+\end{proof}
+
+\section{Summability and uniqueness}\label{dini}
+
+We prove a slightly stronger form of Theorem~\ref{quant}. Set \(p_*=1/(1-\vartheta)\in(1,2)\). In~\eqref{condition} one may replace \(h^3\) by \(h^{3q}\) for any fixed \(1\le q<p_*\). Put
+\[
+ b_j=e_j^q,\qquad \theta=1-q/p_*>0.
+\]
+We use \(b_j\) only in this section. By~\eqref{energy},~\eqref{rec} and convexity, for large \(j\) in the prescribed neighborhood,
+\begin{equation}\label{pair}
+ \delta_{j+1}^{1-\theta}\le C b_j,\qquad
+ b_j\le\tfrac14(b_{j-1}+b_{j+1})+C(\sqrt{D_j}+\eta_j).
+\end{equation}
+For the second bound write the first term of~\eqref{rec} as half the maximum divided by two and use \(2^{-q-1}\le1/4\). We also used \(D_j\le1\) on the tail.
+
+\subsection{An interval estimate}
+Suppose \([m,n]\) is a finite integer interval of visits. The neighboring errors \(b_{m-1},b_{n+1}\) are defined and bounded, by the larger annuli used in measuring closeness. On the interval,
+\[
+ b_j\le C\left(2^{m-j}+2^{j-n}
+       +\sum_{k=m}^n2^{-|j-k|}(\sqrt{D_k}+\eta_k)\right).
+\]
+Indeed the right side is a supersolution of the second inequality of~\eqref{pair} for large enough \(C\), since \((2+1/2)/4<1\). Apply the discrete maximum principle. In particular for \(l\ge1\),
+\begin{equation}\label{middle}
+ \sum_{j=m+l}^{n-l}b_j
+ \le C\left(2^{-l}+\sum_{j=m}^n(\sqrt{D_j}+\eta_j)\right).
+\end{equation}
+When \(j-4\) lies in the interval, concavity gives, for any \(\epsilon>0\),
+\begin{equation}\label{young}
+ \sqrt{D_j}\le\epsilon b_{j-4}
+       + C_\epsilon(\delta_{j-3}^\theta-\delta_{j+3}^\theta).
+\end{equation}
+In fact the difference on the right is at least \(\theta D_j/\delta_{j-3}^{1-\theta}\), and \(\delta_{j-3}^{1-\theta}\le C b_{j-4}\). Use Young's inequality, treating \(D_j=0\) separately. Sum~\eqref{young} for \(m+l+4\le j\le n-l\), use~\eqref{middle} and absorb with a fixed small \(\epsilon\). On the omitted indices use \(\sqrt{D_j}\le\sqrt{\delta_{m-3}}\). We obtain
+\begin{equation}\label{trap}
+ \sum_{j=m}^{n}\sqrt{D_j}
+ \le C\left((l+4)\sqrt{\delta_{m-3}}+\delta_{m-3}^{\theta}
+         +2^{-l}+\sum_{j\ge m}\eta_j\right).
+\end{equation}
+The same bound holds for short intervals using just the first term. The right side can be made arbitrarily small independently of \(n\), first choosing \(l\) large and then \(m\) large.
+
+\subsection{Trapping near the given tangent}
+For \(\phi\in C^1_c\) on a fixed annulus, dilation and stationarity with vector field \(\phi z\) give
+\begin{equation}\label{BV}
+ \frac{d}{dt}\int\phi\,d\mu_{M_t}
+ =\int \nabla\phi\cdot z^\perp\,d\mu_{M_t}.
+\end{equation}
+Thus the variation in bounded Lipschitz distance on \(|\log|z||<4H\) from time \(mH\) through \((n+1)H\) is at most \(C_H\sum_{j=m-2}^{n+2}\sqrt{D_j}\). To see this integrate over each time interval of length \(H\), use Cauchy--Schwarz and the uniform annular mass bound, and cover the corresponding physical radii by the annuli of the drops. The four extra terms are \(O(\sqrt{\delta_{m-5}})\). Use test functions compactly supported in the annulus with sup norm and Lipschitz constant bounded by one. This distance suffices for local weak convergence by the uniform mass bound.
+
+There exist arbitrarily late integer visits converging to \(K\), by rounding the times of a tangent sequence to multiples of \(H\) and using conicality. Choose a small ball about its mass measure on the fixed annulus in which the estimates hold. A sufficiently late visit in the concentric ball of one quarter the radius cannot have a first exit. Indeed apply~\eqref{trap} up to the last index before exit and use~\eqref{BV}. This proves trapping and then \(\sum_{j\ge m}\sqrt{D_j}<\infty\). The limit on the annulus is \(K\) by the original tangent sequence. The same variation estimate applies on any fixed compact annulus by adding finitely many adjacent drops. Perimeter compactness now proves uniqueness.
+
+For Theorem~\ref{main} the sampling assumption ensures \(h(V_j)=0\) on all sufficiently late visits to a sufficiently small neighborhood. Otherwise take a sequence of failures converging to \(K\) on the fixed annulus. A subsequential tangent agrees there with \(K\), hence is \(K\) everywhere, contrary to the assumption. This proves both uniqueness assertions.
+
+\subsection{Rate when the additional error vanishes}
+Suppose \(\eta_j=0\) on the tail. Then \(b_j\to0\) by convergence. Squaring the second inequality in~\eqref{pair} gives
+\[
+ b_j^2\le\tfrac14(b_{j-1}^2+b_{j+1}^2)+C D_j .
+\]
+Sum on a finite interval starting at \(j\), absorb and let its right endpoint increase. Since \(\sum_{k\ge j}D_k\le6\delta_{j-3}\),
+\[
+ Z_j:=\delta_j+\sum_{k\ge j}b_k^2\le C(\delta_{j-3}+b_{j-1}^2).
+\]
+With \(a=2(1-\theta)>1\), the first part of~\eqref{pair} implies \(Z_j^a\le C(b_{j-4}^2+b_{j-1}^2)\le C(Z_{j-4}-Z_j)\). Hence \(Z_j=O(j^{-1/(a-1)})\). Indeed along each progression of step four either \(Z_j\le Z_{j-4}/2\) or the mean value theorem gives an absolute positive increase in \(Z^{1-a}\), with zero tails immediate.
+
+Finally sum the second part of~\eqref{pair} from \(j-4\) to infinity to bound the sum of \(b_k\) there by \(C(b_{j-5}+\sum_{k\ge j-4}\sqrt{D_k})\). Summing~\eqref{young} from \(j\) and absorbing gives
+\[
+ \sum_{k\ge j}\sqrt{D_k}\le C\big(Z_{j-7}^{1/2}+Z_{j-7}^{\theta}\big)
+       \le C j^{-\theta/(1-2\theta)} .
+\]
+The finitely many earlier drops in this absorption are bounded using \(\delta_{j-7}\). Formula~\eqref{BV} proves the rate.
+
+\section{A necessary profile for nonuniqueness}\label{profile}
+
+The lost ray in Corollary~\ref{missing} can be described more precisely. Retain the hypotheses on \(K\) and the transverse estimates but drop all sampling assumptions.
+
+\begin{proposition}\label{necessary}
+If the tangent is nonunique, there exist \(t_i\to\infty\), \(M_{t_i}\to K\), a pole \(a\in P\), rotations \(O_i\to I\), numbers \(\lambda_i\downarrow0\) and a sign \(\pm\) such that, for every \(y_i\to y>0\),
+\begin{equation}\label{zoom}
+ \lambda_i^{-1}\big(O_i M_{t_i}-y_i a\big)
+     \longrightarrow y H_\pm\times\R a
+\end{equation}
+smoothly on compact sets in the coordinates at \(a\). On every compact interval of positive heights the ray has a neighborhood free of singular points of the sequence for large \(i\). Moreover, on each fixed compact annulus about zero, the monotonicity drop of \(M_{t_i}\) is \(o(\lambda_i^6)\).
+\end{proposition}
+\begin{proof}
+Fix \(H=4\) and the same analytic family and central measurement at all scales. For an integer \(N\ge1\), consider the possible local estimate
+\begin{equation}\label{many}
+ e_j\le \tfrac18\sum_{1\le |k|\le N}2^{-|k|}e_{j+k}
+               +C_N\sqrt{\delta_{j-N-3}-\delta_{j+N+3}} .
+\end{equation}
+If this holds on all sufficiently late visits to some neighborhood of \(K\) on \(|\log|z||<(N+4)H\), the preceding trapping argument gives uniqueness. Here are the changes. Use \(q=1\) and replace \(D_j\) in the interval proof by the enlarged drop. For the supersolution use \(\rho^{-|j-k|}\) in place of \(2^{-|j-k|}\), with \(\rho=4/3\), since
+\(\tfrac14\sum_{l\ge1}(\rho/2)^l=1/2\).
+Enlarge the endpoint constant to cover \(N\) outside indices. In~\eqref{young} the earlier error is \(e_{j-N-4}\) and the telescoping differences have width \(2N+6\). These changes affect only constants and the finite number of omitted indices. Thus~\eqref{many} cannot hold for any \(N\).
+
+Take failures with \(N=i\), \(C_N=i\), increasing central indices \(j_i\) and closeness on the growing annuli sufficient that \(V_{j_i}\to K\) locally. This is possible by taking arbitrarily late failures, compactness and conicality of every tangent. Write \(e_i'=e_{j_i}>0\). For every fixed \(k\ne0\),
+\[
+ e_{j_i+k}\le 8\cdot 2^{|k|} e_i',\qquad
+ \delta_{j_i-i-3}-\delta_{j_i+i+3}=o((e_i')^2).
+\]
+Overlapping the fits a fixed number of times gives~\eqref{larger} with error \(C_B e_i'\) on every fixed \(|t|<B\). The constants may depend on \(B\). Diagonal extraction in Sections~\ref{annulus} and~\ref{transfer} gives one global homogeneous variation with~\eqref{limit}. Some \(c_a\ne0\), since if all vanish the proof following Lemma~\ref{opening} contradicts the normalized central error, without using any curvature or sampling assumption. Apply that lemma on each compact height interval with the same pole and central fit. Taking \(t_i=j_iH\), \(\lambda_i=(|c_a|e_i')^{1/3}\) and the rotations aligning the fitted pole and its cylinder proves~\eqref{zoom} after a subsequence. The enlarged drops give the last assertion.
+\end{proof}
+
+We return in Sections~\ref{sharper}--\ref{sparse} to the length of these intervals. The proof leaves a specific question. Can the smoothing in~\eqref{zoom} occur on longer and longer annuli with so little radial tilt in a nonconvergent family of dilations of a single minimizer? The comparison links used here retain their singular poles. They do not parametrize the smoothed links in~\eqref{zoom}. The analytic inequality~\eqref{LS} on this family therefore gives no contradiction in that case. Neither the general uniqueness assertion nor a counterexample is obtained here.
+
+\section{A stronger area bound}\label{sharper}
+
+We improve the area bound in a way that permits a sampling interval independent of the unknown exponent in~\eqref{LS}. We will show that, on sufficiently close visits and for a fixed \(\sigma>0\),
+\begin{equation}\label{better}
+ \delta_{j+1}\le C\big(e_j^{2+\sigma}+D_j^{(1+\sigma)/2}\big).
+\end{equation}
+This estimate uses the actual variation of the comparison links. It does not impose a rank condition on the obstruction map \(\xi\mapsto f_\xi\).
+
+\begin{lemma}\label{analytic}
+Let \(A,f\) be analytic near zero in a finite dimensional real vector space, scalar and vector valued respectively, with \(A(0)=0\), \(f(0)=0\), and \(dA(0)=0\). Then near \((0,0)\), for some \(\epsilon>0\),
+\begin{equation}\label{arc}
+ \left|A(\xi)-\tfrac12 w\cdot f(\xi)\right|
+ \le C\big(|f(\xi)|^2+|w|^2+|dA(\xi)-w\cdot df(\xi)|\big)^{1+\epsilon}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put \(R=dA-w\cdot df\), \(B=|f|^2+|w|^2+|R|\). At a zero of \(B\) near the origin we have \(f=w=0\) and \(dA=0\), hence \(A=0\) by the analytic gradient inequality at the origin. On a real analytic arc \((\xi(t),w(t))\) starting at any such zero with \(B>0\) for \(t>0\), let \(m\) be the order of \(B\). Then \(f,w\) have orders at least \(m/2\) and \(R\) has order at least \(m\). In
+\[
+ (A\circ\xi)'=w\cdot(f\circ\xi)' + R\,\xi'
+\]
+the last term is \(O(t^m)\). The coefficient of \(t^{m-1}\) in the first term on the right is \((m/2)w_{m/2}\cdot f_{m/2}\), interpreting coefficients with noninteger index as zero. There are no earlier powers. Integration shows that \(A-w\cdot f/2=o(t^m)\).
+
+By real analytic curve selection the quotient \(|A-w\cdot f/2|/B\) tends to zero at each such zero. Indeed any failure gives an arc in the semianalytic set where the numerator is at least a positive multiple of \(B>0\). The quotient extended by zero is continuous and subanalytic on a smaller compact ball. The zero-set form of \L{}ojasiewicz's inequality~\cite[Theorem~6.4]{BM} bounds it by \(C B^\epsilon\) for some \(\epsilon>0\).
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{better}]
+Use the central coordinates of Section~\ref{annulus}. In this proof set \(e=e_j\), \(L'=L_\xi\), \(f=f_\xi\), and \(A(\xi)=\Area(L_\xi)-\Area(L)\). We may suppose \(e>0\). For a unit parameter vector \(\eta\), let \(\Phi\) be the normal speed on \(L'\) in that direction. On the ends it is the normal part of an ambient rotation plus a variation of the remainder of order \(1+\beta\) in the weighted chart. In particular
+\[
+ |\Phi|+s|\nabla\Phi|\le C,\qquad
+ J_{L'}\Phi=df_\xi(\eta)+O(|f|).
+\]
+Here the functions on the right are transported by the chart. The error is supported on a fixed compact regular region. Indeed the variation of mean curvature is \(J_{L'}\Phi\) plus tangential differentiation of mean curvature, whose derivatives are \(O(|f|)\) there. On the ends the comparison links are minimal for every parameter.
+
+Use the graph \(v\) on \(|t|<H/2\), \(s\ge B e^{1/3}\) for a fixed sufficiently large \(B\), with spherical polar distance \(s\) about each fitted pole. Taylor expansion in charts of size \(s\) gives
+\[
+ v_{tt}-8v_t+J_{L'}v=-f+\mathcal E,\qquad
+ |\mathcal E|\le C e^2 s^{-7}.
+\]
+Indeed the scaled jet through order two is \(O(e s^{-3})\) by~\eqref{graph}, and curvature rescales by \(s^{-1}\). The linearization on a possibly nonminimal comparison cone is the normal mean curvature variation, with no tangential motion at zero graph height.
+
+Test against \(\chi(t)\Phi\) using \(dt\,d\HH^7_{L'}\), where \(\chi\) is nonnegative, smooth of compact support in \((-H/2,H/2)\) and integral one. The time terms after one integration by parts cost \(C\sqrt{D_j}\). In these small graphs \(|v_t|\) is bounded by a constant times the radial tilt, and all ambient radii are comparable to one. The nonlinear error costs \(C e^2(1+|\log e|)\) by integration against \(s^6\,ds\). Moving \(J_{L'}\) to \(\Phi\) costs at most
+\[
+ C s^6 (e s^{-3}+s^{-1}e s^{-2})=O_B(e^2)
+       \quad\text{at }s=B e^{1/3}
+\]
+per end. The error in \(J_{L'}\Phi\) costs \(C e|f|\le C e^2\). Taking the sign of the curvature for which \(dA(\eta)=-\int_{L'}f\Phi\) gives
+\[
+ |dA-w\cdot df|\le C\big(\sqrt{D_j}+e^2(1+|\log e|)\big),
+ \qquad |w|\le C e .
+\]
+In a fixed basis \(Z_l\) of \(Z\), the coordinates of the covector \(w\) are the integrals of \(\chi v Z_l\) on the compact support of the transported basis. The opposite sign convention just changes the sign of \(w\). By~\eqref{arc}, for sufficiently small \(\sigma>0\),
+\begin{equation}\label{cancel}
+ |A-w\cdot f/2|\le C\big(e^{2+\sigma}+D_j^{(1+\sigma)/2}\big).
+\end{equation}
+Here the factor \(1+|\log e|\) in the preceding estimate is absorbed by taking \(\sigma<\epsilon\).
+
+It remains to identify the expression in~\eqref{cancel} in the actual area. Use the nonnegative radial mass test \(\rho^{-8}\chi(-\log\rho)\), \(\rho=|z|\). Its integral on the rescaled boundary minus that on \(K\) is at least \(8\omega_8\delta_{j+1}\). In fact if \(\theta(\rho)\) is the rescaled density ratio, the radial mass measure is \(8\omega_8\rho^7\theta(\rho)\,d\rho+\omega_8\rho^8\,d\theta(\rho)\), and \(d\theta\ge0\). In graph coordinates the test removes the factor \(\e^{-8t}\). Denote integration against \(\chi(t)\,dt\,d\HH^7_{L'}\) on the graph domain by brackets. By the spherical normal graph formula the tested mass difference is
+\begin{equation}\label{quad}
+ A-\left\langle fv\right\rangle
+ +\tfrac12\left\langle v_t^2+|\nabla_{L'}v|^2-(7+|A_{L'}|^2)v^2\right\rangle
+ +O_B(e^{7/3}).
+\end{equation}
+To verify the error, the angular Jacobian has determinant factor \(\det(\cos v\,I-\sin v\,A_{L'})\) and gradient factor
+\[
+ \left(1+v_t^2+
+ |(\cos v\,I-\sin v\,A_{L'})^{-1}\nabla_{L'}v|^2\right)^{1/2}.
+\]
+The extra quadratic term \(f^2v^2/2\) is \(O(e^4)\) on fixed regular support. The cubic error integrates to at most \(C e^3\int_{B e^{1/3}}^1 s^{-3}\,ds+O(e^3)\). The omitted tubes cost \(O_B(e^{7/3})\).
+
+Test the graph equation against \(\chi v\) and integrate by parts. The quadratic bracket in~\eqref{quad} equals \(\langle f v\rangle+O_B(e^{7/3}+e\sqrt{D_j})\). Indeed the boundary integrals are \(O(s^6 e^2s^{-5})\) at \(s=B e^{1/3}\), the nonlinear error has the same integral bound as the cubic area error, and the time cutoff and drift terms are bounded by \(C\|v\|_2\|v_t\|_2\). Thus~\eqref{quad} equals \(A-w\cdot f/2\) up to this error. Finally \(e\sqrt{D_j}\le C(e^{7/3}+D_j^{7/8})\). Taking also \(\sigma<1/3\) in~\eqref{cancel} proves~\eqref{better}.
+\end{proof}
+
+\section{How far apart may the singular points be?}\label{sparse}
+
+The obstruction in Proposition~\ref{necessary} must in fact last for many consecutive annuli. Keep \(T=1\) and \(H=4\). Choose \(0<\lambda<1-1/(2+\sigma)\). At indices with \(\delta_j>0\) put \(n_j=\lfloor\delta_j^{-\lambda}\rfloor\). A zero density excess gives a cone on the corresponding ball and uniqueness by monotonicity.
+
+\begin{theorem}\label{gaps}
+Suppose that on sufficiently late visits of \(V_j\) to some neighborhood of \(K\), whenever \(j>4n_j+10\), each pole \(a\) has at least one sample
+\[
+ \sing V_{j+k}\cap Q_a\ne\varnothing\qquad\text{for some }|k|\le n_j .
+\]
+The indices \(k\) can be different at different poles. Then the tangent is unique. It suffices more generally that for some \(1\le q<2+\sigma\),
+\begin{equation}\label{sparseassumption}
+ \max_{a\in P}\min_{|k|\le n_j} h_a(V_{j+k})^{3q}\le C\delta_j .
+\end{equation}
+In particular one may take \(\lambda=1/2\) and \(q=2\). Thus one may allow gaps of order \(\delta_j^{-1/2}\) in logarithmic radius, using a curvature threshold of order \(\delta_j^{-1/6}\) in the rescaled units.
+\end{theorem}
+
+\begin{proof}
+Suppose the tangent is nonunique. Choose \(0<\zeta<\min(2(1-\lambda-1/(2+\sigma)),2\sigma/(1+\sigma))\). In arbitrarily small neighborhoods of \(K\) on \(|t|<4H\), there must be arbitrarily late intervals of consecutive visits of length at least \(d^{-1+\zeta}\), throughout which
+\begin{equation}\label{block}
+ d/2<\delta_j\le d,\qquad d=2^{-m}
+\end{equation}
+for a fixed dyadic value on each interval. Otherwise choose a small mass-measure ball with the contrary bound and follow a sequence of visits converging to \(K\) up to first exit from this ball. Partition each such interval by~\eqref{block}. On a part of length \(L\) the sum of \(\sqrt{\delta_j-\delta_{j+1}}\) is at most \(\sqrt{Ld}\le d^{\zeta/2}\). Summing over dyadic values gives a quantity tending to zero as the initial time increases. The estimates for \(\sqrt{D_j}\) follow by summing a fixed number of translates of these one-step bounds, with the finitely many end terms tending to zero. Formula~\eqref{BV} prevents exit. If there is no exit, the same summation gives uniqueness. Both alternatives are contradictions.
+
+Thus take such intervals in neighborhoods shrinking to \(K\), and write \(d_i\downarrow0\) for the corresponding values. Let \(N_i=\lceil 2d_i^{-\lambda}\rceil\). Split each interval into disjoint strings of length \(14N_i+1\), ignoring the final remainder. Keep a string of smallest total drop, at most \(C d_i^{\,2-\zeta}N_i\) by averaging. Among its middle \(N_i\) indices choose \(j_i\) with \(D_{j_i}\le C d_i^{\,2-\zeta}\), using bounded overlap. Then
+\[
+ \Delta_i=\delta_{j_i-5N_i}-\delta_{j_i+5N_i}
+       \le C d_i^{\,2-\zeta}N_i,\qquad
+ \sqrt{N_i\Delta_i}=o(d_i^{1/(2+\sigma)}).
+\]
+We may take also \(\zeta<1-\lambda\), so the number of strings tends to infinity. In particular \(n_{j_i}\le N_i\) and \(j_i>4n_{j_i}+10\) for large \(i\). Since \(D_{j_i}^{(1+\sigma)/2}=o(d_i)\), estimate~\eqref{better} gives \(E_i=e_{j_i}\ge cd_i^{1/(2+\sigma)}\).
+
+We compare the regular graphs at all shifts \(|k|\le 3N_i\). On each fixed compact regular patch and compact central time interval \(|t|\le2H\), the spherical graphs for \(V_{j_i+k}\) over the fixed cone differ from those for \(V_{j_i}\) by
+\begin{equation}\label{slow}
+ O_{\rm patch}\big(\sqrt{N_i\Delta_i}\big)=o(E_i).
+\end{equation}
+Indeed on a slightly enlarged regular patch the normal component \(z\cdot\nu\) of the dilation field is Jacobi on the surface. Its interior supremum is bounded by the local \(L^2\) norm, hence by a constant times the square root of the local monotonicity drop. The time derivative of the angular graph is bounded by a fixed multiple of this tilt on the patch. Integrate along the log intervals and use Cauchy--Schwarz and bounded overlap of the drops. The estimates are uniform since all the visits converge to \(K\) on the fixed annulus. Applying the regular measurements, the parameters and their curvatures \(f_\xi\) also differ by \(o(E_i)\).
+
+We claim
+\begin{equation}\label{allE}
+ \max_{|k|\le 2N_i}e_{j_i+k}\le C E_i .
+\end{equation}
+Otherwise maximize
+\(2^{-(|k|-2N_i)_+}e_{j_i+k}\)
+over \(|k|\le 3N_i\). Its ratio to \(E_i\) tends to infinity along a subsequence. The maximizing index is interior since \(2^{-N_i}=o(E_i)\) and the errors are bounded. Both neighboring errors are at most twice the maximizing error before weighting. Normalize there by that unweighted error. By~\eqref{slow} the limit on regular patches is zero, as is the normalized \(f_\xi\), because the central regular errors and \(f_\xi\) were \(O(E_i)\). The drop divided by the squared maximizing error tends to zero. The zero-coefficient argument at the end of Section~\ref{transfer} gives a contradiction. This proves~\eqref{allE}.
+
+Normalize now by \(E_i\) at \(j_i\). By~\eqref{allE} and the enlarged drop bound, Sections~\ref{annulus} and~\ref{transfer} apply with bounded ratios of neighboring errors. At least one \(c_a\ne0\). By~\eqref{slow} the \emph{same} regular limit and hence the same \(c_a\) occur at every shifted sequence \(|k_i|\le N_i\) when normalized by \(E_i\). The comparison estimates there only require an upper bound \(C E_i\), supplied by~\eqref{allE}. Lemma~\ref{opening} then gives
+\begin{equation}\label{long}
+ \min_{|k|\le N_i} h_a(V_{j_i+k})^3\ge c E_i\ge c'd_i^{1/(2+\sigma)}.
+\end{equation}
+Uniformity follows by choosing a contrary shifted sequence. The sectors at this pole are regular throughout those visits. Since \(q/(2+\sigma)<1\),~\eqref{long} contradicts~\eqref{sparseassumption}. It also excludes a singular sample at this pole. This proves the theorem.
+\end{proof}
+
+The proof gives the same leaf in~\eqref{zoom} at all these shifts in their own rescaled units, with the common scale \((|c_a|E_i)^{1/3}\). The fitted pole and frame move by \(o(E_i)\) by~\eqref{slow}, negligible at the leaf scale. Thus nonuniqueness would require a smooth replacement of one ray through at least order \(d_i^{-\lambda}\) consecutive logarithmic scales, where the density excess is comparable to \(d_i\).
+
+\appendix
+\section{Decay at a pole of the fixed link}\label{fixed}
+
+We justify the power estimate~\eqref{end} used above. Suppose that a
+tangent to $K$ at a unit singular point $a$ is the product of $\R a$
+with a multiplicity-one Clifford cone $C_{p,q}$ of one of the two indicated
+types. We work on $K$ itself. This argument requires no rate for the
+convergence of rescalings of $M$ to $K$.
+
+Every tangent at $a$ splits off $\R a$ by homogeneity. The set of
+tangents there is compact and connected, being the intersection of the
+nested compact closures of the continuous rescaling tails in the local
+varifold topology. The orbit of the specified transverse cone under
+rotations is compact and relatively open among these transverse cones.
+Indeed, convergence to this cone is smooth with multiplicity one on
+compact annuli by regularity. On its link
+$\Gamma=\Sp^p(\sqrt{p/6})\times\Sp^q(\sqrt{q/6})$ the linearization is
+$\Delta_\Gamma+12$. The eigenvalues of $-\Delta_\Gamma$ are
+\[
+ m_{ij}=\frac6p i(i+p-1)+\frac6q j(j+q-1)
+          \in \{0,6,12\}\cup[15,\infty).
+\]
+The eigenspace at 12 consists precisely of the rotations mixing the two
+factors. Rotate a nearby minimal graph to be orthogonal to these fields
+and apply the inverse function theorem to the projected equation on the
+complement. The graph vanishes. Connectedness now puts all transverse
+tangents in this one orbit.
+
+Use coordinates $(X,y)$ with $a=(0,1)$, and set
+\[
+ \Gamma_s=\{\omega\in\Sp^7:(e^{-s}\omega,1)\in K\},\qquad
+ I_j=((j-1)D,(j+1)D).
+\]
+On every strip of fixed width sufficiently far out the sections are
+smooth graphs, small in every fixed scaled norm, over one rotation of
+$\Gamma$ for that strip. This follows by compactness and smooth convergence
+away from the axis. For $D$ large and fixed, define
+\[
+ d_j^2=\min_{G\in O(8)\Gamma}\int_{I_j}\int_{\Gamma_s}
+               \operatorname{dist}_{\Sp^7}(\omega,G)^2\,d\HH^6(\omega)\,ds .
+\]
+Then $d_j\to0$. Minimizers $G_j$ approach the product approximating the
+doubled strip, by compactness of the orbit. Nearby products have orbit
+distance comparable to the $L^2$ norm of their graph differences, since the
+derivative of the orbit parametrization is injective modulo the stabilizer.
+On small graphs the distance to the other graph is comparable to the
+vertical difference in a common tubular chart. Integration over the
+overlap therefore gives
+\[
+ \operatorname{dist}_{\rm orb}(G_j,G_{j+1})
+       \le C D^{-1/2}(d_j+d_{j+1}),
+\]
+with $C$ independent of large $D$.
+
+We claim that $2d_j\le\max(d_{j-1},d_{j+1})$ on a tail. Otherwise,
+along failures rotate $G_j$ to $\Gamma$, translate the strip to the
+origin and divide the heights by $d_j$. The overlap estimate bounds
+the doubled-strip norm by an absolute constant, while the middle norm
+tends to one. Differentiating the squared distance at the minimizing
+product gives orthogonality in the limit to constant-in-$s$ rotations
+on the middle strip. The derivative of signed distance at the product
+is minus the normal rotation field.
+
+The limiting equation is
+\[
+ w_{ss}-7w_s+(12+\Delta_\Gamma)w=0.
+\]
+Indeed, in transverse graph coordinates write the height as
+$U(r,\omega,y)=y\,u(r/y,\omega)$ and put $v=u/r$, $s=-\log r$.
+The linearized operator multiplied by $r$ at $y=1$ is the displayed
+operator on $v$ plus $e^{-2s}(v_{ss}-v_s)$, since
+$U_{yy}|_{y=1}=(r\partial_r)(r\partial_r-1)u$.
+Passing to angular height $\arctan v$ and log radius
+$s-\tfrac12\log(1+v^2)$ leaves the limiting linearization unchanged.
+Interior elliptic estimates give smooth compact convergence on the open
+doubled strip and preserve the middle norm.
+
+For each angular eigenvalue $m$ the roots are
+$(7\pm\sqrt{1+4m})/2$. For $m>12$ the exponents have opposite signs
+and stay uniformly away from zero. The normalized exponentials concentrate
+at opposite ends of the doubled interval, so their inner product and
+their middle norms tend uniformly to zero as $D$ grows. For $m=0,6$
+the positive roots $b_1,b_2$ give limiting normalized inner product
+$2\sqrt{b_1b_2}/(b_1+b_2)<1$ and vanishing middle norms. At $m=12$
+orthogonality makes the constant coefficient the negative middle average
+of the growing exponential term. The middle norm is again exponentially
+small relative to the doubled norm. Summing squares contradicts the
+middle norm one for sufficiently large fixed $D$.
+
+Forward doubling is impossible since $d_j\to0$. Hence
+$d_j\le d_{j-1}/2$ on the tail. Summing the overlap estimates gives a
+limiting frame modulo the product stabilizer with exponential convergence
+in $s$. Its product is the prescribed subsequential limit. Interior estimates
+and homogeneity give~\eqref{end} for some $\alpha>0$. Passing to
+stereographic coordinates on the link changes the radial coordinate by
+a smooth factor tending to one and preserves this estimate.
+
+\begin{thebibliography}{99}
+\bibitem{Allard} W.~K. Allard, \emph{On the first variation of a varifold}, Ann. of Math. (2) \textbf{95} (1972), 417--491.
+
+\bibitem{BM} E. Bierstone and P.~D. Milman, \emph{Semianalytic and subanalytic sets}, \href{https://doi.org/10.1007/BF02699126}{Publ. Math. IHES \textbf{67} (1988), 5--42}.
+
+\bibitem{CLW} A. Carlotto, Y. Li and Z. Wang, \emph{Non-persistence of strongly isolated singularities, and geometric applications}, \href{https://arxiv.org/abs/2411.12677}{arXiv:2411.12677}.
+
+\bibitem{Esp} N. Edelen and L. Spolaor, \emph{Regularity of minimal surfaces near quadratic cones}, \href{https://doi.org/10.4007/annals.2023.198.3.2}{Ann. of Math. (2) \textbf{198} (2023), 1013--1046}. We use the numbering of \href{https://arxiv.org/abs/1910.00441}{arXiv:1910.00441}.
+
+\bibitem{ES} N. Edelen and G. Sz\'ekelyhidi, \emph{A Liouville-type theorem for cylindrical cones}, Comm. Pure Appl. Math. \textbf{77} (2024), 3557--3580. The numbering used here is that of \href{https://arxiv.org/abs/2301.05967}{arXiv:2301.05967}.
+
+\bibitem{Feehan} P. M. N. Feehan, \emph{Resolution of singularities and geometric proofs of the \L{}ojasiewicz inequalities}, See \href{https://arxiv.org/abs/1708.09775}{arXiv:1708.09775}.
+
+\bibitem{FTW} B. Firester, R. Tsiamis and Y. Wang, \emph{Uniqueness of cylindrical tangent cones \(C_{p,q}\times\R\)}, \href{https://doi.org/10.1007/s00526-025-03238-5}{Calc. Var. Partial Differential Equations \textbf{65} (2026), article 165}. See \href{https://arxiv.org/abs/2507.22373}{arXiv:2507.22373}.
+
+\bibitem{HS} R. Hardt and L. Simon, \emph{Area minimizing hypersurfaces with isolated singularities}, J. Reine Angew. Math. \textbf{362} (1985), 102--129.
+
+\bibitem{LM} R.~B. Lockhart and R.~C. McOwen, \emph{Elliptic differential operators on noncompact manifolds}, \href{https://www.numdam.org/item/ASNSP_1985_4_12_3_409_0/}{Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{12} (1985), 409--447}.
+
+\bibitem{Simon83} L. Simon, \emph{Asymptotics for a class of non-linear evolution equations, with applications to geometric problems}, \href{https://doi.org/10.2307/2006981}{Ann. of Math. (2) \textbf{118} (1983), 525--571}.
+
+\bibitem{SzU} G. Sz\'ekelyhidi, \emph{Uniqueness of certain cylindrical tangent cones}, \href{https://doi.org/10.1007/s00222-026-01445-1}{Invent. Math. (2026)}. See \href{https://arxiv.org/abs/2012.02065}{arXiv:2012.02065}.
+
+\bibitem{Draft} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/singular-set-R9.pdf}{\emph{The singular set of an area minimizing hypersurface in nine dimensions}}, research draft, December 2026.
+\bibitem{assembly} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/unrestricted-tangents.pdf}{\emph{Uniqueness and approach to a cone with singular rays}}, research draft, December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,876 @@
+% Compile with pdflatex until references stabilize (three passes from a clean directory). All references are included below.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{22,55,97}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+  pdfauthor={Aria Halavati, Zachary Lihn and Luca Spolaor},pdftitle={A static reduction with one free pole}]{hyperref}
+\setlength{\textwidth}{34pc}
+\setlength{\textheight}{55pc}
+\calclayout
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sing}{\operatorname{sing}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\jac}{\mathcal J}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cyl}{\mathcal C}
+\date{28 December 2026}
+
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\ran}{\operatorname{ran}}
+
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\op}{\operatorname}
+\newcommand{\pa}{\partial}
+\title[One free pole]{A static reduction with one free pole}
+\author{Aria Halavati}
+\author{Zachary Lihn}
+\author{Luca Spolaor}
+\thanks{AI-assisted research draft. The arguments await independent verification.
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/main/uniqueness}{Companion papers and sources}.}
+\begin{document}
+\begin{abstract}
+On a minimal link in the eight-sphere we replace a specified
+Clifford pole by either Hardt--Simon smoothing, leaving all
+other poles conical. We allow a fixed finite-dimensional
+mean curvature error on the regular part. The area extends to a
+quadratic domain in the logarithm of the scale and has a full
+expansion there in real powers with polynomial logarithms.
+The regular parameters vary in a fixed complex neighborhood.
+Combined with two companion arguments this gives a uniqueness
+criterion with one unsampled pole and arbitrary bounded Jacobi
+kernel. The construction uses no classification of the
+possible configurations of poles.
+\end{abstract}
+\maketitle
+
+\section{Setting}
+
+Let $L^7\subset\Sph^8$ be a compact embedded two-sided minimal
+hypersurface away from a finite set of conical points, each
+of type $C_{3,3}$ or $C_{4,2}$ with multiplicity one.
+Assume the power estimates of \cite[Section 2]{U}. Use the
+space $X$ of regular variations in that reference, including
+the independent pole movements and frame rotations. Let
+$J=\Delta+|A|^2+7$. Choose compactly supported curvature
+functions spanning a complement $\ZZ$ of $JX$ in the regular
+target space and body measurements $\ell_0$ separating the
+bounded kernel, one per dimension. Use the complement and
+measurements in fixed normal coordinates on the body. Denote
+the unfilled family by $L_\xi$ with $\ell_0=\xi$, mean
+curvature $f_\xi\in\ZZ$ and $L_0=L$. The parameters range
+in a small ball.
+
+We use the strictly minimizing transverse models and their
+two smooth leaves as in \cite{U,assembly}. Specifically a leaf is
+embedded, asymptotic to the cone with height
+$\epsilon R^{-2}+O_*(R^{-2-\eta})$ for a sign $\epsilon$
+and some $\eta>0$ after normalization. The star indicates
+bounds through every fixed number of scaled derivatives.
+Dilation has one sign and absolute size comparable to
+$(1+R)^{-2}$. We use the coercive Jacobi form estimate of
+\cite[Section 2]{assembly} on the leaf. These are inputs at
+the transverse models alone. Radius and angular coordinates on
+a cone always refer to its base point in a normal graph.
+
+\begin{theorem}\label{static}
+At any prescribed pole $a$ there is a family
+$L(\xi,\tau)$, $\tau=\epsilon h^3$, $h\ge0$, with
+$L(\xi,0)=L_\xi$, satisfying all the static hypotheses of
+\cite[Section 1]{comparison} with $B=\{a\}$. On either side,
+writing $z=-\log h$, the area is holomorphic for
+\[
+       z\in\Q=\{\Re z>A+B_0\sqrt{|\Im z|}\}
+\]
+and $\xi$ in a fixed complex polydisc. On a smaller such
+product it has the expansion
+\begin{equation}\label{desired}
+ |L(\xi,\epsilon h^3)|=|L_\xi|+
+ \sum_{0<\lambda<M}e^{-\lambda z}P_\lambda(z,\xi)
+                    +O_M(e^{-M\Re z}).
+\end{equation}
+Here $P_\lambda$ are polynomials in $z$ with holomorphic
+coefficients, the set of powers is locally finite in $[0,\infty)$,
+and $M>0$ is arbitrary outside that set.
+\end{theorem}
+We use vertical bars for the analytic continuation of area
+as well. The links at complex parameters are solutions of
+pulled-back equations. No geometric assertion at these
+parameters is intended.
+
+\begin{corollary}\label{unique}
+In the minimizing setting of \cite{comparison}, with the local
+transfer of \cite[Section 4]{U}, a tangent $K$ with link $L$
+is unique if all but at most one of its poles are sampled by
+singular points on every sufficiently close visit, with that
+one allowed pole fixed on each interval of consecutive visits.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{static} for each of the finitely many choices
+and apply the annular comparison theorem of \cite{comparison}.
+\end{proof}
+The condition concerns a whole interval of visits. Permitting
+an arbitrary change of the exceptional pole on every annulus
+would need a further argument.
+
+\section{Coordinates and the two separate inverses}
+
+We make a small choice of chart in the construction of
+\cite[Section 2]{U}. At $a$, after the moving rotation, take
+stereographic coordinates with metric
+$(1+|X|^2/4)^{-2}g_{\rm Eucl}$ centered at the pole.
+On its end write the total graph as
+\[
+          X=s\omega+v(s,\omega)n(\omega),\qquad
+          \omega\in\Gamma=C\cap\Sph^7,\qquad x=-\log s.
+\]
+Here $C$ is the model and $n$ its normal. Choose this scalar
+chart already in constructing $L_\xi$. Interpolate on a fixed
+collar to the normal chart by choosing a smooth field of
+transverse graph directions, using the cone normal on the end.
+The interpolation can be made in the ambient Euclidean
+coordinates of a regular chart, between graph maps agreeing
+at displacement zero. The differential projected onto the normal
+is a positive multiplier, with limit one and decaying error.
+This is an isomorphic linear chart, leaving all body tests
+unchanged. The scaled analytic proof in \cite{U} applies directly.
+In particular in this parametrization
+\[
+                v_\xi=O_*(s^{1+b})
+\]
+for some fixed $b>0$, also in a fixed complex polydisc.
+For higher derivative bounds on the same disc use interior
+estimates for the scaled quasilinear equation on smaller
+patches, starting from a high fixed Sobolev order. Its
+principal coefficients are a small complex perturbation of
+real elliptic coefficients. Near the pole the rotation drops
+out of the equation identically.
+
+We keep the $a$ rotation of $L_\xi$ fixed for every
+subsequent correction. In particular no center or frame
+parameter is appended there after filling. At other ends
+use exactly the augmented regular charts of \cite{U}.
+The residual is the scalar mean curvature minus the unknown
+element of $\ZZ$, together with the body measurement error.
+Its sign is chosen with principal part $\Delta$.
+Write the normalization of a displacement $u$ and a curvature
+$g$ at $a$ as
+\[
+                 U=s^2u,\qquad F=s^4g .
+\]
+On the inner leaf use length units $h$, radius $R=e^y$,
+$y=z-x$. Extend $R$ smoothly and positively over its core,
+and extend the definitions with $s=hR$. On this core take a
+transverse graph over the rescaled leaf, interpolating from
+the unit leaf normal to the cone direction on a fixed far
+collar just as on the outside. Relative displacement is
+$U/s^3$ on the cone end and is comparable in size to $U/h^3$
+on the compact leaf core. Near infinity the inner base
+graph in physical units is $h V_\epsilon(R)$.
+
+Use cylindrical Sobolev norms of order $k+2$ on $U$ and $k$
+on $F$, $k\ge10$ fixed. On a compact core use the corresponding
+ordinary norms in its fixed coordinates. A weighted norm at
+$a$ divides both by $|s|^\nu$, where $\nu>0$ is sufficiently
+small. One may use the square sum of strip norms. On the
+other ends retain the regular Sobolev spaces of \cite{U}.
+All extra finite-dimensional variables or constraints are
+unweighted except for the inner normalization specified below.
+The common limiting operator, with these normalizations, is
+\[
+            D=\pa_x^2-\pa_x+\Delta_\Gamma
+              =\pa_y^2+\pa_y+\Delta_\Gamma .
+\]
+Indeed the unnormalized transverse operator multiplied by
+$s^2$ is $\pa_x^2-5\pa_x+6+\Delta_\Gamma$.
+For $\lambda$ in the spectrum of $-\Delta_\Gamma$ put
+$\mu=(\sqrt{1+4\lambda}-1)/2$. The two roots for powers of
+$s$ in $U$ are $\mu,-1-\mu$, with the first nonnegative
+ones $0,2,3$.
+
+\begin{lemma}\label{inverses}
+With the above norms the following are isomorphisms, uniformly
+also for weights $\nu'$ in a small closed interval about $\nu$.
+\begin{enumerate}
+\item The exterior linearization at $L_\xi$ with the curvature
+coefficients included as unknowns and $\ell_0$ included in
+the output.
+\item The Euclidean linearization on the unit leaf with
+one fixed compact scalar test of $U$ included in the output.
+Use weight $R^{\nu'}$ there. Choose a test nonzero on the
+normalized dilation field.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the exterior at $\xi=0$, the change from regular data
+to weight $-2+\nu'$ in physical displacement at $a$ leaves
+the kernel unchanged by \cite[Section 2]{U}. To check
+surjectivity one may first solve for arbitrary weighted
+data far out on this end, with a cutoff. On the full
+cylinder $D$ has a bounded inverse at this weight by
+Fourier transformation, and the coefficients of the
+difference are small after cutting off sufficiently far out.
+Use a Neumann series and then cut off the solution. The
+remaining data are regular, and the regular inverse with
+$\ZZ,\ell_0$ applies. To convert the regular variables at
+$a$ to the fixed scalar chart, project onto the normal and
+divide by the chart multiplier. The rotation fields of
+orders zero and one are admissible at weight $-2+\nu'$,
+with unchanged curvature derivative on this minimal end.
+Small complex $\xi$ follows by
+operator norm continuity. In particular the limiting
+operator at $a$ stays fixed.
+
+On the leaf first take weight $R^{-\rho}$ for $U$,
+$0<\rho<1/2$, without the scalar test. To construct the decaying
+inverse, solve
+first for compact sources by the coercive form. Finite weighted
+energy and interior estimates give physical decay
+$O(R^{-5/2})$ outside the source. A uniform supremum bound
+at physical weight $-2-\rho$ follows by contradiction. A
+normalized nonzero limit on the leaf contradicts the maximum
+principle after division by positive dilation. A limit at
+infinity gives a Jacobi field on the entire punctured cone
+with the same two-ended bound, impossible by the roots.
+This also gives the estimate for compact data in the
+weighted Sobolev norm. Indeed on a compact part use the
+supremum bound and interior estimates. On the tail apply
+the cutoff cylinder inverse, absorbing the small coefficient
+error. Approximation gives the result for general data.
+A far-out solve at $R^{\nu'}$ followed by this decaying
+solve gives surjectivity at the new weight. The only intervening
+power is constant for $U$. The difference of the coefficients
+from the limit decays by a fixed power, so the weight shift
+gives a constant plus a decaying remainder. Subtract the
+dilation field with that constant to obtain zero by injectivity
+at the decaying weight. Thus the extra test makes the operator
+invertible. The normal projection of the graph direction
+at the leaf is a positive multiplier with limit one, so this
+argument applies in the specified chart.
+\end{proof}
+
+\section{The growing interval}
+
+Put $X_0=\Re z$, $Y_0=\Im z$, $q=e^{-X_0}$.
+Choose a small $\delta>0$ with
+\[
+            (1-2\delta)(3+b-\nu)>3-\nu .
+\]
+Write $u_0=\Re x$ and $u_1=\Re y=X_0-u_0$ on the neck.
+The complex path has $x=u_0+i Y_0\chi(u_0/X_0)$,
+where $\chi$ increases smoothly from zero to one in
+\[
+             3\delta/4 < u_1/X_0 < 5\delta/4
+\]
+as $u_0$ increases. Thus $x$ is real on the outside and $y$
+real on the inside. A symbol $P(X_0)$ will stand for a fixed
+polynomial bound, which can change at a fixed number of steps.
+Since $|Y_0|\le C X_0^2$, the slope and its fixed derivatives
+are bounded by $P(X_0)$ and $\Re(dx/du_0)=1$.
+Pull back the graph formulas using
+$\pa_x=(dx/du_0)^{-1}\pa_{u_0}$, measuring Sobolev norms
+in $u_0$ and $\omega$. Complex metrics and dot products are
+bilinear. In the graph formula factor out $s$ from tangent
+directions in logarithmic coordinates. Compute with
+$\pa_x$ and the angular derivatives, choosing the square
+root of the remaining determinant near the positive model.
+The volume form includes the separate complex factor $dx$.
+This convention avoids having to choose a square root of
+a winding scale.
+
+Construct a preliminary graph. Keep $L_\xi$ on the outside
+and cut its height to zero as $u_1$ decreases from
+$2\delta X_0$ to $7\delta X_0/4$. Use the unit leaf scaled
+by $h$ inside and cut its height to zero as $u_1$ increases
+from $\delta X_0/4$ to $\delta X_0/2$. Use smooth cutoffs of
+the corresponding fractions. In the middle the preliminary
+graph is precisely the transverse cone. In particular the
+two given heights are only evaluated at real spatial
+coordinates. On the body use $f_\xi$ for the preliminary
+curvature coefficients. On the inner core impose zero
+scalar test on the displacement relative to the scaled leaf.
+Measure this output divided by $q^\nu$ when applied to $U$.
+The curvature residual in the norm above is bounded by
+\begin{equation}\label{seed}
+             P(X_0)q^{3-\nu+c}
+\end{equation}
+for some $c>0$. In fact normalized curvature divided by
+$|s|^\nu$ costs $|s|^{3-\nu}$ times the relative error.
+At the exterior cutoff the relative error is
+$O(|s|^b)$. At the inner cutoff it is $O(e^{-3u_1})$,
+giving $O(q^{3-\nu}e^{-\nu u_1})$. On the retained leaf
+the Euclidean error vanishes and the relative round metric
+error is $O(|s|^2)$, bounded after weighting by
+$Cq^{(1-\delta/2)(5-\nu)}$. The cone in the middle is
+exactly minimal in this metric.
+
+\begin{lemma}\label{joint}
+The derivative of this system at the preliminary graph has a
+two-sided inverse of norm at most $P(X_0)$ on $\Q$ for
+$A$ sufficiently large.
+\end{lemma}
+\begin{proof}
+First extend the path by horizontal lines at both ends.
+On this line the operator $D$ is invertible with polynomial
+bound and exponential decay between strips in the indicated
+weight. On an angular mode factor it into the first-order
+operators with roots $-\mu,1+\mu$ in $x$.
+For a factor with root $\kappa$ use the integral with kernel
+$e^{\kappa(x-x')}\,dx'$ from the decaying side, chosen
+according to the sign of $\kappa+\nu$. After weighting, the
+modulus apart from the slope is bounded by
+\[
+      e^{-c_1(1+\sqrt\lambda)|u_0-u_0'|}
+\]
+on its half-line. The $L^2$ convolution estimate yields
+one factor $(1+\sqrt\lambda)^{-1}$ per integration. Sum
+the squared mode estimates with angular Sobolev weights,
+using one factor equation for a first radial derivative
+and the second-order equation for the rest. Conversion to
+$u_0$ derivatives costs only $P(X_0)$. This proves the
+assertion, also between separated intervals by reserving
+half of the decay. The same estimates with slightly
+increased or decreased $\nu$ hold.
+
+Take the three inverses on the exterior, the complete line,
+and the leaf. On each overlap with the line the corresponding
+operators differ from the actual derivative by
+$O(P(X_0)e^{-c_2 X_0})$ in operator norm, on the portions
+used to join them. Indeed use exterior overlap
+$2\delta<u_1/X_0<3\delta$ and leaf overlap
+$\delta/10<u_1/X_0<\delta/5$, leaving the line to cover
+both cutoffs. There the relative heights, their derivatives
+and the metric errors in the difference with $D$ are
+exponentially small. On the entire retained leaf the
+difference with the leaf linearization has the corresponding
+small metric bound. The exterior operator is exact on
+its retained region. All finite-dimensional constraints
+are confined to their respective cores.
+
+Use a smooth partition on the three regions and, on the
+output of each inverse, a second cutoff equal to one on
+the corresponding input support. Inside the overlaps keep
+the transition of this second cutoff a distance $\ge c_3 X_0$
+from that support. A commutator with an output cutoff is
+exponentially small. For the two end inverses this follows
+by shifting $\nu$ slightly in the direction gaining across
+the separation, using Lemma~\ref{inverses}. Those inverses
+agree at the two weights on compactly supported data by
+uniqueness at the less restrictive end weight. The same
+holds for data extending to their compact cores, including
+the constraints, with weight constant there in core units.
+On the inner region the factor $q^\nu$ relating the two
+norms is scalar and cancels. Thus the resulting operator is a
+right inverse up to exponentially small error times $P(X_0)$.
+
+For a left estimate, localize a solution to each of the
+three extended domains, this time cutting it off
+\emph{outside} the support of that member of the partition.
+Apply the corresponding inverse and restrict back to its
+partition support. The commutators of this new cutoff with
+the operator act on the unknown solution, but their images
+under the inverse on the restricted part are exponentially
+small by the same separations. The coefficient errors on
+the extended supports are harmless as before. Summation
+and absorption give the required estimate.
+\end{proof}
+
+\begin{proposition}\label{analytic}
+The preliminary solution has a unique correction in a ball
+of radius $q^{3-\nu+c/2}$ in the stated norm, after decreasing
+$c$ if necessary. The body graphs, the other end data and the
+area are bounded holomorphic functions on a common product
+$\Q$ times a fixed polydisc.
+\end{proposition}
+\begin{proof}
+The norm of relative displacement is at most
+$Cq^{-3+\nu}$ times the correction norm, with a polynomial
+loss allowed for the differentiated graph formula on the
+path. By the Sobolev algebra property, the Lipschitz constant
+of the nonlinear remainder on a ball of radius $d$ is at most
+$P(X_0)q^{-3+\nu}d$, for this last number sufficiently small.
+On the other ends use the regular analytic estimate in
+\cite{U}. Now \eqref{seed} and Lemma~\ref{joint} give the claim
+by contraction. The solution has norm smaller than the ball
+radius by an exponential factor. The derivative remains
+invertible at the solution. These conclusions hold also at
+one less derivative, by the same estimates.
+
+For clarity we verify parameter dependence despite using
+cutoffs involving real parts. Near a fixed $z_*$ keep the
+real parametrization interval and replace the path $x_*$ by
+\[
+                   x_*+(z-z_*)\chi .
+\]
+Here $\chi$ is the original transition function on that interval.
+On the inner side $y$ stays fixed and on the outer side
+$x$ stays fixed. Keep both cutoff locations fixed in the
+interval. The equations are holomorphic in $(z,\xi)$ on
+this local chart, with norms frozen at the initial parameter,
+so the implicit function theorem applies.
+The solution agrees with the one defined by the original
+prescription in the following sense. Reparametrize by
+$\Re x$ and interpolate the two paths at the same value of
+$z$. The differences are supported in a middle region where
+both preliminary graphs vanish, if the interval for the
+transition of $\chi$ is slightly enlarged. Minor differences
+of preliminary cutoffs away from this region merely translate
+the correction, by a quantity satisfying \eqref{seed}
+in the displacement norm. This last assertion follows
+from the two cutoff estimates in the proof of \eqref{seed}
+and the strict gaps there. All solutions stay in the
+uniqueness balls in the corresponding charts.
+
+Let $p$ be the interpolation parameter. On the middle region,
+for the total scalar, the derivative
+\[
+                     \pa_p-(\pa_p x)\pa_x
+\]
+commutes with $\pa_x$, and annihilates the analytic explicit
+coefficients. On the undeformed pieces take $\pa_p$.
+Applied to the solution, this gives a homogeneous linearized
+solution with zero constraints. The argument is legitimate at
+one lower derivative, by differentiating the pulled-back
+equations in the original norms first. Thus this derivative
+vanishes. In particular the solutions agree on the fixed
+pieces. The variation of a middle area integrand $I\,dx$
+is $\pa_{u_0}(I\pa_p x)\,du_0$ after angular integration,
+so the area is also unchanged. This proves compatibility
+and holomorphy. Boundedness of the area follows from the
+factor $s^7$ in logarithmic coordinates, the exponentially
+small scale wherever the slope grows, and bounded relative
+graphs. All body observations here include the curvature
+coefficients and the regular chart data at the other ends.
+\end{proof}
+
+On the positive real axis the solution for real regular
+parameters is real by uniqueness. It is embedded for small
+parameters by the graph charts, the embedded compact pieces
+and the separation of the two disjoint ends of the joining
+interval. In particular a point at transverse scale tending
+to zero with $s/h\to\infty$ has the conical limit. A bounded
+region in units of $h$ has the smooth leaf limit, and the
+center stays at distance at least $c_4h$ from the surface.
+The area bounds on balls follow by summing the scaled patch
+bounds. Smooth local convergence follows by real elliptic
+regularity.
+
+\section{Real orders and the first variation}\label{matching}
+
+We give the matching argument, since an expansion of the
+unperturbed leaf alone would be insufficient. Work at real
+$z\to+\infty$, uniformly for $\xi$ in the complex polydisc.
+Polynomial dependence on $z$ is allowed at each order.
+All end expansions below mean expansions to arbitrary finite
+order in the indicated scaled Sobolev norms, with remainders
+of every intervening nonindicial order after all preceding
+terms have been included. We allow a polynomial loss in $z$
+over the whole growing interval. These losses are absorbed
+at a strict gap.
+
+\subsection{Spatial expansions}
+The background relative height $v_\xi/s$ has an expansion
+in decaying exponentials in $x$ with polynomial coefficients
+in $x$. Indeed the equation has constant linearization given
+by $D$ on $s^3(v_\xi/s)$, with terms gaining two powers of $s$
+from the metric and terms at least quadratic in the relative
+jets in the equation divided by $s^3$. The cone solves the
+round equation. Starting at the known positive decay, solve
+successively for these terms. On a single exponential with
+polynomial coefficient one solves downwards in polynomial
+degree, integrating once on any resonant angular space.
+The remainder gains to any intermediate weight below the
+improved right side, adding the finitely many homogeneous
+terms crossed. To see this, cut off at a fixed finite point
+and subtract the full line inverses at the two weights.
+For each angular mode the difference is the sum of precisely
+the crossed exponentials, by the first-order formulas in
+Lemma~\ref{joint}. The high modes have the uniform
+two-derivative estimate there. Taking increments less than
+the initial gain and avoiding the discrete exponents proves
+the assertion. The relative homogeneous powers introduced
+are $\mu-3>0$. The same reasoning applies to a linear
+operator with these decaying coefficient expansions and a
+prescribed expanded source. The estimates and coefficient
+extractions are uniform holomorphic operations on smaller
+polydiscs. More explicitly, start with the fixed norm bound
+on a single disc. Each finite shift uses that bound and
+the preceding remainders by bounded linear operations and
+finite Taylor estimates there. It requires no shrinkage of
+the disc depending on the target order.
+
+The leaf relative height $V_\epsilon(R)/R$ has a corresponding
+expansion at infinity, starting with $\epsilon e^{-3y}$.
+Here the decaying homogeneous powers in relative units
+faster than the prescribed term have exponents $4+\mu$.
+The possible $R^{-1}$ term is excluded by the given decay. Indeed the two roots in $y$ for $U$ are
+$\mu,-1-\mu$. This uses only the stated leaf asymptotics.
+In particular no convergence of either formal series is used.
+
+\subsection{Matching and closure}
+For a normalized scalar or source at an order $h^\lambda$
+use an outer function of $x$ and an inner function of $y$.
+On their ends they have expansions starting with the same
+polynomial $P(z,x,\omega)$, written as $P(z,z-y,\omega)$
+on the inside, followed by decaying terms. In the overlap
+evaluate them by adding and subtracting $P$ once. Multiply
+the decaying outer part by a cutoff in $y$ and the decaying
+inner part by a cutoff in $x$. Each cutoff is zero in the
+opposite core and one beyond a fixed collar into the overlap.
+Thus each compact core uses its own profile. The functions on
+the cores include the full solution data in the specified
+charts. The following calculation gives the product rule.
+
+In a product, cross terms of positive spatial orders $a,d$
+from opposite sides use
+\[
+ e^{-ax-dy}=\begin{cases}
+ h^d e^{-(a-d)x}&a\ge d,\\
+ h^a e^{-(d-a)y}&a<d .
+ \end{cases}
+\]
+A remainder beyond $M$ on both sides costs $O(h^M)$,
+using a slightly higher truncation for logarithms. A
+remainder beyond $M$ on one side times a retained power
+$d<M$ on the other is kept whole as a profile after extracting
+$h^d$. On a fixed collar expand the remote function only
+and keep all cutoff errors on that collar. For analytic
+expressions the two limiting relative graphs on the overlap
+are small after enlarging the core collars. Expand their
+cross difference by Taylor in the first decaying argument,
+then in the second in the integral remainder. The double
+remainder is bounded by the product of high powers of
+the two decaying arguments. The other terms are exactly
+the one-sided operations above. On the compact cores one
+expands in the perturbation of the fixed background only.
+These arguments apply to scaled derivatives as well.
+
+To pass back to relative height multiply by $s^{-3}$.
+At normalized order $h^\lambda$, a common polynomial becomes
+$h^{\lambda-3}e^{-3y}P(z,z-y,\omega)$. An inner power $d$
+becomes $h^{\lambda-3}e^{-(d+3)y}$. An outer power $a<3$
+becomes $h^{\lambda+a-3}e^{-(3-a)y}$, and for $a\ge3$
+one gets $h^\lambda e^{-(a-3)x}$. For a full outer tail
+first remove the finitely many terms through $a=3$, then
+multiply the decaying remainder by $e^{3x}$. Correct collar
+discrepancies by expanding the remote function as before.
+Place the cutoffs inside the common cone graph coordinates.
+
+For finiteness use pairs of exponents recording orders at
+the two ends. A monomial $h^\lambda e^{-a x}$ has pair
+$(\lambda,\lambda+a)$ and a monomial $h^\lambda e^{-d y}$
+has pair $(\lambda+d,\lambda)$. Set
+\[
+ \mathcal D=\left\langle 1,\ \mu>0,\ \mu-3>0
+                      \right\rangle_{+},\qquad
+ \mathcal A=\{0\}\cup(3+\mathcal D),
+\]
+where angle brackets denote additive closure including zero,
+and only positive indicated generators are used. Both
+sets are locally finite additive monoids. Relative graph
+jets have pairs in $\mathcal A\times\mathcal D$.
+Indeed the outer background has pairs $(0,d)$ and the
+leaf has pairs $(3+d,0)$. Multiplication by $s$ adds
+$(0,1)$. Passing to normalized curvature adds $(0,3)$
+to relative curvature. Thus when the initial, order-zero
+outer equation has been solved, all remaining normalized
+orders at either end are in $3+\mathcal D$.
+
+Inverting at order $\lambda=3+d$ preserves the pairs of
+the forced terms, up to products with the background jets.
+A homogeneous term for $U$ adds either $(\lambda,\lambda+\mu)$
+or $(\lambda+1+\mu,\lambda)$, including the common constant
+in the first case. After subtracting $(0,3)$ these are
+allowed relative pairs. The transfer of an inner constant
+to the outer problem at the very same order is included
+here. Body operations preserve $\mathcal A$. For any finite
+order bound, spatial tails with exponent at most one involve
+only a finite list of pairs since both entries are then
+bounded. These rules justify successive cancellation in a
+locally finite list of orders. In forming any one product
+through a given threshold one uses only the finitely many
+preceding profiles, with their own full spatial expansions.
+No closure under taking arbitrary positive differences is
+needed.
+
+\subsection{The order three and later steps}
+At order three take the inner graph to be the exact scaled
+leaf. Its normalized height on the graphical end divided
+by $h^3$ is $R^2 V_\epsilon(R)$ with limit $\epsilon$.
+On the exterior take $\epsilon E_\xi$, where in physical
+displacement units
+\[
+          E_\xi=s^{-2}(1+O_*(s^{b'})),\qquad b'>0 .
+\]
+It solves the exterior linearized system with zero
+measurements, allowing a correction to the curvature
+coefficients. Obtain it by subtracting a cut $s^{-2}$ and
+applying Lemma~\ref{inverses}, choosing $\nu$ smaller than
+the coefficient gain. The solution is unique in this class.
+Use these matching order-three profiles as the perturbation
+of $L_\xi$ in the cone coordinates. In particular on the
+overlap its contribution to $s^2v$ is
+\[
+          h^3\big(\epsilon s^2 E_\xi+R^2V_\epsilon-\epsilon\big).
+\]
+Cut off the background $v_\xi$ itself on a fixed inner
+collar to use the exact leaf on the core. This cutoff
+costs order strictly above three in normalized units.
+
+At order three on the exterior the new equation is precisely
+the linearization at $L_\xi$, since the rest of the inner
+tail has strictly larger exterior order. At order three
+on the inside the equation is the Euclidean leaf equation.
+Both vanish, and the common polynomial vanishes with them.
+The expansion rules therefore give an error of strictly
+higher order. This assertion can also be tested on the
+two fixed ends, where a nonzero leading polynomial in $z$
+cannot have smaller exponential size. The preliminary
+cutoffs of Section 3 play no role in these formal matches.
+
+Suppose now that the next residual is at order
+$\lambda>3$. A normalized correction of this order is small
+in relative units on both ends. Its effect at this order
+is the outer linearized system on the outside and the leaf
+linearization on the inside. This follows from the pair
+rules or by evaluating on each fixed side, including the
+background of that side in the derivative. In particular
+no term nonlinear in the correction can have this order.
+On the common polynomial solve $DP$ equal to the negative
+of the common residual polynomial. There is a polynomial
+solution, unique up to an angular and spatial constant
+depending polynomially on $z$. For the angular mean invert
+$\pa_x^2-\pa_x$ by integrating once, and on its complement
+use $\Delta_\Gamma^{-1}$ in descending polynomial degree.
+
+First solve the inner equation. Subtract the prescribed
+polynomial with a cutoff and impose the compact test on
+the full correction. The leftover source decays by a positive
+spatial power. Lemma~\ref{inverses} gives a solution with
+growth at most $R^\nu$ after subtraction. The spatial
+expansion argument gives a constant plus decaying terms for
+this difference, since only the simple constant root can
+occur at such growth. This fixes the undetermined constant
+in $P$. On the exterior now prescribe this entire polynomial.
+After its cutoff subtraction the remaining source also
+decays by some positive power, possibly smaller than the
+fixed $\nu$. Solve first on the far end at a weight strictly
+between zero and that decay, below $\nu$ if necessary, and
+cut off. This auxiliary cutoff may be taken as far out as
+needed for that weight, keeping the same parameter disc.
+This leaves data for the exterior inverse of
+Lemma~\ref{inverses}. All operations are linear in the
+residual and preserve polynomial dependence on $z$. This
+constructs the required matching correction, including body
+and other end data. Iterating yields comparisons of normalized
+residual $O(h^M)$ for every finite $M$, using a strict margin
+at the final truncation. The same estimate holds in regular
+norms on the remaining ends and for the extra equations.
+
+\subsection{Comparison to the exact solution}
+For $z$ real these finite comparisons lie in the contraction
+ball of Proposition~\ref{analytic} for $z$ sufficiently large
+depending on the truncation. Indeed the outer background
+omitted in the preliminary graph costs at most
+$C h^{(1-2\delta)(3+b-\nu)}$ per strip. The missing leaf
+height costs $C h^{3-\nu+\nu\delta/4}$ in that norm.
+Where the leaf is retained, the nonconstant outer part at
+order three costs $C h^3 s^{b'-\nu}$, with $b'>0$,
+and on the outside the entire bounded normalized profile
+costs at most $C h^3 s^{-\nu}$ away from the inner cut.
+All later orders cost at most a polynomial times
+$h^{\lambda-\nu}$ with a uniform positive gap $\lambda-3$.
+Here decrease $c$ in \eqref{seed} once to accommodate these
+fixed gains. The square sum costs only a polynomial. Hence
+the difference from the exact solution has norm at most
+$P(z)h^{M-\nu}$ by the contraction estimate. This proves
+the full real expansion on the body and in the other regular
+end data. In particular on fixed exterior patches the first
+two terms are the graph of $L_\xi$ and its displacement
+$\epsilon h^3 E_\xi$. On patches off the body a fixed
+chart for this statement is understood. Smooth spatial
+derivatives on compact regular patches follow by interior
+estimates.
+
+These estimates can be differentiated once in $z$ in the
+moving interval. Here are details to avoid an inference from
+real asymptotics alone. At a large real $z_*$ identify nearby
+intervals by $x\mapsto x+(z-z_*)\chi$ as in
+Proposition~\ref{analytic}, with $\chi$ fixed during this
+differentiation. The real residual estimates persist under
+the derivative, by the product and remainder calculations
+above, taking one extra spatial derivative. This derivative
+acts on both profiles and preserves $x+y=z$. The inverse
+at the exact solution has polynomial norm in these coordinates.
+For the difference equation subtract the residual identity
+of the approximate solution and differentiate. To be explicit
+write $\mathcal E(z,U_*)=0$ and $\mathcal E(z,U_M)=r_M$ for
+the exact and approximate systems. With brackets denoting
+the difference of evaluations at $U_*$ and $U_M$ one has
+\[
+ \mathcal E_U(z,U_*) (U_*-U_M)'=
+       -r_M'-[\mathcal E_z]-[\mathcal E_U]U_M'.
+\]
+The
+differentiated operator applied to the old difference costs
+at most $P(z)h^{-C}$ times its norm for a fixed $C$ independent
+of $M$. Indeed each scaled coefficient has bounded first
+material derivative up to a polynomial at the approximate
+graph. In a derivative of the graph formula a normalized
+argument costs at most $h^{-3+\nu}$ in relative units, and
+only two such factors are needed in differentiating a
+difference. The finite regular and compact equations have
+bounded chart derivatives. Thus increasing $M$ absorbs the
+loss. The same conclusion for $\xi$ derivatives follows by
+Cauchy on a smaller polydisc.
+
+\subsection{Area}
+There is a short way to avoid integrating an expanding
+interval term by term. Let $a(z,\xi)$ denote the area. On
+the real family first variation expresses $\pa_z a$ as a
+body integral of the curvature against the normal velocity,
+with the appropriate sign. Excision of small balls about
+the other poles costs a quantity tending to zero by bounded
+center and frame velocities and cross-sectional area
+$O(s^6)$. Both sides are holomorphic in $\xi$, so this is
+also an identity for the complex parameters. The body
+expansions give the expansion of $\pa_z a$ starting at
+order at least three. The limit is $|L_\xi|$, by compact
+convergence and the uniform $O(l^7)$ bound on the absolute
+area integrals near the replaced end for $h\le l$.
+Integrating term by term to infinity gives \eqref{desired}
+on the real ray.
+
+To pass to a single domain independent of the order, map
+the right half-plane inside $\Q$ by
+\[
+                  z=A_1+w+B_1\sqrt{1+w}.
+\]
+Take $B_1$ sufficiently large first, then $A_1$ large.
+Let $R_T$ be the remainder after truncating at an admissible
+$T$. It is bounded on $\Q$ by Proposition~\ref{analytic}
+and the finite sum, and is $O_T(e^{-Tz})$ on the real ray.
+Hence $e^{Tw}R_T(z(w))$ is bounded on both bounding rays
+of each right quadrant and has growth at most exponential
+of order one. The quadrant maximum principle gives a finite
+bound throughout. For example multiply by
+$\exp(-d e^{\mp ip\pi/4} w^p)$ with $1<p<2$ on the two
+quadrants and let $d\downarrow0$. On a smaller quadratic
+domain the inverse has $\Re w\ge\Re z/2$. Indeed
+\[
+       \sqrt{1+w}=\sqrt{1+z-A_1+B_1^2/4}-B_1/2
+\]
+there, using the principal branch, and
+$|w-z|\le C(1+\sqrt{|z|})$. Increase the two domain
+constants once. Taking $T>2M$ and moving the excess finite
+terms into the remainder proves \eqref{desired}, uniformly
+in the smaller polydisc.
+
+\section{Verification of the static data}
+\begin{proof}[Proof of Theorem~\ref{static}]
+The preceding estimates give the claimed expansion and
+support of the curvature. The order-three term and the
+strict gap to the next order, also for the material
+derivative, give $C^1$ dependence in $\tau$ on regular
+patches across both signs. The $\tau$ derivative at zero
+has trace one at $a$, and at all other poles belongs to
+the regular variation space. Together with the bounded
+kernel variations this gives precisely the space
+$\mathcal V_{\{a\}}$ of \cite{comparison}. The same
+expansion in the regular charts controls the centers and
+frames on every other end. The chosen frame at $a$ depends
+only on $\xi$.
+
+Here is the support estimate explicitly. With $l=s+h$,
+use the radius of the point in the current frame,
+comparable to the projected radius on the graphical end.
+A change of $\xi$ at fixed $h$ has bounded physical velocity
+by the cut construction, Cauchy's formula for the correction
+and the bounded motion of the rigid frame. At fixed $\xi$
+one can choose parametrizations locally with
+\[
+                 |\pa_z X|\le C h^3 l^{-2}.
+\]
+On bounded leaf patches the material derivative costs
+$O(h)$ in physical units. On the cone graph take the
+derivative at fixed $x$. In the expansion of Section
+\ref{matching} the background is independent of $z$ there,
+apart from the fixed $y$ cutoff whose derivative costs
+$O(h^{1+b})$ on that collar. The order-three normalized
+term has derivative $O(h^3)$, since the two profiles and
+their first spatial derivatives are bounded. Every later
+term has the same bound by its strict order gap. The
+differentiated remainder estimate applies also at fixed
+$x$ by subtracting the transport term from the derivative
+of the difference. The other end charts and body obey
+the estimate with $l$ replaced by one.
+
+Consequently normal velocity per unit $\tau$ is at most
+$C l^{-2}$, also bounded by $C|\tau|^{-2/3}$. Integrate
+along the parameter segment, using regular moving charts
+at the unfilled poles. For a change of size $\eta\le c l^3$
+the radius plus length stays comparable to $l$, by continuation
+and $|h'-h|\le C\eta^{1/3}$. This gives the desired
+$C\eta l^{-2}$ estimate. For longer segments integrate the
+second bound to get $C\eta^{1/3}$. At a crossing of zero
+length pass by continuity of the compact supports, which
+follows directly from the core and annulus estimates. One
+can integrate by normal motion on the smooth parts of
+each nonzero-length sector and by the bounded graph charts
+elsewhere. These bounds apply in both directions.
+
+Finally apply \cite{one} to the area difference from $L$ on
+each side. The $h$ and $\xi$ derivatives of area are bounded
+by $C|f|$ by first variation on the compact support and the
+bounded body derivatives. On the face use the analytic
+gradient estimate of \cite{U}. Thus
+$G(u)=u(\log(1/u))^{1+\delta_1}$ for a sufficiently small
+$\delta_1>0$ has all the properties required in
+\cite{comparison} near zero, with $G(0)=0$.
+\end{proof}
+
+The proof uses a single unbounded log variable. Independent
+fillings would require a gradient estimate uniform even as
+their ratios tend to zero or infinity. Uniqueness alone
+does not rule out isolated singular points approaching
+a disappearing ray.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{U} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/sampled.pdf}{\emph{Uniqueness at a cone with singular rays}}, research draft, December 2026.
+\bibitem{assembly} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/unrestricted-tangents.pdf}{\emph{Uniqueness and approach to a cone with singular rays}}, research draft, December 2026.
+\bibitem{comparison} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/moving-comparison.pdf}{\emph{An annular comparison with a family of partially filled links}}, research draft, December 2026.
+\bibitem{one} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/single-scale-gradient.pdf}{\emph{A logarithmic gradient inequality with one vanishing length}}, research draft, December 2026.
+\end{thebibliography}
+\end{document}

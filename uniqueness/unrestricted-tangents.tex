@@ -1,0 +1,646 @@
+% Compile with pdflatex until references stabilize (three passes from a clean directory). All references are included below.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{22,55,97}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+  pdfauthor={Aria Halavati, Zachary Lihn and Luca Spolaor},pdftitle={Uniqueness and approach to a cone with singular rays}]{hyperref}
+\setlength{\textwidth}{34pc}
+\setlength{\textheight}{55pc}
+\calclayout
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sing}{\operatorname{sing}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\jac}{\mathcal J}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cyl}{\mathcal C}
+\date{28 December 2026}
+
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\ran}{\operatorname{ran}}
+
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\op}{\operatorname}
+\newcommand{\pa}{\partial}
+\newcommand{\la}{\lambda}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\al}{\alpha}
+\newcommand{\DD}{\mathcal D}
+\title[Tangents with singular rays]{Uniqueness and approach to a cone with singular rays}
+\author{Aria Halavati}
+\author{Zachary Lihn}
+\author{Luca Spolaor}
+\thanks{AI-assisted research draft. The arguments await independent verification.
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/main/uniqueness}{Companion papers and sources}.}
+\begin{document}
+\begin{abstract}
+We assemble a proof of tangent uniqueness for minimizing boundaries
+in nine dimensions, using the transverse classification of Halavati,
+Lihn and Spolaor and four companion arguments. We check the geometric
+hypotheses of those arguments and derive quantitative bounds for the
+excess, the fitted links and the angular positions of singular points.
+No ray has to receive a singular point on any specified annulus.
+We keep track of the cost of a singular point when it does occur.
+\end{abstract}
+\maketitle
+
+\section{Statement and dependencies}
+
+Let $M$ be the support of a locally perimeter-minimizing
+boundary in an open subset of $\R^9$. Center at any point of $M$,
+taken to be zero. All tangent cones and rescalings are taken
+with their perimeter measures and multiplicity one.
+
+\begin{theorem}\label{unique}
+Using the classification of seven-dimensional minimizing
+boundary cones in $\R^8$ in \cite[Theorem 11.1]{joint},
+$M$ has a unique tangent cone $K$ at zero.
+\end{theorem}
+
+The classification enters just once. Without that input,
+the argument proves uniqueness if one tangent $K$ has
+at each of its unit singular directions $a$ a tangent of
+the form $C_{3,3}\times\R a$ or $C_{4,2}\times\R a$
+in some transverse frame. Here
+\[
+ C_{p,q}=\{(x,y)\in\R^{p+1}\times\R^{q+1}:
+                       q|x|^2=p|y|^2\}.
+\]
+Theorem~\ref{unique} uses the theorems of the research drafts
+\cite{one,fill,grad,move}. In order these are the static family
+with one smoothing, its extension to independent smoothings,
+the gradient inequality for several independent lengths, and
+the annular comparison. We specify the points of application
+below. The uniqueness argument is that of \cite[Corollary 1.2]{grad}
+with the geometric inputs supplied here. In particular this is
+a joint application of those proofs, subject to their verification.
+
+Write $L=K\cap\Sph^8$ and $P=\sing K\cap\Sph^8$.
+For the quantitative statement suppose $m=\#P>0$.
+Take an annular step $H>1$ sufficiently large. Put
+\[
+ V_j=e^{jH}M,\qquad
+ \delta_j=\frac{\HH^8(M\cap B_{e^{-jH}})}{\omega_8 e^{-8jH}}
+                                -\Theta(M,0),\qquad
+ D_j=\delta_{j-3}-\delta_{j+3},
+\]
+where $\omega_8$ is the volume of the unit eight-ball.
+For small positive $x$ put
+\[
+ L_1(x)=\log(1/x),\quad L_{i+1}(x)=\log L_i(x),
+\]
+\[
+ \DD(x)=L_m(x)^\eta\prod_{i=1}^m L_i(x),\quad
+ G(x)=x\DD(x),\quad G(0)=0
+\]
+for an exponent $\eta>0$ depending on the link.
+The comparisons of Section~\ref{fit} have parameters
+$p_j=(\xi_j,\tau_j)$, centers $b_{j,a}\in\Sph^8$ and transverse
+frames, and errors $e_j\ge0$. The center at $a$ is a pole
+of a comparison in which that particular pole is retained.
+All constants below can depend on $K,H$ and the local boundary.
+
+\begin{theorem}\label{quant}
+For some $\eta>0$ and all sufficiently large $j$,
+\begin{align}
+ \delta_j+\sum_{i\ge j}(D_i+e_i^2)
+                       &\le \frac{C}{j\DD(1/j)^2},\label{square}\\
+ |p_j|+\sum_{i\ge j}
+ (\sqrt{D_i}+ e_i+|p_i-p_{i+1}|)
+                       &\le C L_m(1/j)^{-\eta}.\label{sum}
+\end{align}
+Take disjoint sufficiently small fixed sectors about $a\in P$.
+All singular points $z$ of $V_j$ in
+$|\log |z||\le 3H/4$ belong to them. If such a point
+occurs in the sector of $a$, then
+\begin{equation}\label{sample}
+   |\tau_{j,a}|+
+   \left|z/|z|-b_{j,a}\right|^3\le C e_j .
+\end{equation}
+In particular the cube of the maximal angular deviation from
+the respective fitted direction, set to zero on empty bands,
+is summable over the bands.
+\end{theorem}
+
+A small signed smoothing parameter at a single scale need not
+select the behavior at the next scale. These estimates leave
+open whether infinitely many isolated singularities can
+accumulate at the center.
+
+\section{From a tangent to its two end problems}\label{ends}
+
+At each $a\in P$ every tangent to $K$ splits off
+$\R a$ by homogeneity. For example, dilations of $K$ by
+$1+t\rho$ give translations by $ta$ in a blow-up at scale
+$\rho\to0$. The transverse cone minimizes perimeter by testing
+a transverse competitor on long intervals and paying bounded
+end cost. Its singular set consists only of the vertex by
+the dimension bound and homogeneity. The plane is excluded
+by regularity. Thus \cite[Theorem 11.1]{joint} gives precisely
+the two indicated models. An accumulation $a_i\to a$ of
+distinct poles is impossible even before classification.
+Blowing up at $a$ by $|a_i-a|$ gives a limiting unit point
+perpendicular to the axis where the tangent is regular,
+contradicting smooth convergence there.
+
+If $P$ is empty one has the usual smooth-link uniqueness
+theorem \cite{Simon}. For the rest assume $P\ne\varnothing$.
+In stereographic coordinates at a pole with round metric
+$(1+|X|^2/4)^{-2}g_{\rm Eucl}$, the link is a single normal
+graph over the corresponding transverse cone, with error
+$O_*(s^{1+\al})$ for some $\al>0$, where $s$ is transverse
+radius and the star denotes bounds including all fixed orders
+of scaled derivatives. Indeed the link is two-sided on its regular part by the
+boundary orientation, stationary in the round sphere, and a tangent to the link is the transverse factor
+of the corresponding tangent to $K$. For the power estimate on this fixed link see
+\cite[Appendix A]{U}. The proof there uses isolation of the
+Clifford orbit and the equation on overlapping annuli. No power estimate
+for the approach of $M$ to $K$ is used.
+
+\subsection*{Regular variations and the singular traces}
+
+Here we detail the inputs from \cite[Section 2]{U}.
+Put $J=\Delta_L+|A_L|^2+7$, $x=-\log s$. Use $H_\la^k$
+defined on an end by $e^{\la x}u\in H^k(dx\,d\Ga)$
+with ordinary Sobolev spaces on the compact part.
+Take $k\ge 10$. For the model link $\Ga=C_{p,q}\cap\Sph^7$
+the limiting operator of $s^2J$ is
+\[
+ \pa_x^2-5\pa_x+6+\Delta_\Ga,\qquad
+ \op{spec}(-\Delta_\Ga)=
+ \left\{\frac6p i(i+p-1)+\frac6q j(j+q-1):i,j\ge0\right\}.
+\]
+The coefficients converge exponentially in strip norms.
+The cylinder operator has inverse gaining two derivatives
+at every weight avoiding the roots
+$\la^2+5\la+6-\mu=0$, $\mu\in\op{spec}(-\Delta_\Ga)$.
+Indeed at frequency $t$ replace $\la$ by $\la-it$.
+The resulting symbol has absolute value at least
+$c_\la(1+t^2+\mu)$, by its real part at large frequencies
+and nonvanishing at bounded ones. Extend the small error on
+a far end by cutoff and use a Neumann series. Gluing with a
+compact interior parametrix gives Fredholmness between
+$H^{k+2}_\la$ and $H^k_{\la-2}$ for $J$. The commutators
+with cutoff have order one and compact support.
+
+At weight $1+\beta$ with $0<\beta<\min(\al/4,1/6)$
+augment the domain by separate cutoff motions of the poles
+and frames induced by ambient rotations, taking their normal
+parts. Write $X$ for this space, $Y=H^k_{-1+\beta}$.
+The roots in $(-3,1+\beta]$ are $-2,0,1$ only.
+For $Ju$ compactly supported in $H^k$ on the regular part and $u=O(s^{-2-\nu})$
+with $0<\nu<1/4$, the only obstruction to $u\in X$ is
+one scalar per end,
+\[
+                            T_a u=\lim_{s\to0}s^2u.
+\]
+Indeed begin at a slightly weaker weight using strip estimates.
+To improve by less than the rate of coefficient convergence,
+cut off the solution on a far end and put the coefficient
+error on the right of the model equation. The old and new
+inverses on this common source differ by homogeneous powers
+between the weights, by angular projection and the
+one-dimensional equations. At $-2$ this gives the scalar
+trace and a strictly better remainder. When it vanishes,
+at orders zero and one subtract the exact rotation fields
+with the corresponding terms, whose errors gain $\al$
+after decreasing $\al$ if necessary. Their leading terms
+span those eigenspaces since these are the linear and
+mixed bilinear functions on $\Ga$. Taking finitely many
+small steps proves the assertion.
+
+
+Fix a complement $\ZZ$ to $JX$ in $Y$ of smooth functions
+supported on the regular part away from the ends by density.
+Fix linear measurements $\ell_0$ on compact regular patches
+separating the kernel on $X$, one per dimension. The map
+\[
+ X\times\ZZ\longrightarrow Y\times\R^{\dim\ker(J|_X)},
+ \qquad (u,f)\longmapsto(Ju-f,\ell_0 u)
+\]
+is an isomorphism. In particular no index restriction is
+required. There is a local Jacobi field with trace one at
+each pole, obtained by correcting $s^{-2}$ on a far end at
+weight $-2+\nu'$ with $0<\nu'<\min(\al,1/4)$, using the same
+perturbed inverse. Cut it off and use the isomorphism to
+remove its compact curvature modulo $\ZZ$. This produces
+independent traces, with the regular measurements zero.
+Thus the space
+\[
+  \mathcal V=\{\psi:J\psi\in\ZZ,\quad
+                         \psi=O(s^{-2-\nu})\text{ at all poles}\}
+\]
+adds precisely $m$ dimensions to the bounded kernel. Choose
+linear measurements $\ell$ on compact regular patches
+identifying $\mathcal V$ with Euclidean space, for instance
+by integration against smooth test functions.
+
+For the nonlinear unfilled problem use a normal graph
+of the remainder and apply the cutoff rotations, rigid
+near the poles. In the transverse graph construction of
+\cite[Section 2]{one} the graph direction can instead be
+the cone normal on the ends, since its normal projection
+is an invertible multiplier on the remainder space.
+After scaling, $s$ times mean curvature is analytic in
+the scaled jets through order two of the remainder divided
+by $s$, with a common radius by the power bound. The
+rotations drop out near the poles. Applying the Sobolev
+product estimates on strips, one factor carries the
+weight $e^{\beta x}$ and the others are bounded unweighted.
+The area density carries $s^7$ in strip coordinates.
+The curvature and area maps are therefore analytic, as
+are the body measurements. The isomorphism gives the
+regular family by the implicit function theorem, also
+for small prescribed $H^k$ forcing on fixed collars in
+the body. This forcing is prescribed on the base. All
+higher scaled estimates on smaller unforced ends follow
+by interior elliptic estimates, also on a small fixed
+complex ball, since the leading coefficients remain close
+to real elliptic ones. This supplies the unfilled problem
+of \cite{one,fill}.
+
+\subsection*{The smooth transverse ends}
+
+Each transverse model $C$ minimizes by the preceding
+splitting. It is strictly minimizing by the quadratic
+cone result recalled in \cite[Sections 2.4--2.5]{ES}.
+For its two smooth Hardt--Simon leaves $H_\pm$ take
+independent normalizations at infinity giving graph heights
+$\pm R^{-2}+O_*(R^{-2-\sigma})$ for some $\sigma>0$.
+Here $R$ is Euclidean radius on the model. Indeed the
+first angular eigenfunction is constant and the larger
+indicial root is $-2$. Orient the dilation Jacobi field $d$
+on each leaf to be positive. The foliation and strong
+maximum principle give positivity, and the expansion
+gives $d=3R^{-2}+O_*(R^{-2-\sigma})$.
+
+We record the required coercivity on either leaf $H_\pm$.
+For smooth compactly supported $w$ one has
+\begin{align*}
+ Q(w)&=\int (|\nabla w|^2-|A|^2 w^2)
+                       =\int d^2|\nabla(w/d)|^2,\\
+ Q(w)&\ge c\int \big(|\nabla w|^2+(1+|X|)^{-2} w^2\big).
+\end{align*}
+The identity follows by integration by parts. The inequality
+on a far exterior follows from $|A_C|^2=6/R^2$ and
+the Hardy constant $25/4$, by the scaled graph estimates.
+If it fails globally, take a sequence with last integral
+one and $Q$ tending to zero. Every local limit is a
+multiple of $d$ by the identity. Its weighted square must
+have finite integral, forcing the multiple to vanish since
+$R^6 R^{-2}d^2$ tends to a positive constant. Local $L^2$
+convergence to zero makes the localization cost of a fixed
+partition in squares tend to zero. Both localized forms
+are nonnegative and tend to zero. Use the exterior bound
+on one piece and bounded potential on the other to contradict
+normalization. This verifies the leaf input of \cite{one}.
+
+
+\section{The comparison links and the annular estimates}\label{fit}
+
+Use \cite[Theorem 1.1]{one} with the fixed collar forcing
+in \cite[Section 2]{fill}, then \cite[Theorem 1.1]{fill}
+with the allowed set equal to $P$. Denote the resulting
+link by $L(p)$, $p=(\xi,\tau)$, $L(0)=L$. We record the
+features of those theorems used in the argument.
+\begin{enumerate}
+\item Off the ends there is a $C^1$ family of graphs in all
+fixed finite spatial norms. Its differential at zero
+parametrizes $\mathcal V$, with $T_a$ equal to the
+$\tau_a$ component. The curvature has coefficients $f(p)$
+in a transported copy of $\ZZ$ on the body. In particular
+the central measurements $\ell$ of the graphs give coordinates
+with Lipschitz inverse.
+\item Put $h_a=|\tau_a|^{1/3}$. As center $b_a(p)$ and
+transverse frame use those obtained by setting just
+$\tau_a=0$ and solving again. They vary Lipschitzly, and
+the change from the reference in the filled construction
+is $O(h_a^3)$. In these coordinates, with $s$ the angular
+distance to the center, put $l=s+h_a$. On unfilled ends
+there is a uniform conical estimate with a fixed positive
+power as in Section~\ref{ends}. The filled ends have scaled
+smooth geometry at scale $l$, with $s\ge c h_a$, and area
+$O(t^7)$ for $s\le t$, $t\ge h_a$. Their limits at the
+scale $h_a$ and at intermediate scales $h_a\ll s\ll1$
+are the normalized leaf of the prescribed sign and the cone
+respectively. A change in parameters of size $d$ moves
+the link near such a point by at most $C d l^{-2}$ if
+$d\le c l^3$, and $C d^{1/3}$ in general. Use $l=1$ away
+from the ends, with bounded interpolation.
+\item For fixed signs the area difference is
+\[
+     A(p)=|L(p)|-|L|
+        =\Phi\big(\xi,(Q_a(-\log h_a))_{a\in P}\big).
+\]
+Here $\Phi$ is analytic and each $Q_a$ is Banach valued
+and holomorphic in $\Re z>A_0+C\sqrt{|\Im z|}$, tends
+to zero on the positive real axis and has complete expansions
+in $e^{-\lambda z}$ times polynomials in $z$, on one common
+domain as in \cite[Theorem 1.1]{grad}. Use zero for a missing
+argument at $h_a=0$. No ordering of the positive lengths
+is imposed.
+\end{enumerate}
+
+
+Apply \cite[Theorem 1.1]{grad} on each nonempty face of
+positive lengths. In the remaining analytic case the
+finite-dimensional analytic gradient inequality suffices.
+The bound by $G$ with the smallest of the finitely many
+positive exponent gains holds on every face, since
+each positive power of a logarithm dominates products
+of fixed powers of subsequent logarithms. By first variation,
+\begin{equation}\label{first}
+              G(|A|)\le C|\nabla_{\xi,h} A|\le C'|f(p)| .
+\end{equation}
+The gradient uses just the active lengths. Velocities on the
+curvature support are bounded in the signed variables and
+$d\tau_a/dh_a=\pm 3h_a^2$. At unfilled ends the boundary
+terms tend to zero by bounded velocity and cross-sectional
+area $O(s^6)$. These are variations on the fixed face.
+Near zero $G$ is increasing and doubling, $G(x)=o(\sqrt{x})$
+and
+\begin{equation}\label{primitive}
+            \Lambda(x)=\int_0^x\frac{du}{G(u)}
+                           =\eta^{-1} L_m(x)^{-\eta}.
+\end{equation}
+
+\subsection*{The uniform local comparison}
+
+We specify the transfer used with \cite[Section 2]{move}
+and \cite[Section 4]{U}. Use Euclidean coordinates $(X,y)$
+in a sector with $y$ along the current unfilled ray, taking
+heights on compact positive intervals. Put $R=|X|$ and
+$T_0=C\times\R$. Let $F(X)$ be constant $\la$ on
+\[
+             T_\la=|\la|^{1/3}H_{\op{sgn}\la}\times\R
+             \quad (\la\ne0),\qquad F|_{T_0}=0.
+\]
+With orientation chosen accordingly the expansion and
+foliation give
+\[
+ |F|\asymp R^2\dist(\,\cdot\,,T_0),\qquad
+ F(r\theta+u\nu_C)=r^2u(1+o(1))
+                   \quad\text{as }|u|/r\to0.
+\]
+The first relation away from the cone follows by homogeneity
+and compactness on the transverse sphere.
+
+On the actual support in balls centered on the axis write
+$A_b=\sup_{B_b}|F-\la|$. Given $\epsilon>0$, one has
+\begin{equation}\label{nc}
+ A_{b/2}\le C\sup_{B_b\cap\{R\ge c_\epsilon b\}}|F-\la|
+          +\epsilon A_b
+ \qquad \text{if}\quad A_b+|\la|\le c'_\epsilon b^3 .
+\end{equation}
+Indeed dilate to $b=1$, dividing the parameters by $b^3$.
+Use \cite[Remark 1.2, Definition 4.1 and Theorem 4.4]{ESz}
+for the actual stationary integral varifold, with interior
+ratio $1/2$ and exponent $-2$. Their distance is trapping
+between leaves, equal to $A_1$ up to the fixed normalization
+of the constant eigenfunction. First choose the small error
+coefficient in that theorem, then the exterior radius, then
+the threshold on $A_1+|\la|$. On the prescribed exterior,
+use twice as large an exterior region for the supremum
+by halving the cutoff radius. The levels between $\la\pm A_1$
+are then small scaled graphs. Their normal speed in the
+signed parameter is bounded by $C R^{-2}$ by the leaf
+expansion and dilation field, including the limit across zero.
+Hence exterior discrepancy $B$ puts the points between normal
+graphs of heights $\pm C B R^{-2}$ over $T_\la$, precisely
+the exterior test required there. The speed constant is
+independent of the exterior cutoff after decreasing the
+threshold. This proves \eqref{nc}.
+
+
+For clarity, here is the transfer consequence. Compare to
+unfilled radial extensions $S_i$ with uniform power $\beta>0$,
+minimal in the sector, and put $\Delta_i=\dist(\,\cdot\,,S_i)$.
+Assume convergence on the exterior regular patches to the same
+limit, as in a sequence of visits tending to $K$.
+For a sequence $B_i\to0$ of positive numbers one has
+\begin{equation}\label{gain}
+        R^{2+\nu}\Delta_i\le C B_i
+          \quad\Longrightarrow\quad R^2\Delta_i\le C' B_i
+\end{equation}
+on smaller sectors and height intervals. This is
+\cite[Lemma 2.1]{move}, using \eqref{nc} at reference zero.
+If in addition the exterior normal differences divided by
+$B_i$ converge to a homogeneous variation of degree one
+with angular trace $c\ne0$, then at every height $y_i\to y_0$
+in the interior, dilation about $(0,y_i)$ by the inverse of
+$B_i^{1/3}$ gives convergence to $T_{cy_0^3}$.
+
+Indeed the barrier in \cite[Section 2]{move} gives convergence
+of the transverse graph differences multiplied by $r^2/B_i$
+down to any fixed multiple of $b_i=B_i^\rho$ with
+$1/(3+\beta)<\rho<1/3$. The limiting value at the axis
+is $cy_0^3$ since $s\sim r/y_0$ and the normal variation
+is the angular one multiplied by the ambient radius.
+In $B_{16 b_i}(0,y_i)$ one has $|F|=O(B_i)$ by \eqref{gain}
+and $b_i^{3+\beta}=o(B_i)$. On each fixed exterior portion
+$F/B_i\to cy_0^3$ uniformly. Apply \eqref{nc} with
+$\la=B_i cy_0^3$, using $B_i/b_i^3\to0$ and then sending
+$\epsilon$ to zero. Thus the rescaled support lies in
+$F=cy_0^3+o(1)$ on compact sets. Its limit cannot be empty.
+If the distance from the center to the support is much
+larger than $B_i^{1/3}$, it is still at most $2 b_i$ by
+the exterior graph. Dilate first by its inverse to get
+a limit in the cylinder touching radius one and avoiding
+the unit ball, impossible by constancy. Constancy on
+the leaf and perimeter convergence now give the claimed
+smooth limit on compact sets. At any larger shrinking
+scale \eqref{gain} gives cylindrical containment, hence
+cylindrical convergence whenever the limit is nonempty.
+This last assertion needs no trace hypothesis.
+
+All arguments use the true minimal equation on the sector.
+In particular on undoing a single smoothing of the comparison
+there is no residual collar forcing, since the cancellation
+in \cite{fill} holds at the new parameters as well.
+
+
+\subsection*{The fit and the recurrence}
+
+On close visits of $V_j$ to $K$ in $|\log|z||<4H$ choose
+$p_j$ by matching $\ell$ on the unit sphere. Put
+$b_{j,a}=b_a(p_j)$ and for $0<\nu<1/4$ define
+\[
+ e_j=|f(p_j)|+
+ \sup_{\substack{z\in V_j\\|\log|z||\le H}}
+       l(z/|z|,p_j)^{2+\nu}
+             \dist_{\Sph^8}(z/|z|,L(p_j)).
+\]
+By \eqref{first} and the preceding verification all hypotheses
+of \cite[Theorem 1.1]{move} are satisfied with $B=P$ in the
+notation there. Indeed the empty set of required marks
+places no restriction on a visit. In the proof an exterior
+angular limit with growth $O(s^{-2-\nu})$ is in $\mathcal V$,
+so vanishing of $\ell$ kills it without any trace test
+using actual singular points. Theorem~\ref{unique} follows.
+
+Every sufficiently late visit therefore satisfies
+\cite[Proposition 3.1]{move}, namely
+\begin{equation}\label{rec}
+ G(\delta_{j+1})\le C e_j,\qquad
+ e_j\le \tfrac14\max(e_{j-1},e_{j+1})+C\sqrt{D_j}.
+\end{equation}
+Moreover $p_j\to0$. On the central sphere of the next
+band both fits are compared to the same surface in angular
+coordinates, using the endpoint of the first band.
+On compact measurement patches, support distance controls
+graph height by uniform smooth convergence. Thus
+\begin{equation}\label{coord}
+                  |p_j-p_{j+1}|\le C(e_j+e_{j+1})
+\end{equation}
+by the inverse measurement map.
+
+\section{Rates and singular samples}
+
+\begin{proof}[Proof of Theorem~\ref{quant}]
+On a tail beginning at $j_0$, the second estimate
+in \eqref{rec} gives
+\[
+ e_j\le C\left(2^{j_0-j}+
+              \sum_{i\ge j_0}2^{-|i-j|}\sqrt{D_i}\right).
+\]
+This follows by the discrete maximum principle on finite
+intervals with a geometric term from the right endpoint
+and then sending it to infinity. Since
+$\sum_{i\ge k}D_i\le6\delta_{k-3}$, squaring and summing,
+or convolution with a summable kernel, gives for large $j$
+\begin{equation}\label{Ltwo}
+       \sum_{i\ge j} e_i^2
+              \le C(2^{-j/2}+\delta_{\lfloor j/2\rfloor-3}).
+\end{equation}
+Here the part below $j/2$ has exponentially small tail.
+By monotonicity and the first estimate in \eqref{rec},
+\[
+       j G(\delta_{2j+1})^2
+                  \le C(2^{-j/2}+\delta_{\lfloor j/2\rfloor-3}).
+\]
+If $\delta_j=0$ on a tail the surface there is conical
+and the claims follow directly. Otherwise this first gives
+$\delta_n\le C n^{-1/2}$, so $\DD(\delta_n)\ge c\DD(1/n)$.
+Put $W_n=n\DD(1/n)^2\delta_n$. For $j=\lfloor(n-1)/2\rfloor$
+and $k=\lfloor j/2\rfloor-3$ we obtain
+\[
+                       W_n^2\le C(1+W_k),
+\]
+since $k\sim n/4$ and $\DD(1/k)\sim\DD(1/n)$.
+Induction gives a bounded sequence by choosing an initial
+bound $B$ large enough that $C(1+B)\le B^2$. This proves
+\eqref{square} using \eqref{Ltwo}.
+
+
+On $[n,2n)$ Cauchy--Schwarz and \eqref{square} give
+$\sum (e_i+\sqrt{D_i})\le C/\DD(1/n)$.
+Summing over $n=2^k j$, $k\ge0$, gives a bound by
+\[
+ C\left(\frac1{\DD(1/j)}+
+              \int_j^\infty\frac{dt}{t\DD(1/t)}\right)
+                 \le C' L_m(1/j)^{-\eta}
+\]
+by \eqref{primitive}. Now \eqref{coord} and convergence to
+zero give \eqref{sum}.
+
+By smooth convergence off $P$, singular points on the
+indicated bands must approach the specified sectors and
+their limiting directions there must be poles.
+Fix such a sector of $a$. Put $\sigma_j=|\tau_{j,a}|$ and
+let $S_j$ be the radial extension of the comparison resetting
+only $\tau_{j,a}$ to zero. In its frame, throughout a slightly
+smaller sector and with fixed height buffers remaining,
+\begin{equation}\label{reset}
+              R^{2+\nu}\dist(z,S_j)\le C(e_j+\sigma_j)
+                 \qquad(z\in V_j).
+\end{equation}
+Indeed $R\asymp s$ here and the distance to the unfilled
+comparison is at most $R$. This suffices if
+$R\le C_0\sigma_j^{1/3}$. Otherwise compare at a nearest
+point of the filled fit when its distance is less than
+a small fraction of $R$. Its radius is comparable to $R$
+and the motion estimate costs at most $C\sigma_j R^{-2}$
+if $C_0$ was large. If farther, $e_j$ already controls
+$R^{3+\nu}$ up to constants. Height factors in these
+comparisons stay bounded above and away from zero.
+
+Suppose $\sigma_j/e_j\to\infty$ through bands with a singular
+point there, allowing $e_j=0<\sigma_j$. Use \eqref{gain}
+with $B_j=\sigma_j$ and pass to a common sign. On compact
+exterior patches the difference from the filled comparison
+is $o(\sigma_j)$ in height, also in fixed smaller smooth norms
+by interior subtraction of the minimal equations. The filled
+and reset comparisons divided in difference by $\sigma_j$
+converge to the homogeneous extension of the signed derivative
+in $\tau_a$ at zero, by the $C^1$ property. The trace is
+therefore $+1$ or $-1$. At the height of the sample the
+transfer above gives a smooth leaf at scale $\sigma_j^{1/3}$.
+This excludes a singular point at bounded distance in
+these units. At unbounded distance use the actual transverse
+radius as scale. The limit contains a point at transverse
+distance one and is the cylinder, regular at that point.
+Either alternative contradicts regular convergence.
+This proves $\sigma_j\le C e_j$ on the sampled bands.
+
+Use \eqref{gain} again, now with $B_j=e_j$ on such bands.
+A singular point at $R\gg e_j^{1/3}$ is impossible by the
+same cylindrical argument. When $e_j=\sigma_j=0$ the support
+is contained in the unfilled comparison, which is smooth
+off its axis in the sector. Constancy and regularity again
+give the claim. This proves \eqref{sample}.
+\end{proof}
+
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{joint} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/singular-set-R9.pdf}{\emph{The singular set of an area minimizing hypersurface in nine dimensions}}, research draft, December 2026.
+\bibitem{U} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/sampled.pdf}{\emph{Uniqueness at a cone with singular rays}}, research draft, December 2026.
+\bibitem{one} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/static-one.pdf}{\emph{A static reduction with one free pole}}, research draft, December 2026.
+\bibitem{fill} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/independent-fillings.pdf}{\emph{Combining independent fillings on a singular link}}, research draft, December 2026.
+\bibitem{grad} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/multiscale-gradient.pdf}{\emph{A gradient inequality for independent lengths and a uniqueness criterion at a singular cone}}, research draft, December 2026.
+\bibitem{move} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/moving-comparison.pdf}{\emph{An annular comparison with a family of partially filled links}}, research draft, December 2026.
+\bibitem{ES}
+N. Edelen and L. Spolaor,
+\href{https://arxiv.org/abs/1910.00441}{Regularity of minimal surfaces near quadratic cones}.
+\bibitem{ESz}
+N. Edelen and G. Sz\'ekelyhidi,
+\href{https://arxiv.org/abs/2301.05967}{A Liouville-type theorem for cylindrical cones}.
+\bibitem{Simon}
+L. Simon,
+\href{https://doi.org/10.2307/2006981}{Asymptotics for a class of non-linear
+evolution equations, with applications to geometric problems},
+Ann. of Math. \textbf{118} (1983), 525--571.
+\end{thebibliography}
+\end{document}

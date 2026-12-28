@@ -1,0 +1,443 @@
+% Compile with pdflatex until references stabilize (three passes from a clean directory). All references are included below.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{22,55,97}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+  pdfauthor={Aria Halavati, Zachary Lihn and Luca Spolaor},pdftitle={A logarithmic gradient inequality with one vanishing length}]{hyperref}
+\setlength{\textwidth}{34pc}
+\setlength{\textheight}{55pc}
+\calclayout
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sing}{\operatorname{sing}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\jac}{\mathcal J}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cyl}{\mathcal C}
+\date{28 December 2026}
+
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\ran}{\operatorname{ran}}
+
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cl}{\mathcal C}
+\title[One vanishing length]{A logarithmic gradient inequality with one vanishing length}
+\author{Aria Halavati}
+\author{Zachary Lihn}
+\author{Luca Spolaor}
+\thanks{AI-assisted research draft. The arguments await independent verification.
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/main/uniqueness}{Companion papers and sources}.}
+\begin{document}
+\begin{abstract}
+We consider a real function of a small positive parameter and
+finitely many regular variables. We assume a uniform holomorphic
+expansion in real powers of the parameter with polynomial
+logarithms on a quadratic domain in its logarithm. We prove a
+gradient inequality with integrable reciprocal and no assumption
+on the critical set of the limiting analytic function.
+The proof uses Weierstrass preparation twice, with different
+relative sizes of the auxiliary parameters. This is a scalar
+reduction for a possible moving-cap argument at an exceptional
+point. The existence of the geometric family and the estimates
+comparing it to a minimizing boundary are separate questions.
+\end{abstract}
+\maketitle
+
+\section{A single small variable}
+Write $h=e^{-z}$ for $z$ large and positive. Let $y$ be in a
+neighborhood of $0\in\R^m$. We use the open sets
+\[
+       \mathcal Q_{A,B}=\{z:\Re z>A+B\sqrt{|\Im z|}\},
+                    \qquad A,B>0.
+\]
+Increasing $A,B$ and decreasing all fixed neighborhoods will be
+allowed. We assume that $F(h,y)$, viewed as a function of $z,y$,
+is holomorphic on one such domain times a fixed complex polydisc
+and real for real arguments. Its expansion has the form
+\begin{equation}\label{exp}
+ F(h,y)=F_0(y)+\sum_{0<\lambda<L}
+             e^{-\lambda z} P_\lambda(z,y)+O_L(e^{-L\Re z}).
+\end{equation}
+Here $P_\lambda$ is a polynomial in $z$ with holomorphic
+coefficients in $y$, the positive indices are locally finite
+in $[0,\infty)$, and $L>0$ is arbitrary off this index set.
+The estimates are uniform, with a common domain for all $L$,
+on a smaller polydisc. We require no growth estimate on the
+constants as $L$ increases.
+
+\begin{theorem}\label{main}
+Suppose \eqref{exp} holds and $F_0(0)=0$. There exist
+$\delta,c>0$ such that near $(0,0)$, with $h>0$ and $F\ne0$,
+\begin{equation}\label{kl}
+    |\nabla_{h,y}F|\ \ge\
+       c|F|\big(\log(1/|F|)\big)^{1+\delta}.
+\end{equation}
+\end{theorem}
+
+The reciprocal of the right hand side is integrable at zero.
+A power gradient inequality can fail. For
+$F=h^2(1-zy)$, take $y=2/(2z-1)$. Then $F_h=0$,
+$|F|=h^2/(2z-1)$ and $|F_y|=h^2 z$.
+This gives no fixed power improvement over $|F|$.
+
+Only one length is treated. Coefficients, critical points and
+critical values in the $y$ variables need not be isolated.
+The proof uses the ordinary finite-dimensional analytic gradient
+inequality \cite{lo}, and real polynomial elimination \cite{rcf}.
+We give the preparation and selection arguments because the
+logarithms in \eqref{exp} complicate a direct appeal to
+results for log-free expansions.
+
+\section{The two parameter orders}\label{algebra}
+We work also with Banach-valued functions. In applications the
+Banach space consists of holomorphic functions of the regular
+variables bounded on a smaller polydisc. Conjugation preserves
+reality for the operations applied to real data.
+
+\subsection*{One variable}
+Put $\alpha=1/z$. Allow real exponents of $h$ bounded below and
+locally finite, and at each exponent a convergent meromorphic
+germ of $\alpha$ with a finite pole. Take integral powers of
+$\alpha$ for now. Call this class $\cl$. Use the remainder
+convention of \eqref{exp} at all cutoffs off the support, also
+below the support. Coefficients are defined on a common punctured
+disc in $\alpha$. The class includes $F$, its regular partial
+derivatives and $F_h$. For $F_h$ apply $-e^z\partial_z$ on a
+smaller domain by Cauchy. A power of $|z|$ costs arbitrarily
+little in exponential order on a quadratic domain.
+
+A zero expansion implies the zero germ. Indeed put
+$z=A'+w+B'\sqrt{1+w}$ for $\Re w\ge0$. With $B'$ large
+depending on $B$ and then $A'$ sufficiently large this map
+takes the closed half-plane into $\mathcal Q_{A,B}$, since
+$\Re\sqrt{1+w}\ge\sqrt{|\Im w|/2}$ and
+$|\Im\sqrt{1+w}|\le\sqrt{|\Im w|/2}$. The pullback of a function
+with zero expansion, times $e^{Lw}$, is bounded for each $L>0$.
+Its bound on the imaginary axis is independent of $L$. The
+maximum principle for bounded holomorphic functions on the
+half-plane, applied to scalar functionals, gives that bound
+throughout. Let $L\to\infty$. A first nonzero term is detected
+already on the real axis, so expansions are unique.
+
+Every nonzero element can therefore be divided by a positive
+monomial $h^a\alpha^j$ so that the quotient has a nonzero
+limit. Call this normalization. Limits here and below are
+in Banach norm on the real parameters in the stated order.
+Normalized elements also converge on smaller complex domains.
+Sums, products and analytic maps at the limits of finite-limit
+elements are allowed. Indeed retain the full coefficient at
+$h^0$, which for a finite-limit element is analytic at
+$\alpha=0$, and Taylor expand in the positive-order tail.
+The tail has a positive exponential gain so only finitely many
+Taylor terms contribute at any prescribed order. The monoid
+generated by a locally finite positive support is locally
+finite. Derivatives of the analytic map at the retained
+coefficient are defined on a common smaller disc. The argument
+applies to bounded multilinear operations and analytic maps
+between Banach spaces.
+
+\subsection*{A slow auxiliary variable}
+Adjoin a positive variable $\beta\to0$ with
+$\alpha=o(\beta^n)$ for every $n>0$. Use the same expansion
+in $h$ on domains
+\begin{equation}\label{betadom}
+   z\in\mathcal Q_{A,B},\qquad 0<|\beta|<r,\qquad
+                   |\alpha|<c|\beta|^M
+\end{equation}
+for positive constants and positive integral $M$. At each
+exponential order allow a coefficient
+\[
+        \alpha^i\beta^j U(\alpha/\beta^M,\beta)
+\]
+with integral shifts and $U$ holomorphic on the fixed bidisc.
+These conventions include convergent analytic dependence on
+$\beta$ in the original Banach norm. Remainders are uniform
+on \eqref{betadom}. After shrinking domains an arbitrary fixed
+power of $|\beta|^{-1}$ costs at most a polynomial in $|z|$.
+
+To normalize a nonzero coefficient first take the lowest power
+of the first argument of $U$, then the lowest power of $\beta$
+in its coefficient. Factoring these powers can leave a pole in
+$\beta$ on the tail. Increasing $M$ by more than that pole
+order absorbs it, leaving a holomorphic unit in the sense of a
+nonzero constant term. Thus the first nonzero coefficient gives
+normalization by $h^a\alpha^i\beta^j$. All subsequent coefficients
+still have the stated form on a common smaller bidisc. For a
+finite-limit element the coefficient at $h^0$ can be taken
+holomorphic in the two displayed arguments, since a positive
+power of $\alpha$ also absorbs any fixed negative shift in
+$\beta$ after increasing $M$. The Taylor argument above now
+gives closure under analytic maps. If every coefficient
+vanishes, fix $\beta\ne0$ small, apply the one-variable
+half-plane argument on a later domain and use holomorphic
+continuation. Thus zero expansions again give zero germs.
+For every sufficiently small fixed positive $\beta$, specialization
+gives an element of $\cl$. For a finite-limit element the
+specialized limit tends to the original limit as $\beta\to0$.
+
+\subsection*{Two very small auxiliary variables}
+In a different extension adjoin $r>0$ with $r=o(h^n)$ for every
+$n>0$, and then $q>0$ with $q=o(r^n)$ for every $n>0$. We
+explain one adjunction, using the same rule for each. Write $t$
+for the new variable, much smaller than all positive monomials
+already present. Allow functions
+\begin{equation}\label{adj}
+        m\,t^j U(t/\sigma)
+\end{equation}
+where $m,\sigma$ are old monomials, $j$ is an integer, and
+$U$ is an old finite-limit element with values in bounded
+holomorphic functions on a fixed disc. Dependence of $U$ on
+the old variables is understood. In the second adjunction,
+old monomials include integral powers of $r$.
+
+Take the first Taylor coefficient of $U$ that is a nonzero
+old germ. If all are zero, the identity theorem on the common
+connected domain makes $U$ vanish. The initial zero coefficients
+can be removed by bounded Taylor division on a smaller disc.
+Factor the leading old monomial $m_0$ of the new constant term.
+Any cost $m_0^{-1}$ on the Taylor tail is absorbed by replacing
+$\sigma$ by $\sigma'$ with $\sigma'/\sigma$ and
+$\sigma'/(\sigma m_0)$ tending to zero. This uses bounded
+holomorphic evaluation with argument
+$(\sigma'/\sigma)(t/\sigma')$. Thus normalization again exists.
+A finite-limit expression can itself be written as $U(t/\sigma)$
+after a decrease of $\sigma$. Indeed a positive leading power
+of $t$ absorbs any old monomial by this decrease. A common
+smaller $\sigma$ works for finitely many expressions. In
+particular, to add two arbitrary elements first divide both
+by the larger leading monomial. Add the resulting finite-limit
+expressions on this common scale before normalizing again. This
+proves the algebra assertions and closure under analytic maps
+by applying the old rule to analytic functions on the disc.
+In particular one may freely introduce ordinary bounded
+holomorphic variables in this argument. Specialization now
+means taking $h$ sufficiently small, then $r$ sufficiently small
+depending on $h$, then $q$ sufficiently small depending on
+both. In this order the signs of real nonzero scalar germs are
+their leading signs, and finite-limit elements are arbitrarily
+close to their stated limits.
+
+In both constructions the same signs and limits hold on every
+sequence with the prescribed little-oh relations. All
+normalizations and analytic operations just described commute
+with passing to smaller polydiscs in any remaining regular
+variables. The use of germs permits shrinking domains at each
+of finitely many such operations.
+
+\section{Selection in the regular variables}
+
+For the one-variable selection at the end of the argument,
+allow also convergent Laurent expansions in $\alpha^{1/p}$
+for a fixed positive integer $p$. Use the union over $p$ of
+these classes, denoted by $\cl_*$. The preceding one-variable
+arguments still apply. A nonzero scalar germ has an inverse by
+normalization. Positive scalar germs have all rational powers,
+by the same argument using analytic powers at a nonzero limit.
+
+\begin{lemma}\label{root}
+Every monic polynomial over the complex scalar field $\cl_*$
+splits over that field. Its real roots for all sufficiently
+large real $z$ can be listed by finitely many real germs.
+If $a\in\cl_*$ is bounded on the positive real axis, then
+$a'(z)=o(1/z)$ there.
+\end{lemma}
+\begin{proof}
+Use induction on the degree $k$. Translate the polynomial to
+eliminate the degree $k-1$ term. For each nonzero coefficient
+of degree $i<k$, take the $(k-i)$-th root of its positive
+leading monomial. If there is none, the conclusion is immediate.
+Otherwise divide the root variable by the largest of these
+scales, making the rescaled polynomial monic. The new
+coefficients have finite limits, at least one nonleading limit
+is nonzero, and the translated degree $k-1$ coefficient is zero.
+The limiting polynomial has at least two distinct roots. Factor
+into coprime nonconstant monic factors, and lift the
+factorization analytically in the coefficients by the implicit
+function theorem. Its linearization is invertible by coprimality.
+Apply induction and undo both changes. Reality and order are
+decided by eventual signs of imaginary parts and of differences
+of real roots. Finally a bounded germ tends to a limit on
+smaller quadratic domains. Discs of radius $z/2$ about large
+positive $z$ lie there, giving the derivative assertion by Cauchy.
+\end{proof}
+
+\begin{lemma}\label{selection}
+Consider a finite list of sign conditions, allowing equalities,
+on real functions analytic in regular variables $y$ near
+$y_*$ and belonging to one of the two extensions of
+Section~\ref{algebra} in the bounded holomorphic norm there.
+Suppose the conditions hold at a sequence $y_i\to y_*$
+with parameter sequences in the stated order.
+\begin{enumerate}
+\item In the slow extension, for every sufficiently small
+fixed positive $\beta$ there are bounded real germs $y(z)$
+in $\cl_*$ satisfying the conditions for all large real $z$.
+\item In the very small extension, for all sufficiently small
+$h$, all sufficiently small $r$ depending on $h$, and all
+sufficiently small $q$ depending on both, there are real
+witnesses $y$.
+\end{enumerate}
+In both cases the witnesses may be required to stay in any
+prescribed neighborhood of $y_*$, with thresholds depending
+on that neighborhood.
+\end{lemma}
+\begin{proof}
+Translate $y_*$ to zero. Induct on the number of regular
+variables. The case of none is the sign rule. Drop identically
+zero germs after checking their signs. Normalize each remaining
+function by its positive monomial in the bounded holomorphic
+norm. Each limit is now an analytic function not identically
+zero. Choose a common real line where none of the limits
+vanishes identically, by avoiding the zero sets of their first
+nonzero Taylor polynomials. Use this as the last variable.
+
+On a small product neighborhood each sign reduces to that of
+a monic polynomial in the last variable times a fixed sign.
+Here are details of the parameter dependence. Take a circle
+in the last variable enclosing just the zero at the origin of
+the limiting restriction, or no zero for a unit. The same
+number of roots, counted with multiplicity, persists inside
+it for small other variables and functions close in supremum
+norm. Shrink the first polydisc to ensure this. The power sums
+of these roots are analytic maps of the input functions by the
+contour integral of the logarithmic derivative times powers
+of the last coordinate.
+Newton's formulas give the polynomial
+coefficients in the same class, with the remaining regular
+variables retained. Division leaves a unit of fixed sign, as
+one sees by evaluating at the right real endpoint of the
+circle. The construction includes polynomials of degree zero.
+
+Require the last variable to belong to a fixed open interval
+strictly inside the circle, small enough for the desired
+neighborhood. Eliminate its existential quantifier by real
+polynomial elimination on the coefficients. The resulting
+Boolean combination of polynomial signs in the coefficients
+belongs to the same class in the remaining variables. Pass to
+a subsequence with a fixed true sign pattern. Apply induction,
+restricting the smaller witnesses to the polydisc above.
+All preparation statements hold on specialization by the
+finite-limit rules, since only fixed small neighborhoods of the
+limiting functions are required. This gives the second claim.
+
+For the first claim, after fixing $\beta$ use the germs provided
+by induction. Substitution in the prepared coefficients is an
+analytic operation on bounded holomorphic functions and
+arguments strictly inside their polydisc. Include the interval
+endpoints as roots of linear polynomials. Lemma~\ref{root}
+gives ordered real roots with stable coincidences.
+Test the roots and the midpoints of the intervening intervals
+inside the required interval. All these tests have eventual
+signs, and one must work for all sufficiently large $z$ by
+the eliminated condition. This supplies the last bounded germ.
+\end{proof}
+
+\section{The gradient bound}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Work throughout near zero. Choose $a>0$ such that
+\[
+             |F-F_0|+|\nabla_y(F-F_0)|=O(h^{2a}).
+\]
+On $|F|\ge h^a$ the analytic gradient inequality for $F_0$
+gives a power gradient inequality for $F$ by decreasing the
+neighborhood, since $|F_0|$ and $|F|$ are comparable there.
+At a regular zero use the lower bound on the derivative by
+continuity. If $F_0$ vanishes identically this region is empty.
+
+We first claim that for some integer $N>1$ there is a
+neighborhood on which
+\begin{equation}\label{deep}
+ 0<|F|<h^N\quad\Longrightarrow\quad
+            |\nabla F|\ge |F|^{1-1/N}.
+\end{equation}
+Otherwise take failures for $N=n^2$ tending to the origin,
+and put $q=|F|$, $r=q^{1/n}$. Then $r=o(h^k)$ and $q=o(r^k)$
+for each fixed $k$. The conditions
+\[
+            F^2=q^2,\qquad r^2|\nabla_yF|^2<q^2
+\]
+hold since $r<q^{1/n^2}$. By Lemma~\ref{selection} they
+hold somewhere in a fixed small ball for fixed small $h,r>0$
+and arbitrarily small $q$. Accumulate at a point of its
+closure in the regular analytic domain. At that point the
+analytic function $F(h,\cdot)$ vanishes. Its analytic gradient
+inequality contradicts $|\nabla_y F|<q/r$ as $q\to0$.
+This proves \eqref{deep}. Increase $N$ to exceed $a$.
+
+It remains to show, for some $\delta>0$, that near the origin
+\[
+ h^N\le |F|\le h^a\quad\Longrightarrow\quad
+                      |\nabla F|\ge z^{1+\delta}|F|.
+\]
+Suppose instead there are failures for every $\delta=1/n$
+arbitrarily near the origin. Choose one for each $n$ with
+$z>e^{n^2}$ and $y\to0$. Put $\beta=z^{-1/n}$. Then
+$\beta\to0$ and $\alpha=o(\beta^k)$ for every fixed $k$.
+The two bounds on $|F|$ and the inequality
+\[
+               \beta^2\alpha^2|\nabla F|^2 < F^2
+\]
+are sign conditions in the slow extension.
+Fix a sufficiently
+small positive $\beta$ and use Lemma~\ref{selection}. The
+resulting germ $f(z)=F(e^{-z},y(z))$ is in $\cl_*$ and has
+a leading term $c_0 e^{-\lambda z} z^\gamma$,
+$c_0\ne0$, $a\le\lambda\le N$. Consequently $f'/f\to-\lambda$,
+by applying Lemma~\ref{root} to the quotient by its leading term.
+On the other hand the selected inequality gives
+\[
+       |f'/f|\le (z/\beta)(e^{-z}+|y'(z)|)=o(1),
+\]
+a contradiction. Since $\log(1/|F|)\le Nz$ on this last
+region, the three estimates prove \eqref{kl}.
+\end{proof}
+
+\begin{remark}
+The proof applies on each sign of a single filling length.
+For a reduced area, a uniform bound on variations with respect
+to this length and the regular parameters would convert
+\eqref{kl} into a lower bound on the size of the corresponding
+mean curvature. The gradient here includes the length
+derivative. A comparison estimating only the derivatives in
+the regular parameters would be insufficient.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{lo}
+P.~M.~N.~Feehan and M.~Maridakis,
+\emph{\L ojasiewicz--Simon gradient inequalities for analytic and
+Morse--Bott functions on Banach spaces}, Section 2.2, Theorem 2.2(1),
+\href{https://arxiv.org/abs/1510.03817}{arXiv:1510.03817}.
+\bibitem{rcf}
+J.~Bochnak, M.~Coste and M.-F.~Roy,
+\emph{Real Algebraic Geometry}, Springer, 1998,
+Chapter~2.
+\end{thebibliography}
+\end{document}

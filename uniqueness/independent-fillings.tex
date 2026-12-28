@@ -1,0 +1,334 @@
+% Compile with pdflatex until references stabilize (three passes from a clean directory). All references are included below.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{22,55,97}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+  pdfauthor={Aria Halavati, Zachary Lihn and Luca Spolaor},pdftitle={Combining independent fillings on a singular link}]{hyperref}
+\setlength{\textwidth}{34pc}
+\setlength{\textheight}{55pc}
+\calclayout
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sing}{\operatorname{sing}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\jac}{\mathcal J}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cyl}{\mathcal C}
+\date{28 December 2026}
+
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\ran}{\operatorname{ran}}
+
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\pa}{\partial}
+\newcommand{\op}{\operatorname}
+\title[Independent fillings]{Combining independent fillings on a singular link}
+\author{Aria Halavati}
+\author{Zachary Lihn}
+\author{Luca Spolaor}
+\thanks{AI-assisted research draft. The arguments await independent verification.
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/main/uniqueness}{Companion papers and sources}.}
+\begin{document}
+\begin{abstract}
+We construct static comparisons with independent lengths,
+using only the one-pole problem with additional regular
+forcing. A correction of the forcing, supported in disjoint
+fixed collars, cancels all joining errors. In particular
+the area is an analytic function of the bounded parameters
+and a finite list of Banach-valued functions, each depending
+on one length alone. This reduces one possible proof of
+uniqueness at a cone with singular rays to a scalar gradient
+question.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Use the geometric setting and transverse inputs of
+\cite{static}. Write $P$ for the finite set of poles of the
+minimal link $L^7\subset\Sph^8$. The two models at the poles
+are $C_{3,3}$ and $C_{4,2}$. Allow the bounded kernel of the
+link Jacobi operator to have arbitrary dimension. Take
+$\xi$ to be its regular coordinates as in \cite{U},
+$\ZZ$ the fixed compactly supported curvature space and
+$\ell_0$ the corresponding regular measurements.
+For each allowed pole $a\in B\subset P$ put
+$\tau_a=\epsilon_a h_a^3$, $\epsilon_a=\pm1$, $h_a\ge0$.
+We use the same normalization at each pole as in \cite{static}.
+A length zero means the conical point is retained.
+
+Say a function $Q(z)$ with values in a complex Banach space
+has a \emph{one-variable expansion} if it is holomorphic
+on $\Re z>A+C\sqrt{|\Im z|}$ and
+\begin{equation}\label{unary}
+              Q(z)=\sum_{0<\lambda<M}
+ e^{-\lambda z}P_\lambda(z)+O_M(e^{-M\Re z}).
+\end{equation}
+The polynomials have Banach-valued coefficients and the
+positive support is locally finite in $[0,\infty)$. All
+thresholds off the support use the same domain. Put
+$Q(+\infty)=0$.
+
+
+\begin{theorem}\label{combine}
+There is a family $L(\xi,\tau)$ satisfying the first three
+static hypotheses in \cite[Section 1]{comparison}. On each
+choice of signs its area difference from $L$ is
+\begin{equation}\label{composition}
+       F(h,\xi)=\Phi\big(\xi,(Q_a(-\log h_a))_{a\in B}\big)
+\end{equation}
+with $\Phi$ analytic near zero, $\Phi(0)=0$, and each $Q_a$
+satisfying \eqref{unary}. The first possible term of $Q_a$
+has order three with constant polynomial, opposite on the
+two sides in the same Banach space. The construction is
+uniform for all relative sizes of the positive lengths.
+\end{theorem}
+
+For example, on $h_a=c_a h^{\alpha_a}$, for fixed positive
+$\alpha_a$ and $c_a$ varying in compact positive intervals,
+one obtains a one-variable expansion after subtracting
+$F(0,\xi)$. This follows by substitution of
+$\alpha_a z-\log c_a$ and Taylor expansion of $\Phi$,
+uniformly for complex $c_a$ near the intervals. The dilation
+parameter can be chosen so $\min\alpha_a=1$. This observation
+also works on faces, omitting the zero lengths.
+
+\section{One-pole comparison with regular forcing}
+
+Choose pairwise disjoint fixed regular annuli around the
+allowed poles. Take their closures away from the supports
+of $\ZZ,\ell_0$. In each annulus choose a smooth cutoff
+$\chi_a$ equal to one on its inner side and zero on its
+outer side. Let $D_a$ be a closed subannulus containing
+the transition strictly inside. Use the Banach space
+\[
+     \mathcal G=\{g\in H^k(L_{\rm reg}):
+                      \op{spt}g\subset\bigcup_a D_a\},
+                     \qquad k\ge10 ,
+\]
+with complexification understood. Fix a single system of
+charts. Use ordinary spherical normal graph coordinates on
+a neighborhood of the annuli, with all rotations and
+transverse cone charts of \cite{static} starting strictly
+farther in. Use these end charts at every allowed pole from
+the start. The scalar curvature equation, including the
+forcing, is pulled back in these fixed coordinates.
+
+For $\xi,g$ small let $N_0$ be the unfilled comparison
+with prescribed measurements $\xi$ and mean curvature
+\[
+                       g+ f_0,\qquad f_0\in\ZZ .
+\]
+For each $a$ take $N_a$ from the one-pole problem,
+with only $a$ filled, measurements $\xi$ and mean curvature
+$g+ f_a$, $f_a\in\ZZ$. These objects depend on $\xi,g$.
+In addition $N_a$ depends on $h_a$ and its sign. At
+$h_a=0$ it equals $N_0$. Write $u_0,u_a$ for the respective
+graph functions on the chosen annuli.
+
+\begin{lemma}\label{force}
+The maps $N_0,f_0$ in the unfilled charts are analytic.
+The differences $u_a-u_0$ in $H^{k+2}$ on the annuli and
+$|N_a|-|N_0|$ have one-variable expansions in the norm of
+bounded holomorphic functions on a fixed ball in $(\xi,g)$,
+with the leading-order property of Theorem~\ref{combine}.
+So do the corresponding area differences restricted to the
+region outside the inner boundary of the annulus at $a$.
+\end{lemma}
+\begin{proof}
+We specify the uniformity needed in applying \cite{static}.
+The regular analytic inverse has an additional linear input
+in $H^k$ on the body, and gives a bounded holomorphic graph
+in the $H^{k+2}$ chart on a fixed ball by the same implicit
+function theorem. The reference family is exactly minimal
+near the poles. On smaller end neighborhoods the higher
+derivative bounds are uniform by interior estimates there.
+All operators for the one-pole construction still have
+small operator norm difference from the starting operators.
+The preliminary graph errors are unchanged because $g$ is
+included in the equation on the body. The two fixed-inverse
+proofs, contraction, and complex path variation in
+\cite[Sections 2--3]{static} use only the indicated
+$H^{k+2},H^k$ bounds on this compact part. The path varies
+strictly inside the region with zero forcing.
+
+For the real expansion, the spatial coefficients at $a$
+are obtained by inversion on a far end where the regular
+parameters enter only through uniformly bounded background
+solutions. At each order the body operations are finite
+Taylor operations in $H^{k+2}\to H^k$, with a bounded
+linear inverse in the other direction. In particular $g$
+is never evaluated under a moving change of coordinates.
+The differentiated matching estimates use spatial derivatives
+on the deformed end only. They differentiate in length on
+the body at fixed coordinates. Hence all remainder estimates
+are uniform on the fixed ball, and the same half-plane
+argument as in \cite[Section 4]{static} applies there in
+Banach norm. For area, first variation pairs the body
+velocity with $g+f_a$. The order-three coefficient of
+that velocity for $\pa_z$ is $-3\epsilon_a$ times the
+exterior response to trace one. Thus integration preserves
+the asserted leading-order property. Area outside the
+replaced region is an analytic function of the regular
+chart data there, including on other conical ends by
+the scaled regular estimates of \cite{U}. Restricting
+the parametrization at the fixed annulus creates no moving
+boundary in these coordinates.
+\end{proof}
+
+\section{Cancellation on the annuli}
+\begin{proof}[Proof of Theorem~\ref{combine}]
+Use $N_0$ on the outside, $N_a$ on the inside of the
+annulus for $a$, and on that annulus use the graph
+\[
+                       u_0+\chi_a(u_a-u_0).
+\]
+This defines an embedded link for small parameters. Denote
+the scalar curvature operator on the annulus by $\calM_a$.
+The extra error there is
+\[
+ E_a=\calM_a(u_0+\chi_a(u_a-u_0))-\calM_a(u_0).
+\]
+It vanishes off $D_a$ since the two initial graphs have
+the same curvature there. In fact their scalar curvatures
+agree everywhere on that annulus. Extend the error by
+zero. In forming this operation on arbitrary nearby Banach
+inputs, first multiply by a smooth cutoff supported inside
+$D_a$ equal to one near the transition. This gives a bounded
+analytic construction into $\mathcal G$ which agrees on
+the actual data.
+
+Let $Q_a$ consist of the annular graph difference at $a$,
+the total area difference and the area difference outside
+its inner boundary, all from Lemma~\ref{force}. Evaluation
+of these Banach inputs at $(\xi,g)$ strictly inside the
+ball is jointly analytic by the Cauchy estimates. Thus $E_a$
+is analytic in $\xi,g,Q_a$, and vanishes identically at
+$Q_a=0$. Solve
+\begin{equation}\label{forcing}
+                     g+\sum_{a\in B} E_a=0 .
+\end{equation}
+The derivative in $g$ is the identity at zero inputs.
+There is a unique small solution analytic in $\xi$ and
+all the $Q_a$. In particular $g$ is small independently
+of the ratios of the lengths. The resulting mean curvature
+is exactly $f_0(\xi,g)$ in $\ZZ$ since all other terms cancel
+in \eqref{forcing}, and $f_a$ has support outside the
+region taken from $N_a$. The area is $|N_0|$ plus the
+sum over $a$ of the differences on the inner regions and
+the changes on the interpolated annuli. The first differences
+are the total differences minus the indicated exterior
+differences. The other changes are analytic functions of
+the annular data by the regular area formula. This proves
+\eqref{composition}.
+
+We detail the parameter estimates. Differentiating the
+expansions on a smaller common domain by Cauchy shows
+that the maps $Q_a$ are $C^1$ in $\tau_a$ across zero.
+Thus the same holds for $g$ and the regular body graphs.
+For compact portions inside an annulus use the one-pole
+statement with the same forcing, and for interior regular
+patches bootstrap in space after curvature cancellation.
+On the fixed normal graph portions the final equation has
+smooth prescribed right side in $\ZZ$. In particular first
+parameter differences there satisfy linear elliptic
+equations with uniform interior bounds, obtained by
+integrating the graph derivative on the segment.
+This gives $C^1$ dependence also in higher local norms.
+At the origin the $\tau_a$ derivative has trace one at $a$
+and zero at every other pole. The derivative through $g$
+at zero lengths belongs to the regular chart. At zero lengths
+$g=0$ identically in $\xi$, so the $\xi$ derivatives
+span the bounded kernel. Differentiating the curvature
+condition now gives exactly the space required in
+\cite[Section 1]{comparison}.
+
+At $a$ the center and frame are those of $N_0(\xi,g)$.
+They change by $O(|\tau_a|)$ on setting this length to
+zero and solving again. This is negligible at scale $h_a$.
+The estimates for the one-pole geometry and support motion
+are uniform in $g$. Indeed a derivative in a unit direction
+of $g$ has bounded physical velocity by Cauchy on a fixed
+smaller ball in the construction above, including the rigid
+motion of the end. The derivative of $g$ in \eqref{forcing}
+is bounded. Thus the support velocity estimate
+$C(s+h_a)^{-2}$ near $a$ and the bounded velocity on the
+body give both motion requirements as in \cite{static}.
+Other sectors have the same proof. This gives the first
+three hypotheses.
+\end{proof}
+
+\begin{corollary}
+The uniqueness criterion of \cite{comparison} applies with
+no required singular samples if the functions \eqref{composition}
+for $B=P$ on every face and sign choice satisfy
+\[
+              G(|F|)\le C|\nabla_{h,\xi}F|
+\]
+for a common $G$ as in that criterion. On a face use
+the derivatives in its positive lengths and in $\xi$.
+In particular a visit criterion with all the hypotheses of
+\cite{comparison} except the static data is sufficient if
+the allowed lengths on each fit, after choosing its face,
+are uniformly comparable to fixed positive powers of a
+single length, with finitely many choices of power vectors.
+\end{corollary}
+\begin{proof}
+First variation on the fixed body gives
+$|\nabla_{h,\xi}F|\le C|f_0|$ by the proved parameter
+bounds. In the stated special case substitute
+$h_a=c_a h^{\alpha_a}$ with $\min\alpha_a=1$ as above.
+All derivatives of this substitution of order one are
+uniformly bounded. Use \cite{one} with regular variables
+$\xi,c_a$ near each limiting coefficient vector. A finite
+cover of the compact coefficient ranges gives the estimate
+with the smallest of the finitely many positive logarithmic
+gains. On the empty face use \cite{U}. In \cite{comparison}
+the gradient bound is used only on the central fits in the
+density inequality, so its restriction to these ranges on
+the fits suffices.
+\end{proof}
+
+For two independent lengths, for example, the restricted
+argument does not cover $h_2=h_1/|\log h_1|$ as
+$h_1\downarrow0$. The scalar problem for \eqref{composition}
+requires control through such intermediate regimes.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{U} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/sampled.pdf}{\emph{Uniqueness at a cone with singular rays}}, research draft, December 2026.
+\bibitem{static} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/static-one.pdf}{\emph{A static reduction with one free pole}}, research draft, December 2026.
+\bibitem{comparison} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/moving-comparison.pdf}{\emph{An annular comparison with a family of partially filled links}}, research draft, December 2026.
+\bibitem{one} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/single-scale-gradient.pdf}{\emph{A logarithmic gradient inequality with one vanishing length}}, research draft, December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,559 @@
+% Compile with pdflatex until references stabilize (three passes from a clean directory). All references are included below.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{22,55,97}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+  pdfauthor={Aria Halavati, Zachary Lihn and Luca Spolaor},pdftitle={An annular comparison with a family of partially filled links}]{hyperref}
+\setlength{\textwidth}{34pc}
+\setlength{\textheight}{55pc}
+\calclayout
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sing}{\operatorname{sing}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\jac}{\mathcal J}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cyl}{\mathcal C}
+\date{28 December 2026}
+
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\ran}{\operatorname{ran}}
+
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\op}{\operatorname}
+\newcommand{\A}{\mathcal A}
+\newcommand{\pa}{\partial}
+\title[Partially filled comparison links]{An annular comparison with a family\\ of partially filled links}
+\author{Aria Halavati}
+\author{Zachary Lihn}
+\author{Luca Spolaor}
+\thanks{AI-assisted research draft. The arguments await independent verification.
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/tree/main/uniqueness}{Companion papers and sources}.}
+\begin{document}
+\begin{abstract}
+We give a criterion for uniqueness of an eight-dimensional
+minimizing tangent cone in nine-space with isolated Clifford
+singularities on its link. The criterion assumes a static family
+of partial smoothings and a gradient bound with integrable
+reciprocal on its reduced area. We allow any relative sizes of
+the fillings. The error uses a weaker spatial weight at a filled
+end. To recover the actual leaf there one undoes just that
+filling in the comparison and applies a localized improvement
+of the weight. For one unmarked pole the gradient hypothesis
+follows from a uniform quadratic-domain expansion of the static
+area. We specify the geometric inputs separately.
+\end{abstract}
+\maketitle
+
+\section{Static data and the criterion}
+Use the setting of \cite{U}. A locally perimeter-minimizing
+boundary $M$ has a tangent $K$ at zero with multiplicity one
+and link $L^7\subset\Sph^8$. Its poles form a nonempty finite
+set $P$. At each pole the link is conical with model $C_{3,3}$
+or $C_{4,2}$ and error $O_*(s^{1+\beta})$ at transverse
+distance $s$ in the end coordinates of \cite{U}. The star
+indicates scaled derivatives through all fixed orders.
+Use $J=\Delta_L+|A_L|^2+7$ and the following direct consequences
+of the Fredholm description in \cite[Section 2]{U}.
+
+Let $X$ be the space of regular variations, with center and frame
+changes and a remainder of order $1+\beta'$ for a sufficiently
+small $\beta'>0$. Take a complement $\ZZ$ to $JX$ in the
+corresponding curvature space of order $-1+\beta'$, consisting
+of smooth functions supported on the regular body. Fix a subset
+$B\subset P$ where fillings are allowed. Take the space
+\[
+  \mathcal V_B=\{\psi:J\psi\in\ZZ,\quad
+      \psi\in X+\textstyle\sum_{a\in B}\R E_a\},
+\]
+where $E_a$ are cutoff solutions of $JE_a=0$ near $a$ with
+leading term $s^{-2}$. The trace $T_a$ takes the coefficient
+of this term. The trace map of $\mathcal V_B$ onto $\R^B$
+is surjective by correcting $JE_a$ modulo $\ZZ$ with $JX$.
+Its kernel is the bounded Jacobi space.
+
+Thus finitely many linear measurements $\ell$ on fixed compact
+regular patches can be chosen to give an isomorphism from
+$\mathcal V_B$ to $\R^{\dim\mathcal V_B}$. For example, use
+integrals separating a basis. Take the patches to cover also
+the support of $\ZZ$. For $0<\nu<1/2$, a solution of
+$J\psi\in\ZZ$ of order $O(s^{-2-\nu})$ has a trace at each
+pole, and zero trace gives the $X$ condition there. This follows
+by the same indicial shifts as in \cite{U}, beginning between
+$-3$ and $-2$. No other root intervenes.
+
+\subsection*{Family hypotheses}
+Write $p=(\xi,\tau)$ for bounded-kernel coordinates and one
+signed variable $\tau_a$ per allowed pole, and
+$h_a=|\tau_a|^{1/3}$, zero at all other poles.
+Suppose $L(p)$ is a family on a neighborhood of zero with
+$L(0)=L$ and the following properties.
+
+\begin{enumerate}
+\item On compact regular patches the normal graphs and their
+fixed finite derivatives are $C^1$ in $p$ across all faces.
+The derivative at zero parametrizes $\mathcal V_B$ with
+$T_a(\partial_p L(0)\dot p)=\dot\tau_a$. The mean curvature
+is supported on the body, in a transported copy of $\ZZ$
+with uniformly smooth bases converging to the original basis.
+Write $f(p)$ for its coefficients in those bases. The
+measurements of the graphs therefore give local coordinates
+by the inverse function theorem, with uniformly Lipschitz inverse.
+\item Each pole has a center and frame varying Lipschitzly in
+$p$. Use the distance $s$ to the current center in a fixed
+sector. At zero length use the uniform conical estimates
+above. At positive length the sector is smooth with uniform
+scaled geometry at scale $s+h_a$, area $O(l^7)$ for $s\le l$
+when $l\ge h_a$, and $s\ge c h_a$ on the link.
+At scale $h_a$ in this frame assume smooth single-sheet
+convergence to the normalized leaf of sign $\tau_a$, on
+compact sets. At $h_a\ll s\ll1$ assume smooth rescaled
+convergence to the model cone. These assertions refer to
+sequences $p\to0$. The corresponding limits for the radial
+extensions, at heights in compact positive intervals and
+with scales multiplied by the height, include the axial
+line. The leaf normalization is height $\pm s^{-2}$ to
+leading order at infinity. It suffices to choose as center
+and frame those of the comparison with this one length
+set to zero.
+\item For $l=s+h_a$ at a link point, a parameter change of
+size $\eta$ moves the support there by at most
+$C\eta l^{-2}$ if $\eta\le c l^3$, and by at most
+$C\eta^{1/3}$ otherwise. Use the same assertion for
+the reverse comparison. Off the sectors take $l=1$.
+\item Write $A(p)=|L(p)|-|L|$. Suppose
+\begin{equation}\label{gradient}
+                   G(|A(p)|)\le C |f(p)|,
+\end{equation}
+where near zero $G(0)=0$, $G$ is increasing, $1/G$
+is integrable, $G(2x)\le C G(x)$ and $G(x)\le C\sqrt{x}$.
+\end{enumerate}
+
+For instance, when $|B|=1$ suppose the area in $(h,\xi)$
+on each side satisfies the expansion hypothesis of
+\cite{one}, with $h=|\tau|^{1/3}$. First variation gives
+$|\nabla_{h,\xi}A|\le C|f|$ by the compact support and
+the first two hypotheses, assuming the usual differentiable
+variations on each stratum with bounded motion at unfilled
+poles. Boundary terms vanish by the cross-sectional area
+bound. Then one may use
+\[
+                    G(x)=x\log(1/x)^{1+\delta},
+\]
+taking the smaller exponent and also using the analytic
+gradient inequality on the zero face.
+
+\begin{theorem}\label{main}
+Assume the above static data. Use the local nonconcentration
+and leaf transfer estimates in \cite[Section 4]{U}, including
+their uniform versions under the stated end bounds. Suppose
+on every sufficiently close visit to $K$ each pole outside
+$B$ receives a singular sample on a fixed central logarithmic
+band in its sector. Then $K$ is the unique tangent.
+The same holds for finitely many choices of $B$ and associated
+families if the choice can be made on each interval of consecutive
+visits and held fixed on it.
+\end{theorem}
+
+Here $M_t=e^t M$. Take $H$ sufficiently large compared with the
+fixed sampling width and at least one. A visit of $V_j=M_{jH}$
+means closeness on $|\log |z||<4H$, for large $j$.
+The hypothesis means that at some sufficiently small tolerance
+the required choice can always be made. If $k$ incident arcs
+give distinct marks on every close approach and $L$ has $k+1$
+poles, take one allowed pole. Indeed all singularities are in
+disjoint fixed sectors on the middle annuli of sufficiently
+close visits, by regular convergence. An incident arc meeting
+consecutive radii in this range and remaining in the band cannot
+switch sectors by continuity. In particular the assignment is
+constant on consecutive visits for arcs parametrized by radius
+there, provided their sectors are distinct.
+
+\section{A local estimate at an unfilled comparison}\label{weights}
+
+We state the form of transfer used below. Work on the cone
+over a comparison minimal near a conical end. Use local coordinates
+$(X,y)$ with $y>0$ axial height, $R=|X|$. On compact height
+intervals $R$ is comparable with angular distance to the
+center. Write $\Delta$ for distance of a point of the actual
+boundary to the comparison cone. Suppose comparison links tend
+to $L$ with the uniform end estimates, and the actual minimizing
+boundaries tend to $K$ on the annulus.
+
+\begin{lemma}\label{gain}
+If $A_i\downarrow0$ and $R^{2+\nu}\Delta\le C A_i$, then
+$R^2\Delta\le C' A_i$ on smaller height intervals and slightly
+smaller sectors.
+\end{lemma}
+
+\begin{proof}
+We recall the local zero-limit estimate from \cite[Section 4]{U}.
+On a unit interval about an axis point, let $R^2\Delta\le C E_i$,
+$E_i\to0$. If the exterior graph difference divided by $E_i$
+goes to zero on compact sets off the axis, then
+$R^2\Delta/E_i\to0$ on a smaller interval in the sector.
+The same estimate holds after a further shrinking dilation about
+an axis point, when the limiting comparison becomes the cylinder
+and the conical bounds are uniform. We recall why.
+
+The two graph heights above the cylinder differ by $O_*(E_i R^{-2})$
+outside a large multiple of $E_i^{1/3}$, by compactness at
+every intermediate scale and interior estimates on their
+difference. Indeed if graphicality failed at a sequence of
+scales much larger than $E_i^{1/3}$, rescaling there gives a
+minimizer supported on the cylinder, allowing the axis as well.
+For nonemptiness near the points in question one can use the
+approaching sequence of actual points. Constancy, minimal
+boundary compactness and smooth convergence give the single
+graph away from the axis. The graphs cover the required exterior
+by continuation from the outer patches. Equivalently project
+on a connected annulus, slightly enlarging its ends first.
+An interior edge of the image or loss of one-sheetedness would
+violate the same compactness argument.
+
+For a base radius $r$ let $w_i$ be $r^2/E_i$ times the
+difference of the two cylindrical graph heights. On
+$l_i=E_i^{p'}\le r\le r_0$, choose
+$1/(3+\beta)<p<p'<1/3$ and put $b_i=E_i^p$. One has
+\[
+ \left|(\partial_{rr}+2r^{-1}\partial_r+\partial_{yy}
+          +r^{-2}\Delta_{\Sigma})w_i\right|
+       \le C(r^{\beta-2}+E_i r^{-5}),
+\]
+where $\Sigma$ is the transverse link. This is conjugation
+of the difference equation, whose scaled coefficients err
+from the cylinder by $O(r^\beta+E_i r^{-3})$.
+Both graphs
+are minimal here. On $|y-y_0|\le c$ inside the height
+interval use the barrier
+\[
+ \sup_{r=r_0}|w_i|+
+ C\left(r_0^\beta-r^\beta+E_i(l_i^{-3}-r^{-3})
+       +l_i/r+\frac{(y-y_0)^2+r_0^2-r^2}{c^2}\right)
+\]
+for both signs, decreasing $\beta$ below one if necessary.
+The negative of the operator on the first two differences
+gives $\beta(\beta+1)r^{\beta-2}$ and $6E_i r^{-5}$.
+The remaining terms handle the boundary. Let $i\to\infty$
+and then $r_0\to0$ at $y=y_0$. This proves uniform convergence
+down to any fixed multiple of $b_i$. At radius $O(b_i)$
+the signed Hardt--Simon parameter is $O(E_i)$ and is
+$o(E_i)$ on every fixed exterior portion, since
+$b_i^{3+\beta}=o(E_i)$. Apply the nonconcentration theorem
+of \cite{ES} at scale $b_i$ with reference parameter zero,
+then let its small error coefficient go to zero.
+The leaf parameter is comparable in absolute value to
+$R^2$ times distance to the cylinder. This proves the local
+zero-limit assertion. Only nonempty limiting cylinders are
+needed when using the assertion below.
+
+Now let $d(y)$ denote distance to the endpoints of a slightly
+smaller height interval, capped at one. Suppose
+\[
+ M_i=\sup d(y)^k R^2\Delta,\qquad M_i/A_i\to\infty ,
+\]
+where $k>2\nu$ is fixed. At points attaining at least half
+this supremum write $d_i=d(y_i)$ and $R_i=|X_i|$.
+The weak bound implies
+\[
+        R_i^\nu\le C(A_i/M_i)d_i^k,\qquad R_i=o(d_i^2).
+\]
+Take a transverse and axial dilation about $(0,y_i)$ with
+length $\rho_i=c_0d_i^2$, $c_0$ sufficiently small.
+In a unit
+window the rescaled critical bound is a constant times
+\[
+      E_i=M_i/(d_i^k\rho_i^3)\le C(R_i/\rho_i)^3\to0 ,
+\]
+by $\Delta\le C R_i$ at the chosen point. The normalized
+bound on each fixed exterior part tends to zero since
+$(A_i/M_i)d_i^k \rho_i^{-\nu}\to0$. If $\rho_i\to0$ the
+actual limit has the origin in its support by the chosen point
+and is supported on the cylinder by the critical bound. The
+axis alone cannot support its mass. Thus the cylindrical
+compactness argument applies. If $\rho_i$ stays away from
+zero use regular annular convergence instead. The local
+zero-limit assertion contradicts the choice of the point.
+\end{proof}
+
+We also use the nonzero-limit assertion in the same coordinates.
+If $R^2\Delta\le C E_i$ and the normalized exterior limit is the
+angular field $\psi$ with trace $c$, then for every sequence
+of axial heights converging to $y_0>0$ in the interior the
+parameter divided by $E_i$ tends uniformly to $c y_0^3$ on
+balls of radius $8b_i$ centered there. Indeed replace $w_i$
+in the barrier by its difference from its limit, and use
+\cite{ES} with parameter $E_i c y_0^3$. For $c\ne0$ one obtains
+smooth convergence on compact sets at scale $E_i^{1/3}$ to
+$|c|^{1/3}y_0 H_{\op{sgn}c}\times\R$ by the leaf transfer
+of \cite{U}. At larger shrinking scales one has cylindrical
+convergence by the critical bound. This assertion needs only
+the trace and the exterior convergence near the one pole.
+
+\section{The recurrence}
+Use the density excess $\delta_j$ at radius $e^{-jH}$ relative
+to the density at zero and $D_j=\delta_{j-3}-\delta_{j+3}$.
+Choose the fit $p_j$ by matching $\ell$ exactly on the
+central sphere, using normal graphs over the original $L$.
+For $l=s+h_a$ in each sector, extended comparably to one
+on the body, put
+\[
+ W_p(\omega)=l^{2+\nu}\dist(\omega,L(p)),\qquad
+ e_j=|f(p_j)|+\sup_{z\in V_j,\,|\log|z||\le H}
+                W_{p_j}(z/|z|).
+\]
+At an interval endpoint use the same family on its adjacent
+outer step to define the neighboring error. That error needs
+only to be bounded. The larger annuli in the visit definition
+ensure that the fits on those steps exist.
+
+\begin{proposition}\label{rec}
+On sufficiently close visits we have
+\[
+ G(\delta_{j+1})\le C e_j,\qquad
+ e_j\le \tfrac14\max(e_{j-1},e_{j+1})+C\sqrt{D_j}.
+\]
+\end{proposition}
+\begin{proof}
+Outside $l\le C_0 e_j^{1/(3+\nu)}$, the usual compactness
+argument gives a graph over the radial comparison with relative
+scaled height $O(e_j l^{-3-\nu})$ on the smaller band of half
+the width. Here and below the scaled derivatives have the same
+bound. To justify this, take offending scales $l_i$ with
+$e_j/l_i^{3+\nu}\to0$. When the sector shrinks the limiting
+comparison off the axis is a cylinder or a smooth leaf
+product. In the latter case $h_a/l_i$ is bounded below and
+the bound controls distance also on the axis. In the former,
+a point of scale $l_i$ is away from that axis in scaled units.
+Constancy and regular convergence give one sheet as in
+Lemma~\ref{gain}. For coverage, a missing region would have
+a first failure of continuation on the connected regular
+graph from the outside. The comparison domain can be
+trimmed on slightly wider time intervals and at slightly
+smaller transverse radii for this argument. When $h_a$
+is comparable to the threshold one can discard an entire
+fixed larger core. When it is much larger, continue through
+the whole leaf. Interior estimates use the curvature bound
+$C e_j$ on the body.
+
+The discarded tubes cost $O(e_j^{7/(3+\nu)})=O(e_j^2)$
+in mass by covering each axis with balls of this radius.
+On a logarithmic shell of scale $l$, the quadratic graph cost
+is $O(e_j^2 l^{1-2\nu})$, summable. The first-order cost
+is supported on the body and is $O(e_j^2)$ by the fitted
+curvature estimate. These are the spherical normal graph
+estimates of \cite[Section 3]{U}, integrating at fixed radius.
+Monotonicity on the half-width annulus now gives
+\[
+                \delta_{j+1}\le C(|A(p_j)|+e_j^2).
+\]
+At zero error use containment and constancy on regular
+patches. The first inequality follows from \eqref{gradient}
+and the bounds on $G$.
+
+For the second, consider a contrary sequence of increasingly
+close visits, suppressing $j$ in favor of $i$. Write $p_i$
+for the central fit and $e_i>0$ for its error. Then $e_i\to0$,
+both neighboring errors are at most $4e_i$, and the density
+drop is $o(e_i^2)$. The neighboring fits differ from the
+central one by $O(e_i)$, by matching the same measurements
+on the overlap. Therefore
+\begin{equation}\label{wide}
+          W_{p_i}\le C e_i\quad\text{on }|\log|z||\le2H .
+\end{equation}
+Indeed the centers differ by $O(e_i)$ and the lengths by
+$O(e_i^{1/3})$. At a common direction with $l\gg e_i^{1/3}$,
+the local scales $l=s+h_a$ and $\widetilde l=\widetilde s+\widetilde h_a$
+are comparable. The motion estimate on the nearest comparison point
+applies when the distance is small relative to $l$.
+If the nearest point has much smaller local length, the
+distance is at least a fixed multiple of $l$ and an added
+$O(e_i^{1/3})$ suffices. For $l\lesssim e_i^{1/3}$ use the
+direct distance bound $C l$ from comparison geometry.
+
+Divide the compact graph differences and fitted curvature
+by $e_i$. As in \cite[Section 3]{U}, on a subsequence the
+limits satisfy
+\[
+     J\psi=-f_*,\qquad f_*\in\ZZ,\qquad
+     \ell(\psi)=0,\qquad |\psi|\le C s^{-2-\nu}.
+\]
+In detail the normalized differences initially solve the
+limiting equation $\psi_{tt}-8\psi_t+J\psi=-f_*$ in logarithmic
+radius. The linearized tilt is $\psi_t$ up to sign, so the
+drop forces time independence. Changes between the fixed and
+fitted graph coordinates on the sampling patches have
+differential tending to the identity. The indicial estimate
+of Section 1 gives all the traces.
+
+At every marked pole the comparison is unfilled. Apply
+Lemma~\ref{gain} with $A_i=e_i$ and then the nonzero-limit
+assertion. A nonzero trace would give regularity throughout
+the sampled sector, contrary to the mark. Thus $\psi\in
+\mathcal V_B$, and the choice of the measurements implies
+\[
+                        \psi=0,\qquad f_*=0 .
+\]
+In particular every fixed compact portion has error $o(e_i)$.
+At a marked pole the improved critical estimate on the central
+band gives this conclusion in the weak weight also, since
+the latter has the extra factor $s^\nu$.
+
+Fix one allowed pole $a$. Set $\sigma_i=|\tau_{i,a}|=h_i^3$,
+where $h_i$ denotes this one length. Replace the fit by
+$p_i^0$ obtained by setting $\tau_{i,a}$ to zero while
+leaving \emph{all other parameters} unchanged. For this
+unfilled comparison the weak error on a smaller sector is
+$O(e_i+\sigma_i)$ by \eqref{wide} and the motion estimate,
+just as in extending to the neighboring fits.
+Apply Lemma~\ref{gain} there with $A_i=e_i+\sigma_i$. All
+height intervals are shortened by fixed amounts, retaining
+an open buffer about the central band.
+
+If $\sigma_i=O(e_i)$ the critical bound for $p_i^0$ gives
+$W_{p_i}/e_i\to0$ at any sequence approaching $a$.
+Indeed for $s=O(e_i^{1/3})$ use $l=O(e_i^{1/3})$ and
+$\dist\le C l$. For $s\gg e_i^{1/3}$ the critical bound
+and the motion estimate cost $O(e_i s^{-2})$ in distance.
+This leaves the gain $s^\nu$.
+
+It remains to consider $\sigma_i/e_i\to\infty$. Pass to
+a subsequence of fixed sign. On compact subsets the actual
+graph over the unfilled comparison divided by $\sigma_i$
+now has limit
+\[
+            (\op{sgn}\tau_{i,a})\partial_{\tau_a} L(0).
+\]
+This follows by differencing the two fits and using
+$e_i/\sigma_i\to0$. Its trace at $a$ is precisely the
+indicated sign. Thus at scale $h_i$ the actual boundary
+converges to the same leaf product as the filled fit.
+At every larger shrinking scale one has convergence to the
+cylinder away from its axis. The $O(\sigma_i)$ difference
+in frames does not affect these limits.
+
+Suppose $W_{p_i}/e_i$ does not tend to zero along points of
+the central band approaching this pole. At these points let
+$l_i=s_i+h_i$. Use dilation length $l_i$ multiplied by the
+axial height of the point, centered on the fitted axis.
+The last convergences give smooth small graphs of the actual
+boundary over the filled comparison on compact regular patches
+of the limiting product. Divide their scaled heights by
+$e_i/l_i^{3+\nu}$. The denominator need not tend to zero.
+The graphs themselves tend smoothly to zero, and
+\eqref{wide} bounds the quotients on every compact regular
+patch. Both surfaces are minimal here. Thus the linear
+equations for the quotients converge to the Jacobi equation
+and give, on a subsequence, a nonzero entire Jacobi field
+on the regular product. Nonvanishing follows at the selected
+points by distance comparison.
+
+On a cylinder the limiting field is bounded by
+$C R^{-2-\nu}$, uniformly in height. The positive comparison
+$R^{-2-\nu}$ has Jacobi operator
+$-\nu(1-\nu)R^{-4-\nu}$. If the quotient has positive
+supremum after a sign choice, translate axially and rescale
+a maximizing sequence to transverse radius one, preserving
+this bound. Compactness then gives an interior maximum,
+contrary to the strict supersolution inequality.
+For a limiting leaf product the bound is
+$C(1+R)^{-2-\nu}$ with a constant depending on the limiting
+positive scale. Divide by the positive dilation Jacobi field,
+comparable with $(1+R)^{-2}$ by the leaf estimates. A positive
+supremum is approached at bounded transverse radius. Translate
+in height and apply the strong maximum principle to the
+limiting quotient. Constancy contradicts its decay as
+$R\to\infty$. This excludes both losses of the weak supremum.
+
+All poles are covered. The curvature term and the whole
+supremum are $o(e_i)$, a contradiction.
+\end{proof}
+
+\section{Summability}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Define $\Lambda(s)=\int_0^s dx/G(x)$. This is continuous
+at zero and concave. For a finite interval $[m,n]$ of visits
+use the recurrence of Proposition~\ref{rec} and the discrete
+maximum principle as in \cite[Section 5]{U}. They give
+\[
+ \sum_{j=m+l}^{n-l} e_j
+     \le C\Big(2^{-l}+\sum_{j=m}^{n}\sqrt{D_j}\Big)
+ \qquad(l\ge1).
+\]
+Indeed a sufficiently large multiple of
+$2^{m-j}+2^{j-n}+\sum_{k=m}^n 2^{-|j-k|}\sqrt{D_k}$
+is a supersolution. Whenever $j-4$ is also in the interval,
+\[
+ \Lambda(\delta_{j-3})-\Lambda(\delta_{j+3})
+       \ge\frac{D_j}{G(\delta_{j-3})}
+       \ge\frac{D_j}{C e_{j-4}},
+\]
+omitting zero drops.
+Use Young's inequality to bound
+$\sqrt{D_j}$ by $\eps e_{j-4}$ plus $C_\eps$ times this
+difference. Sum on $[m+l+4,n-l]$, absorb at small fixed
+$\eps$, and bound omitted terms individually by
+$\sqrt{\delta_{m-3}}$. The result is
+\[
+ \sum_{j=m}^{n}\sqrt{D_j}
+    \le C\big((l+4)\sqrt{\delta_{m-3}}+
+             \Lambda(\delta_{m-3})+2^{-l}\big).
+\]
+The estimate also holds for shorter intervals. This tends to
+zero uniformly in $n$ by choosing $l$ large and then $m$ large.
+
+Finally choose arbitrarily late initial visits converging to
+$K$. If their first exit times are finite, the number of
+steps to exit must tend to infinity by conicality. The mass
+difference against a fixed compactly supported smooth annular
+test over one dilation step is bounded by $C\sqrt{D_j}$
+when the moving support lies in the drop annulus, by stationarity
+and Cauchy--Schwarz as in \cite{U}. In particular on the
+central annulus $|\log|z||<H$ the rescalings at the final
+visits converge in mass measure to $K$. Any limit of a
+subsequence is conical by monotonicity, so agrees globally
+with $K$. One further dilation step still converges to $K$,
+contrary to exit. Thus the estimates apply on every finite
+remaining interval. The finite sum bound gives the Cauchy
+property on the central annulus, and conicality of all limits
+and the returning subsequence give uniqueness.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{U} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/sampled.pdf}{\emph{Uniqueness at a cone with singular rays}}, research draft, December 2026.
+\bibitem{ES}
+N.~Edelen and G.~Sz\'ekelyhidi,
+\emph{A Liouville-type theorem for cylindrical cones},
+\href{https://arxiv.org/abs/2301.05967}{arXiv:2301.05967}.
+\bibitem{one} A.~Halavati, Z.~Lihn and L.~Spolaor,
+\href{https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/uniqueness/single-scale-gradient.pdf}{\emph{A logarithmic gradient inequality with one vanishing length}}, research draft, December 2026.
+\end{thebibliography}
+\end{document}

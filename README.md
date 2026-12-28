@@ -18,7 +18,7 @@ Research draft, 27 December 2026
 >
 > **Every point of $M$ has a unique tangent cone, including every exceptional point.**
 
-Whether exceptional points occur remains open. For cones with singular rays, [§12](singular-set-R9.tex#L2619) uses Theorem 1.1 of the companion research draft *Uniqueness and approach to a cone with singular rays*. The companion proof is separate from this paper. The proofs await independent verification.
+Whether exceptional points occur remains open. For cones with singular rays, [§12](singular-set-R9.tex#L2619) uses Theorem 1.1 of the companion research draft [*Uniqueness and approach to a cone with singular rays* (PDF, 67 pages)](uniqueness/uniqueness.pdf). The collection opens with the eight-page argument. The [reading guide](uniqueness/README.md) links to the six supporting papers and all seven LaTeX sources. The proofs await independent verification.
 
 [Geometric statement (p. 1)](singular-set-R9.pdf#page=1) · [Full Theorem 1.1 (p. 2)](singular-set-R9.pdf#page=2)
 
