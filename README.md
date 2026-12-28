@@ -8,7 +8,7 @@
 
 Research draft, 27 December 2026
 
-**[Download the standalone paper (PDF, 264 pages)](singular-set-R9.pdf)** · [Linked contents (p. 15)](singular-set-R9.pdf#page=15)
+**[Download the standalone paper (PDF, 273 pages)](singular-set-R9.pdf)** · [Linked contents (p. 15)](singular-set-R9.pdf#page=15)
 
 ## Main theorem in brief
 
@@ -46,6 +46,12 @@ there, the length density of $S$ is $k/2$. Each arc extends $C^1$ to the point a
 $k+1$ singular rays. If $k=0$, isolated singularities necessarily accumulate there.
 
 For the [analytic alternative (Theorem 1.2)](singular-set-R9.pdf#page=3), stationarity suffices. The [classification at the Simons cylinder (Theorem 1.3)](singular-set-R9.pdf#page=5) identifies four possible entire models, including a quadratic family with a single singular leaf.
+
+## Infinitely many stationary links with two Clifford poles
+
+[Theorem L.1 (p. 263)](singular-set-R9.pdf#page=263) constructs an infinite family of stationary boundary cones in $\mathbb R^9$. Their links are connected and embedded, smooth except at the same two antipodal points, with unique tangent $C_{3,3}$ at each. The enclosed phase switches sides between poles. No member splits off a line.
+
+The [density estimates](singular-set-R9.pdf#page=268) distinguish infinitely many members up to rotation. The densities approach $1+15\pi/32$ from below. The index on a fixed annulus tends to infinity. [Proposition L.3 (p. 269)](singular-set-R9.pdf#page=269) also rules out stability at a fixed symmetry order under the stated geometric hypotheses. The [meridional diagram](https://lspolaor.github.io/r9/exceptional.html#cyclic-family) compares the cylinder, a schematic slice of the family and the limiting crossing.
 
 ## Stationary cones with two and six singular rays
 

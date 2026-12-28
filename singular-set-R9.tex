@@ -435,7 +435,7 @@ that scale in which it accounts for the whole singular set
 points therefore misses all \(k\) directions. If \(k=0\), the definition
 of \(S'\) itself forces isolated points to accumulate at \(x\).
 Whether $E$ can be nonempty and whether this accumulation can occur are open.
-See Appendix~\ref{ex:stationary} for two unstable stationary cones.
+See Appendices~\ref{ex:stationary} and~\ref{cyc:family} for infinitely many unstable examples.
 
 \subsection{The cylinder at infinity}\label{intro:stationary}
 One of the tools in the proof of Theorem~\ref{structure} is a
@@ -14267,6 +14267,760 @@ monotone convergence and the strict area bound give
 \]
 This contradicts \eqref{ex:cert} under the stability hypothesis and
 completes the proof of Theorem~\ref{ex:examples}.
+
+\clearpage
+\section{Infinitely many stationary cones with two Clifford rays}\label{cyc:family}
+
+
+Write $C_{3,3}=\{(u,v)\in\mathbb{H}^2:|u|=|v|\}$ and
+$\theta_*=15\pi/32$. Here $\mathbb{H}$ denotes the quaternions.
+By a phase we mean a set of locally finite perimeter up to null sets.
+We take its boundary to be the closed support of perimeter and use
+stationarity of the corresponding multiplicity-one varifold.
+We consider multiplicity-one cones over boundaries of sets in
+$\sph^8\subset\mathbb{H}^2\times\R$. The density at the vertex of the cone
+over a link $L$ is $\Theta(L)=|L|/|\sph^7|$.
+
+\begin{theorem}\label{cyc:main}
+There are closed stationary links $L_m^7\subset\sph^8$, for all
+sufficiently large integers $m$, with the following properties.
+\begin{enumerate}
+\item The links are connected and embedded, smooth except at
+$p_\pm=(0,0,\pm1)$. At both poles the tangent is uniquely
+$C_{3,3}$ with multiplicity one in the common tangent space.
+The limiting phases at the two poles are opposite.
+\item The Euclidean cones have trivial translation spine and
+\[
+ \Theta(L_m)< 1+\theta_*,
+             \qquad \lim_{m\to\infty}\Theta(L_m)=1+\theta_* .
+\]
+In particular a subsequence has pairwise distinct densities.
+\item On the regular part of the Euclidean cone in $1<|x|<2$,
+the index for compactly supported normal variations tends to infinity.
+\end{enumerate}
+\end{theorem}
+
+Figure~\ref{cyc:picture} illustrates the phase reversal.
+Thus even fixing the positions and unoriented transverse tangents
+of all the singularities allows infinitely many stationary links up
+to rotation. Section~\ref{cyc:rates} gives a quantitative density estimate.
+Section~\ref{cyc:topology} tests stability at a fixed symmetry order.
+The theorem leaves open finiteness for minimizing cones.
+
+We vary the two-pole construction of Section~\ref{ex:hopf}.
+In a quaternionic Hopf quotient each of two reflections is combined
+with a rotation by $\pi/m$ and interchanges the phases.
+The union of the two reflecting walls gives an admissible comparison.
+It cannot minimize at finite $m$ because near a crossing point
+unrestricted local comparisons are available. In the limit both
+reflections act without the rotation and force the entire crossing.
+This determines the limiting area. The main issue is regularity
+at the fixed points and identification of the tangents at the two
+poles. The two arguments use different consequences of the same
+limiting reflection symmetry.
+
+\subsection{The construction}\label{cyc:setup}
+\topic{The quotient}
+Off the poles write points as
+\[
+ (\rho u,\rho v,t),\qquad (u,v)\in\sph^7,\quad
+ t=\tanh z,\quad \rho=(\cosh z)^{-1}.
+\]
+The metric is $\rho^2(\dd z^2+g_{\sph^7})$. In the product metric
+the common left multiplication action by the unit quaternions has
+quotient
+\[
+ B=\R_z\times\sph^4(1/2),\qquad
+      a=|u|^2-|v|^2,\quad W=2\bar u v\in\mathbb{H}\simeq\mathbb{C}^2.
+\]
+We fix a real linear isometry $\mathbb{H}\simeq\mathbb{C}^2$. The coordinates
+$(a,W)$ have unit length and the sphere has one fourth the unit
+round metric. Indeed the fibers are great three-spheres and the
+differential in unit coordinates doubles lengths perpendicular to
+the fibers. In fact horizontality of a tangent pair $(\xi,\eta)$ is
+$\xi\bar u+\eta\bar v=0$. Substitution in the differential gives
+squared length $4(|\xi|^2+|\eta|^2)$. Thus lift multiplies perimeter with weight $\rho^7$
+in $B$ by $|\sph^3|$. This follows also for sets of locally finite
+perimeter by the area formula in local bundle charts, since the
+lifted conormal is horizontal.
+
+\topic{The constraints}
+For $\zeta=\exp(\pi\mathrm i/m)$ require that each of
+\[
+ J_a(a,W,z)=(-a,\zeta W,z),\qquad
+ J_z(a,W,z)=(a,\zeta W,-z)
+\]
+take a set to its complement up to null sets. The generators commute.
+Parity of word length is well defined on their group, since the
+exponent on $W$ is defined modulo $2m$. Call its even elements
+positive and its odd elements negative. The trial $\{az>0\}$ obeys
+these requirements. Its lift has boundary the union of the equator
+$D=\{t=0\}$ and the suspension $S$ of $C_{3,3}\cap\sph^7$.
+The latter has density $\theta_*$, since
+\[
+  \frac{|S|}{|\sph^7|}
+   =\frac{|\sph^3(1/\sqrt2)|^2}{|\sph^6|}
+   =\frac{15\pi}{32}.
+\]
+
+Minimize the weighted perimeter among the admissible sets in $B$.
+The trial has finite cost, and local BV compactness, a diagonal
+subsequence and lower semicontinuity give a minimizer $E_m$.
+Its perimeter is stationary for the weight. Indeed, average any
+compactly supported vector field over the finite group. The averaged
+flow preserves the constraints, and invariance of the perimeter
+varifold leaves the first variation unchanged by averaging.
+
+At every point whose stabilizer is positive, the minimizer is locally
+minimizing without constraints. Take a small ball disjoint from all
+its translates with different centers. An improving compact change
+can be averaged over the stabilizer. Convexity of total variation and
+coarea give an invariant improving level set. Copy the change on the
+other balls, complementing it for negative translates. This contradicts
+minimality. Thus the boundary is smooth there by perimeter regularity
+in dimension five. We use standard BV compactness, trace and regularity
+results as in \cite{Maggi,SimonGMT}. A smooth positive weight can be
+absorbed in the ambient metric by multiplying lengths by its fourth
+root in dimension five.
+
+A negative element multiplies $W$ by an odd power of $\zeta$ and flips
+exactly one of $a,z$. Its fixed points must therefore have $W=0$,
+$a=\pm1$ and $z=0$. In particular the trial cannot minimize, since
+it crosses at $a=z=0$, where the preceding regularity applies.
+Consequently the normalized area of the lifted boundary is
+\emph{strictly} less than $1+\theta_*$ for every $m$.
+
+\subsection{Two rigidity statements in dimension five}
+
+Use coordinates $(b,W)\in\R\times\mathbb{C}^2$ and let
+\[
+ T_m(b,W)=(-b,\zeta W),\qquad
+ \Pi=\{b=0\},\qquad Q=\Pi\cap\sph^4 .
+\]
+Call a phase signed if $T_m$ takes it to its complement. Spherical
+masses in this section refer to the unit sphere.
+
+\begin{lemma}\label{cyc:rigid}
+Fix $\Lambda<2$. For all sufficiently large $m$ the following
+statements hold.
+\begin{enumerate}
+\item A signed phase in $\sph^4$ with
+stationary perimeter varifold and perimeter at most $\Lambda|\sph^3|$
+is a hemisphere bounded by $Q$. The threshold for $m$ may depend on
+$\Lambda$.
+\item A signed conical phase in $\R^5$ minimizing Euclidean perimeter
+against compact signed changes is a half-space bounded by $\Pi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose there are counterexamples along $m_i\to\infty$. In the second
+case their angular phases also have uniformly bounded perimeter.
+Indeed, replacing the cone in the unit ball by $\{b>0\}$ costs at most
+the flat disk area plus $|\sph^4|$ at the seam. The cone perimeter
+in the ball is one fourth the angular perimeter. The cone is stationary
+by averaging under the finite group, so the angular perimeter varifold
+is stationary, as one sees by testing with angular fields times radial
+cutoffs.
+
+Let $F_i$ be the angular phases in either case. Pass to a limit $F$
+in $L^1$ and a stationary integral varifold limit $V$ of their
+perimeter varifolds by compactness \cite{Allard,SimonGMT}. The even
+powers of $T_{m_i}$ approximate every scalar circle rotation of $W$,
+so $F$ is circle invariant by continuity of the action in $L^1$.
+Reflection in $\Pi$ takes $F$ to its complement since $T_{m_i}$
+tends to this reflection. The two one-sided traces at $Q$ are binary
+and complementary almost everywhere. Thus $F$ jumps across all of
+$Q$ up to a null set.
+
+In the first case $\|V\|$ dominates the perimeter measure of $F$
+by lower semicontinuity. By rectifiability, along $Q$ its approximate
+tangent agrees with $TQ$ almost everywhere for area on $Q$. Subtracting
+the multiplicity-one equator therefore leaves a nonnegative stationary
+integral varifold. Any nonzero such three-varifold on $\sph^4$ has
+mass at least $|\sph^3|$. Indeed its Euclidean cone is stationary,
+also at zero by a cutoff. At almost every nonzero point its density is
+at least one, so by monotonicity its density at infinity is at least
+one. That density is the angular mass divided by $|\sph^3|$.
+The upper bound $\Lambda<2$ leaves only the equator.
+
+In the second case let $E_i',E'$ be the conical extensions of $F_i,F$.
+Any compact change $G$ of $E'$ respecting the full circle and the
+negative reflection respects every $T_{m_i}$. Glue it to $E_i'$ on
+a sphere containing the change in its interior. The seam at radius
+$R$ costs $R^4|F_i\triangle F|\to0$. Writing $P$ for relative
+perimeter, we get
+\[
+ P(E';B_R)\le\liminf_i P(E_i';B_R)\le\limsup_i P(E_i';B_R)
+      \le P(G;B_R).
+\]
+Taking $G=E'$ gives convergence of angular masses too.
+
+Now $E'$ in $H=\{b>0\}$ minimizes perimeter with free trace on
+$\Pi$. Indeed, first take a circle-invariant change in $H$ supported
+in a compact subset of $\overline H$. Extend it by complementary
+reflection to the other half. The entire disk on $\Pi$ contributes
+to the perimeter of the competitor and of $E'$, independently of the
+trace. Cancel this common term and divide by two. For arbitrary changes
+average the indicator over the circle in $H$ and apply the invariant
+comparison to its superlevels. Convexity and coarea prove the claim.
+
+Extend $E'\cap H$ now by \emph{even} reflection. There is no seam.
+The extension minimizes without constraints in $\R^5$ by applying
+the free comparison on the two halves separately and discarding
+any competitor seam. If nontrivial, this minimizing cone must be
+a half-space by regularity in dimension five \cite[Theorem 28.1]{Maggi}.
+Its oriented normal would be fixed by the circle and by reflection
+in $\Pi$, which is impossible. Thus $E'\cap H$ is constant as a phase
+on $H$. Returning to complementary reflection, $E'$ is a half-space.
+Mass convergence shows again that $V$ is the multiplicity-one equator.
+
+In either case Allard regularity \cite{Allard} and the minimal equation
+give a single smooth normal graph over $Q$ with height $h_i$ tending to
+zero in $C^1$. Monotonicity excludes points outside any fixed collar
+for large $i$, and the local single sheets agree on a finite cover.
+In the parametrization $(\sin h_i,\cos h_i\,\omega)$,
+$\omega\in\sph^3$, the symmetry gives
+$h_i(\exp(\pi\mathrm i/m_i)\omega)=-h_i(\omega)$. This excludes the
+constant mode and the first harmonics, since rotation by $\pi/m_i$
+has no eigenvalue $-1$ on linear functions for $m_i>1$. Thus
+$\int|\nabla h_i|^2\ge8\int h_i^2$. Differentiating the graph area
+integrand $\cos^3 h\sqrt{1+|\nabla h|^2/\cos^2 h}$ in the direction
+$h_i$ at $h_i$ gives
+\[
+ \int_{\sph^3}(|\nabla h_i|^2-3h_i^2)
+        =o(1)\int_{\sph^3}(|\nabla h_i|^2+h_i^2).
+\]
+It follows that $h_i=0$ eventually. The phase is constant on each
+hemisphere and the two values are opposite. This contradicts the
+choice of counterexamples.
+\end{proof}
+
+\subsection{Regularity and identification of the ends}\label{cyc:ends}
+
+\topic{Points fixed by negative elements}
+At $(a,W,z)=(\pm1,0,0)$ the stabilizer is generated by $J_z$,
+since $J_a^2=J_z^2$. In geodesic coordinates for the conformal metric of Section~\ref{cyc:setup}
+with an orthonormal frame its action
+is $T_m$ with $b$ in the $z$ direction. Compact changes respecting
+this stabilizer in a small ball are allowed by copying to the
+disjoint ball at the other point. Both points belong to the boundary,
+since the stabilizer exchanges the phases.
+
+We record the compactness step to ensure that no multiplicity is
+lost at a point with restricted competitors. Rescale about the point.
+The rescaled conformal metrics converge smoothly on compact sets
+to the Euclidean metric. Stationary monotonicity gives local perimeter
+bounds, so take a subsequential local $L^1$ limit of the phases and
+a weak limit of the perimeter measures. The limiting phase is signed.
+Glue any compact signed change of this phase to the rescaled phases
+on a slightly larger centered sphere where the competitor already
+agrees with the limit. After taking a subsequence, for almost every
+such radius the seam tends to zero by slicing the $L^1$ convergence.
+Choose a radius where the sphere also has zero mass for every
+perimeter measure involved and its weak limit. The comparison with the
+unchanged limit and lower semicontinuity give convergence of masses
+on such balls. Lower semicontinuity gives domination as measures,
+so equality on an exhaustion gives equality of the limiting measure and the limit
+perimeter. Comparing with the change gives signed minimality.
+
+The corresponding perimeter varifolds converge as well. Indeed any
+weak limit of the measures of position and exterior unit normal has
+projection equal to the limiting perimeter, and first moment equal
+to its oriented normal measure by distributional convergence. A
+probability on the unit sphere whose mean has unit length is a point
+mass. This identifies the conditional measures in the normal fibers.
+The argument applies in charts with the converging metrics above.
+
+Stationary monotonicity gives a cone in the limit. The phase itself
+is conical since the radial derivative of its indicator vanishes.
+Lemma~\ref{cyc:rigid}(ii) gives a multiplicity-one plane for large $m$.
+Allard regularity proves smoothness at both points.
+
+\topic{Lift and area at the poles}
+Lift the quotient phase and denote its boundary in $\sph^8$ by $L_m$,
+taking the closed support of perimeter. Away from the poles the
+lift is smooth and minimal. Indeed for invariant variations the
+horizontal part projects to a variation in $B$, while the vertical
+part is tangent to the fibers. For general variations average over
+the unit quaternions.
+
+For large $j>0$ the weighted perimeter on $[j,j+1]\times\sph^4(1/2)$
+is $O(e^{-7j})$. Replace the phase by $\{a>0\}$ on a slightly larger
+strip with regular cut levels in $(j-1,j)$ and $(j+1,j+2)$.
+This respects $J_a$. Copy the change at the other end using $J_z$,
+which is consistent since the squares agree. The trial perimeter and
+the cost of both cuts have the stated bound. Summing over strips
+gives area $O(r^7)$ in a spherical ball of radius $r$ at either pole.
+Cutoffs now extend the finite perimeter property and stationarity
+across the poles. Both poles are in the closure since $J_a$ exchanges
+the phases on each full strip.
+
+\topic{Tangent at the positive pole}
+Keep $m$ fixed and take any $z_j\to+\infty$ and put $\sigma=z-z_j$. Divide the weight
+by $\rho(z_j)^7$. On compact strips it tends smoothly to
+$e^{-7\sigma}$. The strip estimates give local compactness. As in
+the fixed point argument, along a subsequence the translated phases
+converge locally in $L^1$ with perimeter convergence. Here use two
+constant-height cuts enclosing a given compact strip. The limiting
+phase respects $J_a$, so it can be used between the cuts and the
+change copied using $J_z$ at the opposite end. The limit is nontrivial
+on each full strip. Its perimeter is stationary for the limiting
+weight by varifold convergence.
+
+Project the northern cap to the tangent space at $p_+$ and dilate by $1/\rho(z_j)$.
+On compact strips the lift maps tend smoothly to
+\[
+  (\sigma,u,v)\longmapsto e^{-\sigma}(u,v).
+\]
+Thus convergence of sets and perimeter lifts on compact annuli by
+fiber integration, with multiplicity one. This gives the tangent
+varifold of the subsequence, with no mass lost at the origin by
+the ball estimate. It is conical by monotonicity, as is the phase.
+It follows that the limiting quotient phase is independent of
+$\sigma$ and comes from a phase $F$ on $\sph^4(1/2)$. Testing
+with angular fields times a compactly supported function of $\sigma$
+gives stationarity of its perimeter on the sphere. It is signed for
+$T_m$ with $b=a$.
+
+To apply Lemma~\ref{cyc:rigid}(i) use the \emph{Euclidean cone over
+$L_m$} in $\R^9$. It is stationary and its density at $p_+$ equals
+the density of the transverse tangent just obtained, since a tangent
+there splits off the radial line by the product parametrization.
+Measuring $F$ now on the unit sphere, the latter density is
+\[
+  \frac{|\sph^3|\,2^{-3}P(F;\sph^4)}{|\sph^6|}
+       =\theta_*\frac{P(F;\sph^4)}{|\sph^3|}.
+\]
+By monotonicity about $p_+$ this is at most the density at infinity,
+which is $\Theta(L_m)<1+\theta_*$. Hence we can take
+$\Lambda=1+1/\theta_*<2$ in the lemma. Uniformly over all sequences,
+the angular boundary is the equator $a=0$ for sufficiently large $m$.
+Its lift is exactly the link of $C_{3,3}$.
+
+The function $\rho$ attains every small positive value on either
+end. This proves uniqueness at $p_+$, and the other pole follows by
+$J_z$. The phase at each end has a unique limit too. For example,
+the integral of the quotient indicator against $a$ on a translated
+unit strip with unweighted product measure depends continuously on
+the translation. Its only possible limits are two opposite nonzero
+constants, one for each hemisphere, so only one can occur. Since
+$J_z$ preserves $a$ and reverses the phase, the two ends give
+opposite choices.
+
+\topic{Connectedness and the spine}
+Convergence at either pole is smooth on compact annuli by Allard
+regularity. The punctured link is connected near each end by the
+connectedness of the transverse link and overlap of annuli.
+Different components would therefore have disjoint compact closures.
+A shortest joining geodesic could not end at a pole since
+$C_{3,3}$ spans the tangent space and takes both signs of each
+nonzero linear functional. Antipodal endpoints cannot realize the
+minimum between positive-dimensional components. At regular endpoints
+the sum of the second variations for a parallel orthonormal frame
+perpendicular to the arc is minus seven times the length, since the
+boundary terms sum to zero by minimality. This proves connectedness.
+
+The singular set of the Euclidean cone is the line through the
+poles. Any nonzero translation symmetry would preserve that line,
+and by dilation we would have all axial translations. The cone
+would equal the product of its transverse tangent with the line.
+The two complementary regions of the product are connected and
+would give the same phase at the two poles, a contradiction.
+
+\subsection{Area and instability}
+
+\topic{Convergence to the crossing}
+Let $m\to\infty$. After taking a subsequence the quotient phases
+converge locally in $L^1$ and the lifts converge in $L^1(\sph^8)$.
+The limiting phase changes to its complement under each pure
+reflection $a\mapsto-a$ and $z\mapsto-z$, by continuity of pullback
+in $L^1$. Its two traces across each reflecting wall are therefore
+complementary. The lift has a full jump on $D$ and $S$ almost
+everywhere for their area measures. Their intersection has zero
+seven-area. Lower semicontinuity and the trial comparison give
+\[
+ (1+\theta_*)|\sph^7|\le\liminf_m |L_m|
+          \le\limsup_m |L_m|\le (1+\theta_*)|\sph^7|.
+\]
+There is no perimeter elsewhere. Since the four chambers are
+connected and neighboring phases are opposite, the limit is the
+trial or its complement. On the chosen subsequence reverse phases if necessary. By the
+unit normal argument in Section~\ref{cyc:ends} we have convergence of the joint
+measures of position and oriented normal to those of the trial.
+The area conclusion holds for the full sequence, since the limit
+is independent of the subsequence. Strictness at each finite $m$
+now gives infinitely many distinct densities.
+
+\topic{An oriented test}
+Write $B_0=D\cap S$ and $e=\nabla_{\sph^8}t$. This field is the
+unit normal to $D$ along $D$ and is tangent to $S$ away from the
+poles. Denote the exterior unit normal and spherical second
+fundamental form of $L_m$ by $N_m$ and $A_m$. For every open set
+$U$ meeting $B_0$ we claim
+\begin{equation}\label{cyc:blow}
+              \int_{L_m\cap U}|A_m|^2\longrightarrow+\infty .
+\end{equation}
+Shrink $U$ away from the poles. For a smooth vector field $X$
+supported compactly in $U$, stationarity with the field
+$\langle N_m,e\rangle X$ along the smooth sheet gives
+\[
+ \left|\int_{L_m}\langle N_m,e\rangle\diver_{L_m}X\right|
+ \le \left(\int_{L_m\cap U}|A_m|^2\right)^{1/2}
+          \left(\int_{L_m}|X|^2\right)^{1/2}.
+\]
+Indeed the tangential differential of $\langle N_m,e\rangle$
+has norm at most $|A_m|$ since $\nabla^2_{\sph^8}t=-t g_{\sph^8}$.
+
+If the first factor stayed bounded by $C$ along a subsequence,
+take a further subsequence and choose phases as above. Then pass to
+the limit for each fixed $X$ using oriented convergence.
+The wall $S$ contributes nothing on the left and the normal on $D$
+is $-\operatorname{sgn}(a)e$ for the trial. The divergence theorem
+on the two halves of the totally geodesic equator gives
+\[
+   2\left|\int_{B_0}\langle X,\eta\rangle\right|
+        \le C \left(\int_D |X|^2+\int_S |X|^2\right)^{1/2},
+\]
+where $\eta$ points into $a>0$ normally to $B_0$ in $D$.
+Take $X$ equal to $\chi\eta$ on $B_0$, for a smooth nonnegative
+nonzero function $\chi$ compactly supported in $B_0\cap U$.
+Bounded extensions supported in shrinking tubes keep the left
+side fixed and positive while the right side tends to zero.
+This proves \eqref{cyc:blow}.
+
+Choose any fixed number of disjoint balls centered on $B_0$ and
+avoiding the poles. On each take a smooth cutoff $f$ equal to one
+on a smaller concentric ball. On the Euclidean cone use the normal
+variation with scalar field $\xi(r) f$, for a fixed nonzero smooth
+$\xi$ compactly supported in $(1,2)$. Its second variation equals
+\[
+ \int_1^2 r^5\xi^2\,\dd r
+       \int_{L_m} (|\nabla f|^2-|A_m|^2 f^2)
+    +\int_1^2 r^7(\xi')^2\,\dd r \int_{L_m} f^2 .
+\]
+The positive terms are bounded by the uniform area estimate,
+and the negative term tends to minus infinity by \eqref{cyc:blow}.
+The supports are disjoint. This proves the index assertion and
+completes the proof of Theorem~\ref{cyc:main}.
+
+
+\subsection{Quantitative separation of densities}\label{cyc:rates}
+
+There is a specific choice of an increasing subsequence of densities.
+Write $\delta_m=1+\theta_*-\Theta(L_m)$. We claim that
+\begin{equation}\label{cyc:rate}
+ \frac{3\pi}{4}(1-1/\sqrt{2})^2
+ \le \liminf_{m\to\infty}m\delta_m
+ \le \limsup_{m\to\infty}m\delta_m
+ \le \frac{3\pi}{4}.
+\end{equation}
+In particular $\Theta(L_{12m})>\Theta(L_m)$ for all sufficiently
+large $m$, since $(1-1/\sqrt2)^{-2}=6+4\sqrt2<12$. The comparisons
+hold for every choice of the minimizers.
+
+\topic{How much of each reflecting wall is forced}
+Write $W=\sqrt{1-a^2}\,\omega$ for $|a|<1$,
+$\omega\in\sph^3\subset\mathbb{C}^2$. The quotient metric and weighted
+volume element are
+\[
+ \dd z^2+\frac{\dd a^2}{4(1-a^2)}
+       +\frac{1-a^2}{4}g_{\sph^3},
+ \qquad \frac{\rho^7}{16}(1-a^2)\,\dd a\,\dd z\,\dd\omega .
+\]
+Disintegrate the unit three-sphere into the circles
+$\omega\mapsto e^{\mathrm i\varphi}\omega$ of length $2\pi$ with the
+area measure of the Riemannian quotient. For the indicator $f$ of
+the phase the three orthonormal components of its derivative in
+the $a,z,\varphi$ directions before the volume factor are
+\[
+ 2\sqrt{1-a^2}\,D_a f,\qquad D_z f,\qquad
+                   2(1-a^2)^{-1/2}D_\varphi f .
+\]
+Projecting to two components gives a lower bound for perimeter,
+computed by BV slicing on the corresponding two-dimensional
+slices. Indeed in a local circle trivialization the volume
+factor on the base is independent of $\varphi$, and the indicated
+derivatives use only the slice variables.
+
+Take $h=\pi/(2m)$ and $k=\pi/(4m)$. On $|a|<h$ use the
+$a,\varphi$ components at fixed $z$ and fixed circle in $\sph^3$.
+Almost every circle section has period $2\pi/m$ by $J_a^2$.
+If a positive measure set of $0<a<h$ has constant sections,
+choose one such $a$ and its opposite at Lebesgue values on almost
+every line of fixed $\varphi$. Their values are opposite by $J_a$,
+so the variation on each such line is at least one. Dropping the
+common factor $\rho^7/16$, the cost is at least
+$2(1-h^2)^{3/2}\cdot2\pi$. Otherwise almost every section on the
+strip has at least $2m$ jumps by periodicity, costing at least
+$2\sqrt{1-h^2}\cdot2m\cdot2h$, which suffices for the same bound.
+This gives $(1-h^2)^{3/2}$ times the full cost of $a=0$.
+
+On the disjoint strip $|a|>h$, $|z|<k$, use the $z,\varphi$
+components and $J_z$ at fixed $a$. Dropping the lower weight
+$(1-a^2)(\cosh k)^{-7}/16$, the two alternatives give $2\pi$
+or at least $2(1-a^2)^{-1/2}\cdot2m\cdot2k\ge2\pi$. The fraction
+omitted from the $z=0$ wall is the fraction of the integral of
+$1-a^2$ on $(-1,1)$ coming from $(-h,h)$. Thus
+\[
+  \Theta(L_m)\ge\theta_* (1-h^2)^{3/2}
+          +(\cosh k)^{-7}(1-3h/2+h^3/2),
+\]
+which gives the upper bound in \eqref{cyc:rate}.
+
+\topic{A competitor near the crossing}
+Put $s=a/2$. In the diamond $|s|+|z|<r$ the metric differs from
+$\dd s^2+\dd z^2+g_{\sph^3}/4$ and the weight from one by relative
+errors $O(r^2)$. Replace the trial there by
+$\{\operatorname{Re}(\omega_1^m)>0\}$, where $\omega_1$ is the first
+complex coordinate of $\omega$. Both generators negate the real part.
+For almost every $\omega$ this replaces a cross of length $4r$
+by seams on two sides of total length $2\sqrt2 r$. The internal
+angular boundary consists of $2m$ great two-dimensional hemispheres
+meeting along $\{\omega_1=0\}$, a set of zero two-area. On the sphere
+of radius $1/2$ their total area is $m\pi$. Multiply by the diamond
+area $2r^2$ and include the Hopf factor to obtain
+\begin{align*}
+ \delta_m
+ &\ge\frac{|\sph^3|}{|\sph^7|}
+ \left((4-2\sqrt2)r\,\frac{|\sph^3|}{8}
+                       -2m\pi r^2-O(r^3+mr^4)\right)\\
+ &=6(1-1/\sqrt2)r-\frac{12}{\pi}mr^2-O(r^3+mr^4).
+\end{align*}
+Taking $r=\pi(1-1/\sqrt2)/(4m)$ gives the lower bound in
+\eqref{cyc:rate}.
+
+
+\subsection{Instability at a fixed symmetry order}\label{cyc:topology}
+
+One can exclude stability without taking the limit of a sequence.
+The next result concerns any member with the indicated geometry.
+We proved existence with this geometry for all sufficiently large $m$.
+
+\begin{proposition}\label{cyc:fixedorder}
+Suppose a stationary link has the regularity, connected regular
+part and tangents of Theorem~\ref{cyc:main}(i). Assume it is the lift
+of a quotient boundary whose phase is preserved by
+\[
+                (a,W,z)\longmapsto(-a,RW,-z)
+\]
+for an $R\in\mathrm{SO}(4)$ with no nonzero fixed vector.
+Then the regular link admits a smooth compactly supported function
+$g$ with
+\begin{equation}\label{cyc:neg}
+        \int (|\nabla g|^2-S_0 g^2)<-13\int g^2 ,
+\end{equation}
+where $S_0$ is its squared spherical second fundamental form.
+In particular the cone is unstable. This applies to $J_aJ_z$
+for every $m\ge2$ with the stated geometry.
+\end{proposition}
+
+\begin{proof}
+We argue by contradiction. Failure of \eqref{cyc:neg} forces the
+four-dimensional quotient, after capping its two ends, to be a
+real homology sphere. The indicated symmetry will give a fixed
+point contradiction on this sphere.
+
+\smallskip\noindent\emph{Two scalar estimates.}
+Let $\Sigma$ be the quotient with metric induced by
+$B$, unit normal $N$, shape operator $A=\nabla^B N$ and
+$H=\operatorname{tr}A$. Write
+\[
+ \beta=\langle N,\partial_z\rangle,\quad p=\nabla_\Sigma z,\quad
+ x=t^2,\quad y=\beta^2,\quad w=|p|^2=1-y.
+\]
+Then
+\[
+ H=7t\beta,\qquad \nabla_\Sigma p=-\beta A,\qquad
+                    \rho^2 S_0=|A|^2+6w-7xy .
+\]
+Indeed the horizontal shape block of the lift in the product
+metric is $A$ and the vertical block vanishes by total geodesy
+of the fibers. Along each unit vertical generator the derivative
+of the lifted normal is left imaginary quaternionic multiplication
+of its angular component. This remains horizontal by quaternionic
+orthogonality to the position and has squared norm $w$.
+Thus the mixed blocks contribute $6w$. The conformal change subtracts
+$t\beta$ times the identity before division by $\rho$. Taking the
+trace and squared norm gives the first and third identities.
+The middle one follows by differentiating $\partial_z=p+\beta N$.
+
+For $k=0,7$ let $\dd\mu_k=\rho^k\dd A_\Sigma$, $b=(5-k)/2$.
+Apply the assumed inequality to the lift of $\rho^{-b}f$ for
+smooth compactly supported $f$ on $\Sigma$. The gradient cost
+is $\int|\nabla f+btfp|^2\dd\mu_k$ after division by the fiber
+factor. Integrating the mixed term by parts gives
+\begin{equation}\label{cyc:weights}
+     \int |A|^2 f^2\,\dd\mu_k
+        \le \int (|\nabla f|^2+V_k f^2)\,\dd\mu_k ,
+\end{equation}
+where
+\begin{align*}
+ V_k&=13(1-x)-6w+7xy+b^2xw-b\big((1-x-kx)w-7xy\big),\\
+ V_0&=\tfrac92-\tfrac{17}4 x+\tfrac{17}2 y+\tfrac{63}4 xy,\qquad
+ V_7=8-20x+5y+7xy .
+\end{align*}
+The last parenthesis on the first line is the weighted divergence
+of $tp$.
+
+\smallskip\noindent\emph{Two-forms.}
+The curvature term $\mathcal R_2$ in the Hodge Weitzenb\"ock
+formula satisfies
+\[
+ \mathcal R_2\ge(8+8y+H^2/2-|A|^2)I .
+\]
+In fact, for curvature diagonal on coordinate two-planes, its
+contribution on the coordinate two-form of indices $i,j$ is
+$\sum_{l\ne i,j}(K_{il}+K_{jl})$ with $K$ the sectional curvatures.
+Apply this separately to the two terms in Gauss. For the ambient
+term take a frame along $p$ when $p\ne0$. Angular projection has
+Gram matrix $I-p\otimes p$, so $K_{ij}=4(1-p_i^2-p_j^2)$.
+The sum is $16-8w$. In a principal frame the extrinsic contribution
+is $s(H-s)$ where $s$ is the sum of the two principal curvatures.
+Use $|A|^2\ge(s^2+(H-s)^2)/2$.
+
+Thus $\mathcal R_2+(|A|^2-V_0)I\ge3I$ since $H^2=49xy$.
+For any smooth compactly supported two-form $\alpha$, use
+\eqref{cyc:weights} on its norm by approximation and
+$|\nabla|\alpha||\le|\nabla\alpha|$ to obtain
+\[
+  \int (|d\alpha|^2+|d^*\alpha|^2)\,\dd\mu_0
+                     \ge 3\int|\alpha|^2\,\dd\mu_0 .
+\]
+
+\smallskip\noindent\emph{One-forms.}
+Gauss and the Hessian of $z$ give
+\[
+ \operatorname{Ric}_\Sigma-\nabla^2\log\rho^7
+   =(8+4y)I-(1+7x)p\otimes p-A^2
+   \ge (7-7x+5y+7xy)I-A^2 .
+\]
+Indeed the ambient contribution is $(8+4y)I-8p\otimes p$ and
+the weight cancels $HA$ in the extrinsic contribution. For
+each principal curvature $q$,
+\[
+  \tfrac78|A|^2-q^2\ge
+  \tfrac78\big(q^2+(H-q)^2/3\big)-q^2
+       =\tfrac16(q-7H/4)^2-\tfrac7{32}H^2.
+\]
+Adding $\tfrac78(|A|^2-V_7)I$ to the weighted Ricci tensor
+therefore gives at least
+\[
+   \left(\tfrac{21}2x+\tfrac58 y-\tfrac{315}{32}xy\right) I
+             \ge\left(\tfrac{21}{32}x+\tfrac58 y\right)I .
+\]
+With $d_7^*$ the adjoint for $\mu_7$, the weighted Weitzenb\"ock
+formula and seven eighths of \eqref{cyc:weights} give on compactly
+supported smooth one-forms
+\[
+ \int (|d\alpha|^2+|d_7^*\alpha|^2)\,\dd\mu_7
+     \ge\int\left(\tfrac18|\nabla\alpha|^2+
+          (\tfrac{21}{32}x+\tfrac58 y)|\alpha|^2\right)\dd\mu_7 .
+\]
+Indeed replacing $d^*$ by $d^*-\iota_{\nabla\log\rho^7}$ adds
+minus the Lie derivative by that gradient to the Hodge Laplacian,
+giving the weighted rough Laplacian and the stated Ricci tensor.
+
+\smallskip\noindent\emph{Cohomology and the end exchange.}
+Both ends of $\Sigma$ are products topologically with cross-section
+$\sph^3$. Indeed smooth annular convergence gives single angular
+graphs over the quotient equator on overlapping strips, with
+coordinates $(z,W/|W|)$. Consequently every ordinary real cohomology
+class of degree one or two has a compactly supported smooth closed
+representative. Subtract the differentials of cutoff primitives on
+the ends, which have zero cohomology in both degrees.
+
+For each representative take the element of least norm after
+adding the closure of the exact forms with compactly supported
+smooth primitives in the respective $L^2$ space. This element is
+closed and weighted coclosed distributionally, hence smooth by local
+elliptic regularity. Multiply by cutoffs equal to one for $|z|\le T$
+and zero for $|z|\ge T+1$, with bounded derivatives. In the
+corresponding form inequality the left side tends to zero by square
+integrability and $|\nabla z|\le1$. Thus the two-form vanishes.
+The one-form is parallel and vanishes where $z\ne0$, so vanishes
+by connectedness. Each representative is therefore a local $L^2$
+limit of exact forms. Pairing with closed compactly supported forms
+of complementary degree gives zero by Stokes. By Poincar\'e duality
+the original classes vanish.
+
+Cap at $z=\pm T$ with four-balls, using $W/|W|$ for boundary
+coordinates. The resulting connected closed oriented four-manifold
+has the same first and second cohomology by Mayer--Vietoris.
+By duality it is a real homology four-sphere. The indicated symmetry
+preserves orientation in $B$ by reversing both the angular orientation
+and height. It preserves the phase, hence the induced orientation of
+$\Sigma$. It extends over the caps by interchanging the balls and
+applying $R$ in their coordinates. There is no fixed point, since
+one off the caps would require $a=z=0$ and $RW=W$ with $|W|=1$.
+But the Lefschetz number is $1+1=2$. Equivalently the graph and the
+diagonal both represent the sum of the factor classes by the
+K\"unneth formula, so their intersection number is two. This
+contradiction proves \eqref{cyc:neg}.
+
+Finally, using $r^{-3}h(\log r)g$ on the cone, its second variation
+divided by $\int g^2$ is strictly less than
+$\int(|h'|^2-4h^2)$ for any nonzero smooth compactly supported
+$h$, by radial separation. Choosing $h$ supported on a sufficiently
+long interval gives instability.
+\end{proof}
+
+At $m=1$ the hemisphere $\{\operatorname{Re}W_1>0\}$, with $W_1$
+the first complex component, is admissible. Its lift is another
+balanced suspension, since $\operatorname{Re} W_1$ can be written
+as a difference of the squared norms of two orthogonal blocks after
+an orthogonal change of variables. Indeed a unit real functional on
+$\mathbb H$ is a real part after right multiplication by a unit quaternion,
+and the sum and difference of the resulting two blocks diagonalize
+the bilinear form. In fact every minimizer at $m=1$
+is cylindrical. On almost every $z$-slice, $J_a$ is the antipodal
+map and the phase has half the volume. By spherical isoperimetry its
+perimeter is at least that of an equator. Integrating against
+$\rho^7$ gives a lower bound for weighted perimeter which the
+product trial attains. Thus equality holds in the projection to
+angular variation, so the $z$ derivative of the indicator vanishes.
+The phase is a product with a hemisphere by the equality case.
+Its pole vector has zero $a$ component by the $J_z$ constraint.
+The lift is a balanced suspension as above.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.42cm,y=1.42cm,font=\small]
+ \definecolor{phasea}{RGB}{132,202,219}
+ \definecolor{phaseb}{RGB}{249,216,169}
+ \definecolor{edgeink}{RGB}{16,47,73}
+ \foreach \x in {0,3,6} {
+  \fill[phaseb] (\x,0) circle[radius=1];
+ }
+ \fill[phasea] (0,1) arc[start angle=90,end angle=-90,radius=1] -- cycle;
+ \draw[edgeink,thick] (0,1)--(0,-1);
+ \foreach \r in {0,180}{
+  \begin{scope}[shift={(3,0)},rotate=\r]
+   \fill[phasea] (0,1) arc[start angle=90,end angle=0,radius=1]
+       .. controls (.28,0) and (0,.28) .. (0,1);
+   \draw[edgeink,thick] (1,0) .. controls (.28,0) and (0,.28) .. (0,1);
+  \end{scope}
+  \begin{scope}[shift={(6,0)},rotate=\r]
+   \fill[phasea] (0,0)--(0,1) arc[start angle=90,end angle=0,radius=1] -- cycle;
+  \end{scope}
+ }
+ \draw[edgeink,thick] (5,0)--(7,0) (6,1)--(6,-1);
+ \foreach \x in {0,3,6} {
+  \draw[edgeink!65] (\x,0) circle[radius=1];
+  \foreach \y in {-1,1} \filldraw[fill=red!70!black,draw=white] (\x,\y) circle[radius=2.5pt];
+ }
+ \node at (0,-1.32) {Cylinder};
+ \node at (3,-1.32) {Cyclic link (schematic)};
+ \node at (6,-1.32) {Limiting crossing};
+\end{tikzpicture}
+\caption{Meridional views in coordinates $(\rho a,t)$, with
+the two poles marked. The colors distinguish complementary phases.
+Blue is on the right near both poles for the cylinder. It switches
+sides in the cyclic family. The middle panel illustrates one choice
+of angular slice. Its curves are schematic, and the full link is
+connected. Only the limiting walls cross.}
+\label{cyc:picture}
+\end{figure}
+
 
 \clearpage
 \begin{thebibliography}{99}
