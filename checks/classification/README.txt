@@ -1,20 +1,29 @@
-The singular set of an area minimizing hypersurface in nine dimensions
-Aria Halavati, Zachary Lihn and Luca Spolaor
+Classification of minimizing boundary cones in eight dimensions
+Theorem 11.1 of The singular set of an area minimizing hypersurface in nine dimensions
 
-Arithmetic verification for Theorem 11.1
+From the repository root run either command with Python 3.9 or later
+and assertions enabled. Both use only the standard library.
 
-Extract the archive into an empty directory and change to that directory.
-With Python 3.10 or later, NumPy installed and assertions enabled, run
+    python3 -B classification-checks.zip
+    python3 -B checks/classification/
 
-    python3 -B verify_all.py
+The archive runs without extraction. To verify the unpacked files,
+run shasum -a 256 -c SHA256SUMS from checks/classification/.
 
-All paths are relative to the extracted folder. No network is needed for
-the checks. Use shasum -a 256 -c SHA256SUMS to verify the individual files.
+Section 11 reduces the classification to Proposition 11.2. Appendices
+B through F prove the analytic estimates. Appendices G through I derive
+the tests and show how the certificates force the product normal.
 
-Section 11.7 describes the verification. The first 24 checks concern the
-density, spectral and moment estimates and the area comparisons. The
-last three check the integer factors and parameter covers for the three
-sign counts in Appendix J. The files rank4.npz, rank3.npz and rank2.npz
-contain these factors. The rational tables are in the three JSON files.
-The mathematical derivations of the inequalities and their interpretation
-as constraints on the moments of a link are given in the article.
+Appendix J describes the verification and all ordering conventions.
+  polynomials.py      Checks the scalar comparisons and sign tests (J.1–J.4).
+  moments.py          Constructs the formal moments and contracts each
+                      certificate against the tests (J.5–J.9).
+  witnesses.json.gz   Supplies the 23 lists of integers in Lemma I.1.
+  __main__.py         Checks the data digest, runs both verifications
+                      and checks all counts.
+
+The cases have ranks two, three and four, with 3, 17 and 3 identities
+respectively. Twenty-one exclude their cases. The other two give D_3 = 0
+or D_4 = 0, including the products themselves. The computations check
+exact arithmetic. The hypotheses, case coverage and geometric deductions
+are proved in the manuscript.
